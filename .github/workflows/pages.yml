@@ -23,11 +23,12 @@ jobs:
       - name: Download the book
         run: |
           set -euo pipefail
-          SRC="https://8b69e38e-e77d-4f37-98e6-9f2498285257.frame.claudeusercontent.com/_f/1796952619-3c9e"
+          SRC="https://8b69e38e-e77d-4f37-98e6-9f2498285257.frame.claudeusercontent.com/_f/1796952897-bef2"
           mkdir -p site/img site/audio
           cd site
           get() { curl -fsSL --retry 3 "$SRC/$1" -o "$1"; }
-          get index.html
+          # the page itself comes as plain text, so it arrives exactly as written
+          curl -fsSL --retry 3 "$SRC/src/index.html.txt" -o index.html
           for f in b1 b2 b3 b4 b5 e1 e2 e3 e4 e5 m1 m2 m3 m4 m5 v1 v2 v3 v4 v5; do get "img/$f.webp"; done
           get audio/music.mp3
           get audio/page.mp3
