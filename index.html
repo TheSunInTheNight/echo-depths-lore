@@ -484,6 +484,36 @@ html[data-state=opening] .closed.keep{display:flex}
 @keyframes axShud{0%,25%,100%{transform:none}5%,15%{transform:translateX(.6%)}10%,20%{transform:translateX(-.6%)}}
 .ax .bat{opacity:0;animation:axBat 8s linear infinite}
 @keyframes axBat{0.0%{opacity:0;transform:translate(-0%,0%) scaleY(1)}2.8%{opacity:1;transform:translate(-32%,-2%) scaleY(-0.65)}5.6%{opacity:1;transform:translate(-65%,-2%) scaleY(1)}8.4%{opacity:1;transform:translate(-98%,-2%) scaleY(-0.65)}11.2%{opacity:1;transform:translate(-130%,-2%) scaleY(1)}14.1%{opacity:1;transform:translate(-162%,-1%) scaleY(-0.65)}16.9%{opacity:1;transform:translate(-195%,1%) scaleY(1)}19.7%{opacity:1;transform:translate(-228%,4%) scaleY(-0.65)}22.5%{opacity:1;transform:translate(-260%,8%) scaleY(1)}25.3%{opacity:1;transform:translate(-292%,12%) scaleY(-0.65)}28.1%{opacity:1;transform:translate(-325%,16%) scaleY(1)}30.9%{opacity:1;transform:translate(-358%,22%) scaleY(-0.65)}33.8%{opacity:1;transform:translate(-390%,28%) scaleY(1)}36.6%{opacity:1;transform:translate(-422%,35%) scaleY(-0.65)}39.4%{opacity:1;transform:translate(-455%,43%) scaleY(1)}42.2%{opacity:1;transform:translate(-488%,51%) scaleY(-0.65)}45.0%{opacity:0;transform:translate(-520%,60%) scaleY(1)}46%,100%{opacity:0;transform:translate(-520%,60%)}}
+/* the bonus pages: the Warden's padlock swings and his eye flashes the Host's cyan on a glitch; the Shadows rise out of
+   the floor, waver like smoke and blink; the Ghoul's jaw drops; the Crawler hangs on its thread, drops, and blinks */
+.ax .lk{transform-origin:47.4% 4.8%;animation:axLk 3.6s ease-in-out infinite}
+@keyframes axLk{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.ax .cy{opacity:0;animation:axCy 4.2s steps(1,end) infinite}
+@keyframes axCy{0%,57%,66%,100%{opacity:0}58%,64%{opacity:1}61%{opacity:.35}}
+.ax.smoke{animation:axRise 1.8s cubic-bezier(.2,.7,.3,1) both}
+.ax.smoke.up{animation:none}
+@keyframes axRise{from{opacity:0;transform:translateY(30%)}to{opacity:1;transform:none}}
+.ax.smoke .axw{transform-origin:50% 100%;animation:axSmoke 4.6s ease-in-out infinite}
+@keyframes axSmoke{0%,100%{transform:none}25%{transform:skewX(1.4deg) scaleX(1.015)}75%{transform:skewX(-1.4deg) scaleX(.99)}}
+.ax .lid2{transform-origin:50% 0;transform:scaleY(0);animation:axLid2 5.2s ease-in-out infinite}
+@keyframes axLid2{0%,84%,100%{transform:scaleY(0)}87%{transform:scaleY(1)}90%{transform:scaleY(0)}93%{transform:scaleY(1)}96%{transform:scaleY(0)}}
+.ax .wsp{opacity:0;animation:axWsp 4.8s ease-out infinite}
+.ax .wsp.r{animation-name:axWspR}
+@keyframes axWsp{0%{opacity:0;transform:translate(0,0) scale(.5)}15%{opacity:.85}100%{opacity:0;transform:translate(-45%,-230%) scale(1.5)}}
+@keyframes axWspR{0%{opacity:0;transform:translate(0,0) scale(.5)}15%{opacity:.85}100%{opacity:0;transform:translate(45%,-230%) scale(1.5)}}
+.ax .jaw{animation:axJaw 5.5s ease-in infinite}
+@keyframes axJaw{0%,50%,100%{transform:none}54%{transform:translateY(17.1%)}57%{transform:translateY(14.5%)}60%,82%{transform:translateY(17.1%)}90%{transform:none}}
+.ax .hl{opacity:0;animation:axHl 5.5s steps(1,end) infinite}
+@keyframes axHl{0%,50%,91%,100%{opacity:0}50.5%,90%{opacity:1}}
+.ax.angry .axw{animation:axAngry 5.5s linear infinite}
+@keyframes axAngry{0%,52%,84%,100%{transform:none}54%{transform:rotate(-1.4deg)}56%{transform:rotate(1.4deg)}58%{transform:rotate(-1deg)}60%{transform:rotate(.6deg)}63%{transform:none}67%,75%{transform:translateX(.5%)}71%,79%{transform:translateX(-.5%)}}
+.ax.dangle .axw{transform-origin:49.4% 0;animation:axDangle 6.5s ease-in-out infinite}
+.ax .thr{transform-origin:50% 0;animation:axThr 6.5s ease-in-out infinite}
+@keyframes axDangle{0%,100%{transform:none}38%,46%{transform:translateY(-1.8%)}50%{transform:translateY(4.4%)}53%{transform:translateY(3%) rotate(.8deg)}56%{transform:translateY(4%) rotate(-.9deg)}60%{transform:translateY(3.5%) rotate(.6deg)}66%{transform:translateY(3.7%) rotate(-.4deg)}74%{transform:translateY(3.6%) rotate(.2deg)}}
+@keyframes axThr{0%,50%,100%{transform:none}53%{transform:rotate(.8deg)}56%{transform:rotate(-.9deg)}60%{transform:rotate(.6deg)}66%{transform:rotate(-.4deg)}74%{transform:rotate(.2deg)}}
+.ax .lid{transform-origin:50% 0;transform:scaleY(0);animation:axLid 4.6s ease-in-out infinite}
+.ax .lid.bg{animation-duration:7.3s}
+@keyframes axLid{0%,82%,100%{transform:scaleY(0)}87%{transform:scaleY(1)}92%{transform:scaleY(0)}}
 .kx.done,.kx.done *,.kx.early,.kx.early *{animation:none!important}   /* a page being turned away keeps how it was */
 .kx.early .km{opacity:1;transform:none}
 .kx.early .ke{opacity:0}
@@ -1146,9 +1176,15 @@ const AXS={
   e5:{k:"float",p:[["e5_s1",0,180,310,120,"sl"],["e5_s2",0,420,310,80,"sl b"]]},
   v1:{k:"shudder",p:[["wave_l",106,303,27,40,"wv l",0],["wave_r",174,303,27,40,"wv r",0],["wave_l",106,303,27,40,"wv l",1.2],["wave_r",174,303,27,40,"wv r",1.2]]},
   v3:{k:"sway",p:[["drop_ink",91,288,7,11,"fall",0],["drop_ink",179,288,7,11,"fall",1.3],["drop_ink",94,292,6,10,"fall",2.2]]},
-  v4:{p:[["glow_red",95,209,36,36,"glow",0],["glow_red",175,209,36,36,"glow",.3],["bat_a",246,36,54,27,"bat",0]]}
+  v4:{p:[["glow_red",95,209,36,36,"glow",0],["glow_red",175,209,36,36,"glow",.3],["bat_a",246,36,54,27,"bat",0]]},
+  // the bonus pages (Artemiy has his own wave, above)
+  x2:{k:"glitch",p:[["x2_lockbg",118,446,78,126,""],["x2_lock",118,446,78,126,"lk"],["x2_s1",0,170,310,110,"sl"],["x2_s2",0,430,310,72,"sl b"],["glow_red",170,202,44,44,"glow",0],["glow_cyan",164,196,56,56,"cy"],["x2_iris",174,206,38,36,"cy"]]},
+  x3:{k:"smoke",p:[["glow_red",97,189,46,46,"glow",0],["glow_red",166,189,46,46,"glow",0],["x3_lid",98,196,44,32,"lid2"],["x3_lid",167,196,44,32,"lid2"],["x3_wisp",12,130,36,36,"wsp",0],["x3_wisp",258,134,36,36,"wsp r",1.6],["x3_wisp",128,10,44,44,"wsp",.8],["x3_wisp",10,330,32,32,"wsp",3.1],["x3_wisp",266,320,32,32,"wsp r",2.3]]},
+  x4:{k:"angry",p:[["x4_hole",63,278,187,117,"hl"],["x4_jaw",63,278,187,117,"jaw"],["x4_front",63,278,187,117,""]]},
+  x5:{k:"dangle",p:[["x5_lid",117.7,148.7,19.6,19.6,"lid",0],["x5_lid",171.2,148.7,19.6,19.6,"lid",1.1],["x5_lid",69.2,195.7,19.6,19.6,"lid",2],["x5_lid",221.2,196.2,19.6,19.6,"lid",.5],["x5_lidb",95,191,52,58,"lid bg",0],["x5_lidb",163,191,52,58,"lid bg",0],["x5_thread",151.5,0,6,114,"ext thr"]]}
 };
-const axDraw=(c,p,a)=>`<div class="ax ${a.k||""}" role="img" aria-label="a drawing of ${esc(p.name)}"><div class="axw"><img src="${img(c,p.id)}" class="axb" alt="">${a.p.map(([f,x,y,w,h,cl,d])=>`<img src="${c.dir}/ax/${f}.webp" class="${cl}" alt="" style="left:${(x/3.1).toFixed(2)}%;top:${(y/7.2).toFixed(2)}%;width:${(w/3.1).toFixed(2)}%;height:${(h/7.2).toFixed(2)}%${d?`;animation-delay:${d}s`:""}">`).join("")}</div></div>`;
+const axDraw=(c,p,a)=>{const one=([f,x,y,w,h,cl,d])=>`<img src="${c.dir}/ax/${f}.webp" class="${cl}" alt="" style="left:${(x/3.1).toFixed(2)}%;top:${(y/7.2).toFixed(2)}%;width:${(w/3.1).toFixed(2)}%;height:${(h/7.2).toFixed(2)}%${d?`;animation-delay:${d}s`:""}">`,ext=q=>/\bext\b/.test(q[5]);
+  return `<div class="ax ${a.k||""}" role="img" aria-label="a drawing of ${esc(p.name)}"><div class="axw"><img src="${img(c,p.id)}" class="axb" alt="">${a.p.filter(q=>!ext(q)).map(one).join("")}</div>${a.p.filter(ext).map(one).join("")}</div>`};
 function pages(key){
   const i=ORDER.indexOf(key);
   const wrap=(cls,inner,side,at="")=>`<section class="page ${cls}"${at}>${inner}${folio(i,side)}${corners(i,side)}</section>`;
@@ -1242,8 +1278,8 @@ const fix=id=>ORDER.includes(id)?id:(ORDER.includes("ed-"+id)?"ed-"+id:"contents
 // so a late timer from an old turn can never land on top of a newer one)
 // the page being turned away stays as it ended (Knox keeps his mask off) instead of starting over
 let shownAt=performance.now();
-const settleCls=()=>{const t=performance.now()-shownAt;return {kx:t<900?"early":"done",arx:t<20000?"early":t<25000?"gone":"done"}};
-const settled=h=>{const c=settleCls();return h.replace('class="kx"',`class="kx ${c.kx}"`).replace('class="arx"',`class="arx ${c.arx}"`)};
+const settleCls=()=>{const t=performance.now()-shownAt;return {kx:t<900?"early":"done",arx:t<20000?"early":t<25000?"gone":"done",ax:t<1800?"":"up"}};
+const settled=h=>{const c=settleCls();return h.replace('class="kx"',`class="kx ${c.kx}"`).replace('class="arx"',`class="arx ${c.arx}"`).replace(/class="ax smoke"/g,`class="ax smoke ${c.ax}"`)};
 // Artemiy's lightning: 26 s after his page lands his photo flashes, and the lightning strikes the whole book
 // (with his thunder hit, if page sounds are on). Turn the page before then and nothing happens.
 // A storm, about 3 s: three huge forked bolts tear down the book, strike again and again in the same place,
