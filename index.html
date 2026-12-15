@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="en" data-state="closed">
+<head>
+<meta charset="utf-8">
+<title>The Lore Book</title>
+<meta name="claude:search" content="The lore book for the Incredibox mods Project Code, Echo Depths and Diddy Realm, kept by the hooded guy: an old leather book open on a candlelit table, in three chapters, one two-page spread per character with a sepia drawing, handwritten notes and a safe, neutral or evil stamp. Pages turn with a 3D page flip; jump by chapter, index tabs, contents or a name search, and read each chapter's story so far, with slow cave music and page-turn sounds. A character wiki styled as an in-game journal.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English&family=IM+Fell+English+SC&family=Kalam:wght@400;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a kept, worn book that a woodpecker wrote by hand, read by candlelight
+   IDEA Knox's lore book from Echo Depths bonus 2, open on an old wooden table in the cave
+   PICTURE the open spread itself, thick page block, brass corners, a ribbon; pages that really turn over
+   COLOUR night wood #1a110b, leather #4a2a1b, paper #e2d0a8, ink #34241a; stamps red, green, amber; tabs in the mod's category colours
+   TYPE IM Fell English for names and headings, Kalam for his notes, Caveat for scrawls
+   LAYOUT laptop only: header, then the spread across the width with index tabs on its edge */
+:root{color-scheme:dark;--paper:#e2d0a8;--paper2:#d8c497;--ink:#34241a;--ink2:#60462f;--rule:#8a6a48;--red:#96201c;--green:#24602c;--amber:#96601a;--leather:#4a2a1b;--brass:#b8914a;--beat:#e2551d;--effect:#22a8be;--melody:#7bc62d;--voice:#c21f3a;--rib:#8e1d1d}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{cursor:var(--cur,auto)}
+:is(a,button,.tab,.turnc,summary,input[type=range]):not(:disabled){cursor:var(--curp,pointer)!important}
+button:disabled{cursor:var(--cur,default)!important}
+input:not([type]),input[type=text],input[type=search]{cursor:text!important}
+@media (min-width:761px){html{zoom:.8}}
+body{color:#e9dcc2;font:17px/1.5 Kalam,"Comic Sans MS",cursive;overflow-x:clip;min-height:100vh;background:radial-gradient(ellipse 70% 55% at 50% 42%,rgba(255,170,80,.16),transparent 70%),repeating-linear-gradient(92deg,rgba(0,0,0,.18) 0 2px,transparent 2px 9px,rgba(255,220,170,.03) 9px 11px,transparent 11px 23px),linear-gradient(180deg,#24170f,#160e09 60%,#0f0a06);background-attachment:fixed}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #f0c674;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<!-- the way in: the Echo Depths game room in 3D (room.js); the book is under it -->
+<style>
+.room{position:fixed;inset:0;z-index:100;background:#07050c;opacity:0;transition:opacity .45s ease;font:16px/1.35 Kalam,"Comic Sans MS",cursive;color:#efe2c8;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.room.on{opacity:1}
+.room[hidden]{display:none}
+@media (min-width:761px){.room{zoom:1.25}}                    /* (undoes the page's .8, so the room is drawn 1:1) */
+.room canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none}
+.rtop{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:16px 18px;pointer-events:none;background:linear-gradient(180deg,rgba(5,3,10,.7),rgba(5,3,10,0))}
+.rtop h1{margin:0;font:400 clamp(24px,3.2vw,34px)/1 "IM Fell English SC","IM Fell English",Georgia,serif;color:#f1e4c6;text-shadow:0 2px 0 #000}
+.rtop p{margin:4px 0 0;color:#c4ab86;font-size:15px}
+.rbtn{pointer-events:auto;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid #6a4a33;background:#2a1b12;color:#e2d0a8;cursor:pointer;font:700 21px/1 Caveat,cursive;white-space:nowrap}
+.rbtn:hover{background:#3a2618}
+.rbtn.gold{background:radial-gradient(circle at 35% 30%,#f2d68e,#b8914a 60%,#6e5020);color:#2a1a0e;border-color:#4a3414}
+.rhint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);max-width:min(92vw,720px);text-align:center;padding:6px 14px;border-radius:10px;background:rgba(10,6,16,.6);color:#d8c8a8;font-size:15px;pointer-events:none}
+.rhint:empty{display:none}
+.rprompt{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);display:flex;gap:10px}
+.rprompt[hidden]{display:none}
+.rsay{position:absolute;left:50%;top:max(76px,7%);transform:translateX(-50%);max-width:min(86vw,520px);padding:14px 18px;border-radius:14px;background:#e2d0a8;color:#34241a;font:400 19px/1.35 Kalam,cursive;box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 0 2px #2a170e;transition:opacity .3s}
+.rsay::before{content:"Knox";display:block;font:700 22px/1 Caveat,cursive;color:#7a3a1a;margin-bottom:4px}
+.rsay::after{content:"";position:absolute;left:50%;bottom:-12px;border:12px solid transparent;border-bottom:0;border-top-color:#e2d0a8;transform:translateX(-50%)}
+.rsay[hidden]{display:none}
+.rdot{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:rgba(255,240,210,.8);box-shadow:0 0 0 1px #000;pointer-events:none}
+.rdot[hidden]{display:none}
+.rload{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:400 22px/1.4 "IM Fell English",Georgia,serif;color:#c4ab86;pointer-events:none}
+.rload[hidden]{display:none}
+.rload small{display:block;font:15px/1.4 Kalam,cursive;color:#8a7458}
+.rfade{position:absolute;inset:0;background:#0f0a06;opacity:0;transition:opacity .4s;pointer-events:none}
+.rfade.on{opacity:1}
+html.inroom body{overflow:hidden}
+/* the book open on the desk in 3D: its real pages, laid on the paper (book3d.js) */
+.b3stage{position:absolute;left:-3000px;top:0;width:1120px;height:760px;pointer-events:none;overflow:hidden}
+.b3w{position:absolute;inset:0;display:grid;grid-template-columns:560px 560px;font:17px/1.5 Kalam,"Comic Sans MS",cursive;color:var(--ink);text-align:left}
+.b3w>.page{height:760px;min-width:0;border-radius:0}
+.b3m,.b3m *{transform:none!important}
+.b3d{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s ease;z-index:1}
+.rtop,.rhint,.rread,.rprompt,.rsay,.rload{z-index:5}
+.b3d.lit{opacity:1}
+.b3d>div{pointer-events:none}
+.b3p{position:absolute;width:728px;height:988px;pointer-events:auto;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;cursor:pointer}
+.b3z{width:560px;height:760px;zoom:1.3;font:17px/1.5 Kalam,"Comic Sans MS",cursive;color:var(--ink);text-align:left}
+.b3z>.page{height:100%;margin:0}
+.b3p.lf .page{border-radius:8px 0 0 8px}.b3p.rt .page{border-radius:0 8px 8px 0}
+.b3p::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 90% 80% at 30% 20%,rgba(255,190,110,.10),rgba(255,190,110,0) 60%),radial-gradient(ellipse 120% 110% at 50% 45%,rgba(0,0,0,0) 55%,rgba(20,10,4,.38))}
+.b3p.lf::before{content:"";position:absolute;top:0;bottom:0;right:0;width:90px;z-index:2;pointer-events:none;background:linear-gradient(270deg,rgba(40,24,10,.42),rgba(40,24,10,0))}
+.b3p.rt::before{content:"";position:absolute;top:0;bottom:0;left:0;width:90px;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(40,24,10,.42),rgba(40,24,10,0))}
+.b3sh{position:absolute;inset:0;z-index:3;pointer-events:none;background:rgba(24,12,4,var(--sh,0))}
+.b3s{position:absolute;width:1456px;height:988px;pointer-events:none}
+.b3zs{width:1120px;height:760px;position:relative}
+.room.reading .rtop>div{visibility:hidden}
+.rread{position:absolute;left:50%;top:12px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:14px;background:rgba(18,10,6,.78);box-shadow:0 8px 24px rgba(0,0,0,.5);max-width:calc(100vw - 24px);flex-wrap:wrap;justify-content:center}
+.rread[hidden]{display:none}
+.rread .rbtn{min-height:40px;padding:6px 12px;font-size:19px}
+.rread .rbtn:disabled{opacity:.35;cursor:default}
+.rread #rwhere{min-width:14em;text-align:center;font:400 17px/1.2 "IM Fell English",Georgia,serif;color:#e8d8b8}
+.rread .sep{width:1px;align-self:stretch;background:rgba(226,208,168,.25);margin:0 4px}
+@media (max-width:640px){.rtop p{display:none}.rhint{font-size:13px;bottom:10px}}
+</style>
+<!-- the start screen: the Echo Depths thumbnail, LOAD, a loading bar while the cave is built, then ENTER -->
+<style>
+.start{position:fixed;inset:0;z-index:60;display:grid;place-items:center;overflow:hidden;background:#07050c;color:#efe4ff;opacity:1;transition:opacity .7s ease,visibility 0s linear}
+.start[hidden]{display:none}
+.start.out{opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s linear .7s}
+@media (min-width:761px){.start{zoom:1.25}}
+.sbg{position:absolute;inset:-4%;background:url(img/start/echo.webp) center 38%/cover no-repeat;filter:saturate(1.1) brightness(.62);animation:sDrift 26s ease-in-out infinite alternate}
+@keyframes sDrift{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.12) translate(-1.5%,-1%)}}
+.start::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 60% 52% at 50% 44%,rgba(7,5,12,.15),rgba(7,5,12,.72) 62%,#07050c 100%),linear-gradient(transparent 55%,rgba(7,5,12,.92))}
+.sember{position:absolute;z-index:2;bottom:-10px;width:var(--s);height:var(--s);border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c),0 0 22px var(--c);opacity:0;animation:sRise var(--d) linear var(--w) infinite}
+@keyframes sRise{0%{opacity:0;transform:translate(0,0)}12%{opacity:.9}80%{opacity:.6}100%{opacity:0;transform:translate(var(--x),-100vh)}}
+.sin{position:relative;z-index:3;width:min(680px,92vw);text-align:center;padding:24px 0}
+.skick{margin:0 0 6px;font:700 15px/1 Kalam,cursive;letter-spacing:.22em;text-transform:uppercase;color:#9fe8d8;text-shadow:0 0 14px rgba(80,230,200,.55)}
+.stitle{margin:0;font:400 clamp(52px,11vw,96px)/.95 "IM Fell English SC","IM Fell English",Georgia,serif;color:#f6ecff;text-shadow:0 0 18px rgba(170,130,255,.75),0 0 46px rgba(120,80,255,.55),0 4px 0 #1c1230;letter-spacing:.02em}
+.ssub{margin:14px auto 26px;max-width:470px;font:400 19px/1.45 Kalam,cursive;color:#e6dbf3;text-shadow:0 1px 4px #000,0 0 14px #000}
+.sact{display:grid;place-items:center;min-height:64px}
+.sbtn{appearance:none;border:2px solid #b99cff;border-radius:999px;background:linear-gradient(#2a1d48,#170f2a);color:#f3eaff;padding:12px 46px;font:400 26px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.14em;box-shadow:0 0 0 4px rgba(150,110,255,.16),0 0 26px rgba(150,110,255,.45);transition:transform .15s,box-shadow .2s}
+.sbtn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 0 0 5px rgba(150,110,255,.24),0 0 40px rgba(170,130,255,.7)}
+.sbtn.gold{border-color:#f0c674;background:linear-gradient(#5a3d14,#2e1d08);box-shadow:0 0 0 4px rgba(240,198,116,.18),0 0 30px rgba(240,198,116,.5);animation:sPulse 1.8s ease-in-out infinite}
+@keyframes sPulse{50%{box-shadow:0 0 0 7px rgba(240,198,116,.12),0 0 46px rgba(240,198,116,.75)}}
+.sbar{position:relative;width:min(440px,84vw);height:26px;border-radius:999px;border:2px solid #6f58a8;background:#0e0a19;box-shadow:inset 0 2px 8px #000,0 0 22px rgba(120,90,220,.35);overflow:hidden}
+.sbar[hidden],.sbtn[hidden]{display:none}
+.sbar i{position:absolute;inset:0 auto 0 0;width:var(--p,0%);background:linear-gradient(90deg,#33c7b1,#8f6bff 70%,#d6c6ff);box-shadow:0 0 16px #8f6bff;transition:width .25s ease-out}
+.sbar i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);background-size:220% 100%;animation:sShine 1.3s linear infinite}
+@keyframes sShine{from{background-position:120% 0}to{background-position:-120% 0}}
+.sbar span{position:absolute;inset:0;display:grid;place-items:center;font:700 14px/1 Kalam,cursive;color:#fff;text-shadow:0 1px 3px #000,0 0 8px #000}
+.snote{margin:12px 0 0;min-height:1.4em;font:400 15px/1.4 Kalam,cursive;color:#c9bce0;text-shadow:0 1px 4px #000,0 0 12px #000}
+.schap{display:flex;justify-content:center;gap:14px;margin-top:30px;flex-wrap:wrap}
+.schap figure{margin:0;width:150px;transform:rotate(var(--r));transition:transform .2s}
+.schap figure:hover{transform:rotate(0) translateY(-4px) scale(1.04)}
+.schap img{display:block;width:150px;height:84px;object-fit:cover;border-radius:6px;border:2px solid rgba(255,255,255,.18);box-shadow:0 8px 22px rgba(0,0,0,.6)}
+.schap figcaption{margin-top:6px;font:700 13px/1.2 Kalam,cursive;color:#cbbbe3}
+@media (prefers-reduced-motion:reduce){.sbg,.sember,.sbtn.gold,.sbar i::after{animation:none!important}}
+</style>
+<div class="start" id="start" hidden aria-label="The Lore Book: start">
+  <div class="sbg" role="img" aria-label="Echo Depths: the hooded guy, Chuck and the Miner in the crystal cave"></div>
+  <div class="sin">
+    <p class="skick">Project Code &middot; Echo Depths &middot; Diddy Realm</p>
+    <h1 class="stitle">The Lore Book</h1>
+    <p class="ssub">Everyone in the three worlds, written down. Knox keeps the book in the game room. Go and get it.</p>
+    <div class="sact">
+      <button class="sbtn" id="sload" type="button">Load</button>
+      <div class="sbar" id="sbar" hidden role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Loading the game room"><i id="sfill"></i><span id="spct">0%</span></div>
+      <button class="sbtn gold" id="senter" type="button" hidden>Enter</button>
+    </div>
+    <p class="snote" id="snote" aria-live="polite"></p>
+    <div class="schap" aria-hidden="true">
+      <figure style="--r:-4deg"><img src="img/start/pc.webp" alt=""><figcaption>1 &middot; Project Code</figcaption></figure>
+      <figure style="--r:1.5deg"><img src="img/start/ed.webp" alt=""><figcaption>2 &middot; Echo Depths</figcaption></figure>
+      <figure style="--r:4deg"><img src="img/start/dr.webp" alt=""><figcaption>3 &middot; Diddy Realm</figcaption></figure>
+    </div>
+  </div>
+</div>
+<div class="room" id="room" hidden aria-label="The Echo Depths game room">
+  <canvas id="rc" tabindex="0" aria-label="The game room in 3D: walk to Knox's desk and sit down to get the book"></canvas>
+  <div class="rtop">
+    <div><h1>The game room</h1><p>Echo Depths. Knox has the book at his desk in the corner.</p></div>
+  </div>
+  <div class="rload" id="rload">opening the cave...<small>(it can take a moment the first time)</small></div>
+  <div class="rdot" id="rdot" hidden></div>
+  <div class="rsay" id="rsay" hidden aria-live="polite"></div>
+  <div class="rprompt" id="rprompt" hidden><button class="rbtn gold" id="ract" type="button"></button><button class="rbtn" id="ract2" type="button" hidden></button></div>
+  <div class="rread" id="rread" hidden>
+    <button class="rbtn" id="rprev" type="button" aria-label="Previous page">&#8592;</button><span id="rwhere" aria-live="polite"></span><button class="rbtn" id="rnext" type="button" aria-label="Next page">&#8594;</button>
+    <span class="sep"></span>
+    <button class="rbtn" type="button" data-go3="contents">Contents</button><button class="rbtn" type="button" data-go3="pc" aria-label="Chapter 1, Project Code">1</button><button class="rbtn" type="button" data-go3="ed" aria-label="Chapter 2, Echo Depths">2</button><button class="rbtn" type="button" data-go3="dr" aria-label="Chapter 3, Diddy Realm">3</button>
+    <span class="sep"></span>
+    <button class="rbtn gold" id="rclose" type="button">close the book</button>
+  </div>
+  <div class="rhint" id="rhint"></div>
+  <div class="rfade" id="rfade"></div>
+</div>
+<script>
+// the room comes first (unless the address goes straight to a page); sitting at Knox's desk is the way to the book
+window.LORE=window.LORE||{};
+(function(){
+  const room=document.getElementById("room"),root=document.documentElement;
+  const h=location.hash.slice(1);
+  // the room's code only loads once LOAD is pressed (or the game room is asked for from the book)
+  const start=document.getElementById("start"),bar=document.getElementById("sbar"),fill=document.getElementById("sfill"),pct=document.getElementById("spct"),
+        note=document.getElementById("snote"),bLoad=document.getElementById("sload"),bEnter=document.getElementById("senter");
+  let state="idle",shown=0,want=0,creep=0,raf=0;
+  const NOTES=[[0,"lighting the candles..."],[.15,"waking up Knox..."],[.4,"Mimic and Pixel are picking their fighters..."],[.65,"Muppet's getting comfy on the couch..."],[.85,"dusting off the book..."],[.97,"almost there..."]];
+  function embers(){
+    if(start.querySelector(".sember"))return;
+    for(let i=0;i<22;i++){const e=document.createElement("i");e.className="sember";const c=["#7cf0d8","#b79bff","#8fe6ff","#d9c4ff"][i%4];
+      e.style.cssText=`left:${(Math.random()*100).toFixed(1)}%;--s:${(2+Math.random()*4).toFixed(1)}px;--c:${c};--d:${(7+Math.random()*9).toFixed(1)}s;--w:-${(Math.random()*12).toFixed(1)}s;--x:${((Math.random()-.5)*160).toFixed(0)}px`;
+      start.insertBefore(e,start.querySelector(".sin"))}
+  }
+  function showStart(){start.hidden=false;start.classList.remove("out");embers();setTimeout(()=>{const b=state==="loaded"?bEnter:state==="idle"?bLoad:null;b&&b.focus({preventScroll:true})},60)}
+  function paint(){
+    creep=Math.min(.12,creep+.0016);const tgt=Math.max(want,state==="loading"?creep:0);shown+=(tgt-shown)*.12;if(tgt-shown<.002)shown=tgt;
+    const p=Math.round(shown*100);fill.style.setProperty("--p",p+"%");pct.textContent=p+"%";bar.setAttribute("aria-valuenow",p);
+    let n="";for(const [at,t] of NOTES)if(shown>=at)n=t;if(state==="loading"&&note.textContent!==n&&!slow)note.textContent=n;
+    if(state==="loading"||shown<1)raf=requestAnimationFrame(paint);
+    else{bar.hidden=true;bEnter.hidden=false;note.textContent="the cave is open.";bEnter.focus({preventScroll:true})}
+  }
+  let slow=false;
+  function loadRoom(){
+    if(state!=="idle")return;state="loading";LORE.unlock&&LORE.unlock();
+    bLoad.hidden=true;bar.hidden=false;note.textContent=NOTES[0][1];raf=requestAnimationFrame(paint);
+    const sc=document.createElement("script");sc.type="module";sc.src="room.js";sc.onerror=()=>window.dispatchEvent(new CustomEvent("roomfail"));document.body.appendChild(sc);
+    setTimeout(()=>{if(state==="loading"){slow=true;note.textContent="still opening the cave... (slow connection?)"}},30000);
+    setTimeout(()=>{if(state==="loading")fail()},90000);
+  }
+  function fail(){state="failed";cancelAnimationFrame(raf);start.classList.add("out");setTimeout(()=>{start.hidden=true},700);room.hidden=true;root.classList.remove("inroom")}
+  window.addEventListener("roomprogress",e=>{want=Math.max(want,Math.min(.99,e.detail))});
+  window.addEventListener("roomloaded",()=>{if(state!=="loading")return;state="loaded";want=1});
+  window.addEventListener("roomfail",()=>{if(state!=="failed")fail()});
+  bLoad.addEventListener("click",loadRoom);
+  bEnter.addEventListener("click",()=>{LORE.unlock&&LORE.unlock();enter()});
+  function enter(){
+    start.classList.add("out");setTimeout(()=>{if(start.classList.contains("out"))start.hidden=true},720);
+    room.hidden=false;root.classList.add("inroom");
+    requestAnimationFrame(()=>requestAnimationFrame(()=>room.classList.add("on")));
+    window.dispatchEvent(new CustomEvent("roomshow"));
+    try{if(location.hash!=="#room")history.replaceState(null,"","#room")}catch(e){}
+    setTimeout(()=>{const c=document.getElementById("rc");if(c)c.focus({preventScroll:true})},60);
+  }
+  // asked for from the book (the "game room" button, or #room): load straight away, then ENTER
+  LORE.showRoom=function(){if(state==="loaded")return enter();if(state==="failed")return;showStart();loadRoom()};
+  LORE.hideRoom=function(){
+    if(!start.hidden){start.classList.add("out");setTimeout(()=>{start.hidden=true},700)}
+    room.classList.remove("on");root.classList.remove("inroom");
+    window.dispatchEvent(new CustomEvent("roomhide"));
+    setTimeout(()=>{if(!room.classList.contains("on"))room.hidden=true},460);
+    try{if(location.hash==="#room")history.replaceState(null,"","#cover")}catch(e){}
+    const b=document.getElementById("toroom");if(b)setTimeout(()=>b.focus({preventScroll:true}),480);
+  };
+  // (no 3D: no WebGL, or the room's code didn't load: the start screen goes and the book is there)
+  if(!h||h==="cover"||h==="room")showStart();
+})();
+</script>
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px 24px;max-width:1240px;margin:0 auto;padding:26px max(4vw,16px) 8px}
+.top h1{margin:0;font:400 clamp(34px,5vw,54px)/1 "IM Fell English SC","IM Fell English",Georgia,serif;color:#f1e4c6;letter-spacing:-.01em;text-shadow:0 2px 0 #000}
+.top p{margin:6px 0 0;color:#c4ab86;font-size:17px}
+.chnav{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chb{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid #6a4a33;background:#2a1b12;cursor:pointer;font:700 21px/1 Caveat,cursive;color:#e2d0a8}
+.chb b{display:inline-grid;place-items:center;width:24px;height:24px;margin-right:4px;border-radius:50%;background:#e2d0a8;color:#2a1b12;font-size:17px}
+.chb[aria-current=true]{background:radial-gradient(circle at 35% 30%,#f2d68e,var(--brass) 60%,#6e5020);color:#2a1a0e;border-color:#4a3414}
+.chb[aria-current=true] b{background:#2a1a0e;color:#f2d68e}
+/* the numbers in their circles: the handwriting font's digits sit off the middle of their line, so each digit's box is
+   trimmed to the digit itself (cap height to baseline) and that is centred */
+:is(.chb,.menu button) b i{font-style:normal;line-height:1;text-box:trim-both cap alphabetic;translate:-.08em 0}   /* (its digits lean right) */
+.find{display:flex;align-items:center;gap:8px;background:#2a1b12;border:2px solid #6a4a33;border-radius:12px;padding:4px 6px 4px 12px}
+.find label{font:700 20px/1 Caveat,cursive;color:#c4ab86;white-space:nowrap}
+.find input{width:12em;height:40px;border:0;background:transparent;font-size:16px;outline:none}
+.find button{height:40px;padding:0 14px;border-radius:9px;border:0;background:#5c3826;cursor:pointer;font:700 20px/1 Caveat,cursive}
+.tools{position:relative;display:flex;align-items:center;gap:10px}
+.cog{flex:none;width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;color:#2a1a0e;background:radial-gradient(circle at 35% 30%,#f2d68e,var(--brass) 55%,#6e5020);box-shadow:0 3px 0 #4a3414,0 6px 12px rgba(0,0,0,.4)}
+.cog svg{width:32px;height:32px;transition:transform .6s cubic-bezier(.3,.7,.3,1);filter:drop-shadow(0 1px 0 rgba(255,236,190,.35))}
+.cog:hover svg{transform:rotate(22.5deg)}
+.cog[aria-expanded=true] svg{transform:rotate(45deg)}
+.cog:focus-visible,.sw:focus-visible,.set input:focus-visible{outline:3px solid #f2d68e;outline-offset:3px}
+.set{position:absolute;right:0;top:calc(100% + 12px);z-index:20;width:min(300px,calc(100vw - 32px));padding:18px 20px 16px;border-radius:6px;color:var(--ink);background:var(--paper);box-shadow:inset 0 0 40px rgba(120,84,40,.35),0 18px 40px rgba(0,0,0,.55),0 0 0 2px #2a170e}
+.set[hidden]{display:none}
+.set h2{margin:0 0 10px;font:400 24px/1.1 "IM Fell English SC","IM Fell English",Georgia,serif}
+.set .row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font:400 18px/1.2 "IM Fell English",Georgia,serif}
+.sw{flex:none;position:relative;width:58px;height:32px;border-radius:16px;border:2px solid #5c3826;background:#b9a27a;cursor:pointer;padding:0}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f2d68e,var(--brass) 60%,#6e5020);box-shadow:0 2px 3px rgba(0,0,0,.4);transition:transform .2s}
+.sw[aria-checked=true]{background:#7c2a22}
+.sw[aria-checked=true]::after{transform:translateX(26px)}
+.set input[type=range]{flex:1;accent-color:#7c2a22;height:32px;cursor:pointer}
+.set input[type=range]:disabled{opacity:.4}
+.set output{width:3em;text-align:right;font:700 20px/1 Caveat,cursive}
+.set small{display:block;margin-top:8px;font:400 15px/1.35 Kalam,cursive;color:#6a5238}
+.toroom{flex:none;min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid #6a4a33;background:#2a1b12;cursor:pointer;font:700 21px/1 Caveat,cursive;color:#e2d0a8;white-space:nowrap}
+.toroom:hover{background:#3a2618}
+@media (max-width:640px){.top{grid-template-columns:minmax(0,1fr)}.find{flex:1}.find input{width:auto;flex:1}}
+</style>
+<header class="top">
+  <div>
+    <h1>The Lore Book</h1>
+    <p>The hooded guy's book: three worlds, and everyone he met in them. Knox wrote chapter 2 and helped with chapter 3.</p>
+    <nav class="chnav" aria-label="Chapters">
+      <button class="chb" data-go="cover">Cover</button>
+      <button class="chb" data-go="pc"><b><i>1</i></b> Project Code</button>
+      <button class="chb" data-go="ed"><b><i>2</i></b> Echo Depths</button>
+      <button class="chb" data-go="dr"><b><i>3</i></b> Diddy Realm</button>
+    </nav>
+  </div>
+  <div class="tools">
+    <button class="toroom" id="toroom" type="button" title="Back to the Echo Depths game room">game room</button>
+    <form class="find" id="find" role="search">
+      <label for="q">find</label>
+      <input id="q" list="names" placeholder="a name..." autocomplete="off">
+      <datalist id="names"></datalist>
+      <button type="submit">open</button>
+    </form>
+    <button class="cog" id="cog" aria-expanded="false" aria-controls="set" aria-label="Settings: music and sound" title="Settings: music and sound">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10.24 2.77L10.73 0.67A11.4 11.4 0 0 1 13.27 0.67L13.76 2.77A9.4 9.4 0 0 1 16.00 3.49L17.63 2.09A11.4 11.4 0 0 1 19.69 3.58L18.85 5.57A9.4 9.4 0 0 1 20.24 7.47L22.38 7.29A11.4 11.4 0 0 1 23.17 9.71L21.33 10.82A9.4 9.4 0 0 1 21.33 13.18L23.17 14.29A11.4 11.4 0 0 1 22.38 16.71L20.24 16.53A9.4 9.4 0 0 1 18.85 18.43L19.69 20.42A11.4 11.4 0 0 1 17.63 21.91L16.00 20.51A9.4 9.4 0 0 1 13.76 21.23L13.27 23.33A11.4 11.4 0 0 1 10.73 23.33L10.24 21.23A9.4 9.4 0 0 1 8.00 20.51L6.37 21.91A11.4 11.4 0 0 1 4.31 20.42L5.15 18.43A9.4 9.4 0 0 1 3.76 16.53L1.62 16.71A11.4 11.4 0 0 1 0.83 14.29L2.67 13.18A9.4 9.4 0 0 1 2.67 10.82L0.83 9.71A11.4 11.4 0 0 1 1.62 7.29L3.76 7.47A9.4 9.4 0 0 1 5.15 5.57L4.31 3.58A11.4 11.4 0 0 1 6.37 2.09L8.00 3.49A9.4 9.4 0 0 1 10.24 2.77ZM15.30 6.05A6.8 6.8 0 0 1 18.67 10.70L15.68 10.70A3.9 3.9 0 0 0 14.37 8.90ZM18.67 13.30A6.8 6.8 0 0 1 15.30 17.95L14.37 15.10A3.9 3.9 0 0 0 15.68 13.30ZM12.83 18.75A6.8 6.8 0 0 1 7.36 16.97L9.79 15.21A3.9 3.9 0 0 0 11.90 15.90ZM5.84 14.87A6.8 6.8 0 0 1 5.84 9.13L8.26 10.89A3.9 3.9 0 0 0 8.26 13.11ZM7.36 7.03A6.8 6.8 0 0 1 12.83 5.25L11.90 8.10A3.9 3.9 0 0 0 9.79 8.79ZM13.60 12A1.6 1.6 0 1 0 10.40 12A1.6 1.6 0 1 0 13.60 12Z"/><circle cx="12" cy="12" r="7.90" fill="none" stroke="#f2d68e" stroke-opacity=".4" stroke-width=".7"/></svg>
+    </button>
+    <div class="set" id="set" role="dialog" aria-label="Settings" hidden>
+      <h2>Settings</h2>
+      <div class="row"><span id="lm">Music</span><button class="sw" id="swm" role="switch" aria-checked="true" aria-labelledby="lm"></button></div>
+      <div class="row"><label for="vol">Volume</label><input type="range" id="vol" min="0" max="100" step="1" value="50"><output id="volo" for="vol">50%</output></div>
+      <div class="row"><span id="lp">Page turn sound</span><button class="sw" id="swp" role="switch" aria-checked="true" aria-labelledby="lp"></button></div>
+      <small>Each chapter has its own music, made from that world's sounds, slowed down, deep in the cave. It starts after your first click or tap.</small>
+    </div>
+  </div>
+</header>
+
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:14px max(3vw,12px) 34px;position:relative}
+.book{position:relative;z-index:1;touch-action:pan-y;background:linear-gradient(160deg,#5a3422,#43261a 55%,#341d13);border-radius:22px;padding:22px 22px 30px;margin-right:52px;box-shadow:0 40px 70px rgba(0,0,0,.6),0 0 0 2px #2a170e,inset 0 0 0 3px #6a4230,inset 0 0 50px rgba(0,0,0,.45)}
+.book::before{content:"";position:absolute;inset:8px;border:2px dashed rgba(230,190,140,.16);border-radius:16px;pointer-events:none}
+.corner-b{position:absolute;width:44px;height:44px;background:linear-gradient(135deg,#e2c47e,var(--brass) 45%,#7a5a26);pointer-events:none;z-index:3}
+.corner-b.tl{top:-2px;left:-2px;clip-path:polygon(0 0,100% 0,0 100%);border-top-left-radius:20px}
+.corner-b.tr{top:-2px;right:-2px;clip-path:polygon(0 0,100% 0,100% 100%);border-top-right-radius:20px}
+.corner-b.bl{bottom:-2px;left:-2px;clip-path:polygon(0 0,100% 100%,0 100%);border-bottom-left-radius:20px}
+.corner-b.br{bottom:-2px;right:-2px;clip-path:polygon(100% 0,100% 100%,0 100%);border-bottom-right-radius:20px}
+.spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:clamp(600px,84vh,780px);position:relative;perspective:2600px;border-radius:8px;box-shadow:0 2px 0 #cbb68c,0 4px 0 #a78f66,0 6px 0 #cbb68c,0 8px 0 #a78f66,0 10px 0 #c2ad83,0 12px 0 #8a7350}
+.spread::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:130px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(40,24,10,.6),rgba(40,24,10,0) 70%);pointer-events:none;z-index:4}
+.ribbon{position:absolute;top:-6px;left:calc(50% - 11px);width:22px;height:calc(100% + 30px);pointer-events:none;z-index:5;filter:drop-shadow(2px 3px 2px rgba(0,0,0,.45))}
+.ribbon i{display:block;width:100%;height:100%;background:linear-gradient(90deg,rgba(0,0,0,.18),transparent 40%,rgba(255,255,255,.12) 60%,rgba(0,0,0,.2)),var(--rib);clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 14px),0 100%);transition:background-color .5s}
+.tabs{position:absolute;right:max(3vw,12px);top:70px;display:flex;flex-direction:column;gap:6px;z-index:0}
+.tab{width:64px;height:88px;border:0;border-radius:0 12px 12px 0;cursor:pointer;font:700 18px/1 Caveat,cursive;color:#fff;box-shadow:inset 6px 0 8px rgba(0,0,0,.25),3px 3px 0 rgba(0,0,0,.35);transition:transform .18s;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;text-orientation:mixed;padding-left:8px}
+.tab:hover,.tab[aria-current=true]{transform:translateX(8px)}
+.tab{height:76px;background:var(--tc,#d9c49a);text-shadow:0 1px 2px rgba(0,0,0,.55)}
+.tab[data-sec=c]{color:var(--ink);text-shadow:none}
+.tab[hidden]{display:none}
+/* the chapters: the book's leather and paper change with the world you're in */
+html[data-ch=pc] .book{background:linear-gradient(160deg,#3b4542,#2a322f 55%,#1d2321)}
+html[data-ch=pc] .page{--paper:#ddd4ba}
+html[data-ch=dr] .book{background:linear-gradient(160deg,#521519,#370d11 55%,#230709)}
+html[data-ch=dr] .page{--paper:#cfb68f;box-shadow:inset 0 0 90px rgba(96,22,18,.5)}
+html[data-ch=dr] body{background:radial-gradient(ellipse 70% 55% at 50% 42%,rgba(210,50,40,.16),transparent 70%),repeating-linear-gradient(92deg,rgba(0,0,0,.18) 0 2px,transparent 2px 9px,rgba(255,220,170,.03) 9px 11px,transparent 11px 23px),linear-gradient(180deg,#211012,#140a0b 60%,#0d0607);background-attachment:fixed}
+.tab.b{background:var(--beat)}.tab.e{background:var(--effect)}.tab.m{background:var(--melody);color:#1f2a10}.tab.v{background:var(--voice)}.tab.s{background:#2c1c13;color:#e2d0a8}
+</style>
+<main class="wrap">
+  <nav class="tabs" aria-label="Sections of this chapter">
+    <button class="tab" data-sec="c">chapter</button>
+    <button class="tab" data-sec="b">beats</button>
+    <button class="tab" data-sec="e">effects</button>
+    <button class="tab" data-sec="m">melodies</button>
+    <button class="tab" data-sec="v">voices</button>
+    <button class="tab" data-sec="x" hidden>others</button>
+    <button class="tab" data-sec="s">story</button>
+  </nav>
+  <div class="closed" id="closed">
+    <div class="cvr" id="cvr">
+      <span class="corner-b tl"></span><span class="corner-b tr"></span><span class="corner-b bl"></span><span class="corner-b br"></span>
+      <svg class="emb" viewBox="0 0 40 30" aria-hidden="true"><path d="M4 28 C4 10 12 2 20 2 C28 2 36 10 36 28 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 28 C12 16 15 10 20 10 C25 10 28 16 28 28" fill="currentColor" opacity=".35"/><circle cx="23.5" cy="18" r="1.6" fill="currentColor"/></svg>
+      <h2>The Lore Book</h2>
+      <p class="tag">three worlds, and everyone in them</p>
+      <nav class="menu" aria-label="Open the book at a chapter">
+        <button data-open="pc" style="--cc:#3b4542"><b><i>1</i></b><span>Project Code<small>the robot world</small></span></button>
+        <button data-open="ed" style="--cc:#7a4a2c"><b><i>2</i></b><span>Echo Depths<small>the caves - by Knox</small></span></button>
+        <button data-open="dr" style="--cc:#7a1c22"><b><i>3</i></b><span>Diddy Realm<small>Velvet's warped realm - by Knox and me</small></span></button>
+        <button data-open="contents" class="mc">or open at the contents</button>
+      </nav>
+      <div class="clasp" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="book" id="book">
+    <span class="corner-b tl"></span><span class="corner-b tr"></span><span class="corner-b bl"></span><span class="corner-b br"></span>
+    <div class="spread" id="spread" aria-live="polite"></div>
+    <div class="ribbon" aria-hidden="true"><i></i></div>
+  </div>
+
+<style>
+.ctl{display:flex;align-items:center;justify-content:center;gap:16px;margin:30px 52px 0 0}
+.ctl button{width:56px;height:52px;border-radius:50%;border:0;cursor:pointer;font:700 26px/1 Caveat,cursive;color:#2a1a0e;background:radial-gradient(circle at 35% 30%,#f2d68e,var(--brass) 55%,#6e5020);box-shadow:0 3px 0 #4a3414,0 6px 12px rgba(0,0,0,.4)}
+.ctl button:active{transform:translateY(2px);box-shadow:0 1px 0 #4a3414}
+.ctl button:disabled{opacity:.35;cursor:default}
+.ctl span{font:400 19px/1.2 "IM Fell English",Georgia,serif;color:#d8bf98;min-width:13em;text-align:center}
+.hint{text-align:center;margin:10px 52px 0 0;font-size:14px;color:#9a7f5c}
+.ctl .shut{width:auto;padding:0 18px;border-radius:26px;font-size:22px}
+/* the book shut: its front cover, with a menu to open it at a chapter */
+.closed{display:none;justify-content:center;padding:6px 0 26px;perspective:2400px}
+html[data-state=closed] .closed{display:flex}
+html[data-state=closed] .book,html[data-state=closed] .ctl,html[data-state=closed] .hint,html[data-state=closed] .tabs{display:none}
+.cvr{position:relative;width:min(560px,92vw);min-height:clamp(600px,84vh,780px);padding:54px 46px 44px 58px;border-radius:10px 22px 22px 10px;text-align:center;color:#e9c877;transform-origin:left center;
+ background:linear-gradient(90deg,rgba(0,0,0,.5) 0 22px,rgba(255,220,170,.08) 22px 26px,transparent 26px),radial-gradient(ellipse 80% 60% at 55% 40%,rgba(255,190,110,.12),transparent 70%),linear-gradient(160deg,#5a3422,#43261a 55%,#341d13);
+ box-shadow:12px 6px 0 -2px #d6c193,14px 10px 0 -2px #a88f63,0 40px 70px rgba(0,0,0,.6),0 0 0 2px #2a170e,inset 0 0 0 3px #6a4230,inset 0 0 60px rgba(0,0,0,.5)}
+.cvr::before{content:"";position:absolute;inset:18px 18px 18px 40px;border:2px solid rgba(233,200,119,.45);border-radius:6px 14px 14px 6px;pointer-events:none}
+.cvr .emb{width:84px;height:64px;margin:18px auto 6px;display:block;filter:drop-shadow(0 1px 0 rgba(0,0,0,.6))}
+.cvr h2{margin:0;font:400 clamp(44px,6vw,64px)/1 "IM Fell English SC","IM Fell English",Georgia,serif;color:#e9c877;text-shadow:0 1px 0 #6e5020,0 -1px 0 rgba(0,0,0,.6),0 0 18px rgba(233,200,119,.25)}
+.cvr .tag{margin:8px 0 0;font:italic 400 20px/1.2 "IM Fell English",Georgia,serif;color:#cdb07a}
+.menu{display:grid;gap:12px;margin:38px auto 0;max-width:400px}
+.menu button{display:flex;align-items:center;gap:14px;min-height:66px;padding:8px 16px;border-radius:12px;border:2px solid #b8914a;border-left:10px solid var(--cc,#b8914a);background:rgba(20,10,6,.5);color:#f1e4c6;text-align:left;font:400 26px/1.05 "IM Fell English",Georgia,serif;cursor:pointer;transition:transform .18s,background-color .18s;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.menu button b{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f2d68e,var(--brass) 60%,#6e5020);color:#2a1a0e;font:700 22px/1 Caveat,cursive}
+.menu small{display:block;margin-top:2px;font:400 15px/1.2 Kalam,cursive;color:#c4ab86}
+.menu button:hover,.menu button:focus-visible{transform:translateX(6px);background:rgba(184,145,74,.2)}
+.menu .mc{justify-content:center;min-height:44px;border-style:dashed;border-left-width:2px;font:700 21px/1 Caveat,cursive;background:transparent;box-shadow:none;color:#d8bf98}
+.clasp{position:absolute;right:-6px;top:50%;width:34px;height:70px;transform:translateY(-50%);border-radius:8px 0 0 8px;background:linear-gradient(90deg,#7a5a26,#e2c47e 40%,var(--brass) 70%,#6e5020);box-shadow:0 3px 6px rgba(0,0,0,.5)}
+.cvr.closing{animation:cvrShut .7s cubic-bezier(.25,.7,.35,1) both}
+@keyframes cvrShut{0%{transform:rotateY(-110deg);opacity:0}100%{transform:rotateY(0);opacity:1}}
+/* opening: the clasp lets go, the shut book slides to where it will lie open, and the cover swings over on its spine */
+.cvr.unlatch{animation:lift .3s ease-out forwards}
+.cvr.unlatch .clasp{animation:unlatch .3s cubic-bezier(.5,0,.75,0) forwards}
+.cvr.latch .clasp{animation:latch .4s cubic-bezier(.2,.8,.3,1)}
+@keyframes lift{to{transform:translateY(-3px) scale(1.008)}}
+@keyframes unlatch{0%{transform:translateY(-50%)}35%{transform:translateY(-50%) translateX(-3px)}100%{transform:translateY(-50%) translateX(26px) rotate(14deg);opacity:0}}
+@keyframes latch{0%{transform:translateY(-50%) translateX(26px) rotate(14deg);opacity:0}70%{transform:translateY(-50%) translateX(-3px);opacity:1}100%{transform:translateY(-50%)}}
+.cvr.wait .emb{animation:glow 1.1s ease-in-out infinite}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px rgba(255,214,130,.85))}}
+.board{position:absolute;z-index:30;pointer-events:none;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform}
+.board.out{transform-origin:left center}
+.board>i{position:absolute;inset:0;z-index:9;opacity:0;pointer-events:none}
+.board .cvr{width:100%;height:100%;min-height:0;box-sizing:border-box;margin:0}
+.board .clasp{display:none}
+.board.out>i{border-radius:10px 22px 22px 10px;background:linear-gradient(270deg,rgba(10,6,3,.75),rgba(10,6,3,.25))}
+.board.in{transform-origin:right center;overflow:hidden;box-sizing:border-box;padding:22px 0 30px 22px;border-radius:22px 0 0 22px;box-shadow:0 0 0 2px #2a170e,0 40px 70px rgba(0,0,0,.5)}
+.board.in::before{content:"";position:absolute;top:0;bottom:0;left:0;right:-40px;border-radius:22px;box-shadow:inset 0 0 0 3px #6a4230,inset 0 0 50px rgba(0,0,0,.45);pointer-events:none}
+.board.in::after{content:"";position:absolute;top:8px;bottom:8px;left:8px;right:-40px;border:2px dashed rgba(230,190,140,.16);border-radius:16px;pointer-events:none}
+.board.in>i{border-radius:22px 0 0 22px;background:linear-gradient(90deg,rgba(10,6,3,.7),rgba(10,6,3,.2))}
+.board .half{grid-template-columns:minmax(0,1fr);border-radius:8px 0 0 8px}
+.board .half::after{display:none}
+.lshade{position:absolute;top:0;bottom:0;left:50%;width:50%;z-index:5;pointer-events:none;background:linear-gradient(90deg,rgba(20,12,6,.75),rgba(20,12,6,.35))}
+.ctl,.hint,.tabs{transition:opacity .5s}
+html[data-state=opening] :is(.ctl,.hint,.tabs){opacity:0;pointer-events:none}
+html[data-state=opening] .closed.keep{display:flex}
+/* Knox's page in chapter 3: he shakes his mask off, then looks right at you, eyes glowing. And stays like that.
+   (the resting styles are how it ends, so with motion turned off he's simply unmasked, eyes lit) */
+.kx{position:relative;height:100%;aspect-ratio:310/720;max-width:88%}
+.kx .kq{position:absolute;inset:0;transform-origin:50% 39%;animation:kxShake 1.1s ease-in-out .9s both}
+.draw .kx img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;object-position:bottom}
+.kx .km{opacity:0;transform-origin:50% 33%;animation:kxOff .9s cubic-bezier(.25,.1,.55,1) 1.55s both}
+.kx .ke{animation:kxGlow .8s linear 2.1s both}
+@keyframes kxShake{0%,100%{transform:none}12%{transform:translateX(-1.5%) rotate(-13deg)}28%{transform:translateX(1.5%) rotate(12deg)}44%{transform:translateX(-1.5%) rotate(-13deg)}60%{transform:translateX(1.5%) rotate(13deg)}78%{transform:rotate(-5deg)}90%{transform:rotate(2deg)}}
+@keyframes kxOff{0%{opacity:1;transform:none}100%{opacity:0;transform:translate(48%,58%) rotate(80deg)}}
+.kx.done,.kx.done *,.kx.early,.kx.early *{animation:none!important}   /* a page being turned away keeps how it was */
+.kx.early .km{opacity:1;transform:none}
+.kx.early .ke{opacity:0}
+/* Artemiy's page in chapter 3: after 25 s his drawing turns into a photo taped into the book. It plays once and stays
+   on the lightning. (as with Knox, the resting styles are how it ends) */
+.arx{position:relative;width:100%;height:100%;display:flex;justify-content:center;align-items:flex-end}
+.draw .arx .ard{opacity:0;animation:arOut .5s ease 25s both}
+.arx .arp{position:absolute;left:0;right:0;top:15%;padding:9px 9px 6px;background:#f3ead8;box-shadow:0 8px 18px rgba(40,24,10,.4);transform:rotate(-3deg);animation:arIn .4s ease-out 25s both}
+.arx .arp::before,.arx .arp::after{content:"";position:absolute;top:-12px;width:86px;height:26px;background:rgba(236,222,180,.78);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.arx .arp::before{left:-14px;transform:rotate(-24deg)}
+.arx .arp::after{right:-14px;transform:rotate(22deg)}
+.arx .arf{aspect-ratio:16/9;background:#000 url("img/v3/artemiy_gif.webp") 100% 0/1500% 100% no-repeat;animation:arPlay 1.17s steps(14,end) 25s both}
+.arx .arp span{display:block;margin-top:5px;text-align:center;font:700 22px/1 Caveat,cursive;color:#3a2a1c}
+@keyframes arPlay{from{background-position:0 0}to{background-position:100% 0}}
+@keyframes arIn{from{opacity:0;transform:rotate(-3deg) scale(.95)}to{opacity:1;transform:rotate(-3deg)}}
+@keyframes arOut{from{opacity:1}to{opacity:0}}
+.arx.done,.arx.done *,.arx.early,.arx.early *{animation:none!important}
+.draw .arx.early .ard{opacity:1}
+.arx.early .arp{opacity:0}
+/* the diary page at the end of chapter 3: a photo taped in, there from the start */
+.arx.dx .arp{left:13%;right:13%;top:3%;transform:rotate(-2.5deg)}
+.draw .arx.dx .arp img{display:block;width:100%;max-width:none;max-height:none;height:auto;aspect-ratio:4/5}
+
+/* ...and when the photo flashes, his lightning strikes the whole book */
+.strike{position:absolute;inset:-12px;z-index:40;pointer-events:none}
+.strike::before{content:"";position:absolute;inset:-80px;background:radial-gradient(ellipse at 50% 38%,#fff,rgba(226,216,255,.7) 45%,rgba(200,190,255,0) 80%);opacity:var(--f,0)}
+.strike svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.skyflash{position:fixed;inset:0;z-index:100;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.96),rgba(214,204,255,.75) 60%,rgba(150,130,230,.55));opacity:0}
+body.zap>:not(.skyflash):not(script){transform:translate(var(--qx,0),var(--qy,0)) rotate(var(--qr,0))}
+@keyframes kxGlow{0%{opacity:0}25%{opacity:1}38%{opacity:.3}55%{opacity:1}100%{opacity:1}}
+
+img.ink{opacity:0;transition:opacity .6s}
+img.ink.in{opacity:1}
+</style>
+  <div class="ctl">
+    <button id="prev" aria-label="Previous page">&#8592;</button>
+    <span id="where"></span>
+    <button id="next" aria-label="Next page">&#8594;</button>
+    <button id="shut" class="shut" aria-label="Close the book">close the book</button>
+  </div>
+  <p class="hint">Turn pages with the page corners, the arrows, your arrow keys or a swipe. Music and sound: the cog at the top.</p>
+</main>
+
+<style>
+.page{position:relative;padding:32px 38px 44px;color:var(--ink);background-color:var(--paper);background-image:radial-gradient(circle at 70% 64%,transparent 52px,rgba(140,96,50,.15) 55px,transparent 58px),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .18 0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");box-shadow:inset 0 0 70px rgba(120,84,40,.42);overflow:hidden}
+.page.l{border-radius:8px 2px 2px 8px;background-image:linear-gradient(90deg,transparent 80%,rgba(90,60,30,.16)),radial-gradient(circle at 70% 64%,transparent 52px,rgba(140,96,50,.15) 55px,transparent 58px),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .18 0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.page.r{border-radius:2px 8px 8px 2px;background-image:linear-gradient(270deg,transparent 80%,rgba(90,60,30,.16)),radial-gradient(circle at 30% 72%,transparent 44px,rgba(140,96,50,.13) 47px,transparent 50px),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .18 0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.page.r{display:flex;flex-direction:column}
+.txt{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding-right:6px;scrollbar-width:thin;scrollbar-color:#a8875c transparent}
+.txt::-webkit-scrollbar{width:6px}.txt::-webkit-scrollbar-thumb{background:#a8875c;border-radius:3px}
+.folio{position:absolute;bottom:14px;left:0;right:0;text-align:center;font:400 15px/1 "IM Fell English",Georgia,serif;color:var(--ink2);letter-spacing:.06em}
+.turnc{position:absolute;bottom:0;width:64px;height:64px;border:0;padding:0;background:transparent;cursor:pointer;z-index:2}
+.turnc::before{content:"";position:absolute;bottom:0;width:30px;height:30px;transition:width .2s,height .2s;box-shadow:-3px -3px 6px rgba(60,36,14,.25)}
+.turnc.nx{right:0}.turnc.pv{left:0}
+.turnc.nx::before{right:0;background:linear-gradient(135deg,#f1e2bf 0 48%,#b89c6c 50%,transparent 52%);border-radius:0 0 8px 0;transform:scaleX(-1) scaleY(-1);transform-origin:center}
+.turnc.pv::before{left:0;background:linear-gradient(225deg,#f1e2bf 0 48%,#b89c6c 50%,transparent 52%);border-radius:0 0 0 8px;transform:scaleY(-1) scaleX(-1)}
+.turnc:hover::before,.turnc:focus-visible::before{width:46px;height:46px}
+.code{position:absolute;top:20px;left:28px;font:700 30px/1 Caveat,cursive;color:var(--ink2)}
+.code small{font-size:20px;margin-left:6px;opacity:.8}
+.draw{position:absolute;inset:56px 24px 64px;display:flex;justify-content:center;align-items:flex-end}
+.draw img{max-height:100%;max-width:88%;width:auto}
+.side{position:absolute;right:34px;bottom:44px;font:700 25px/1.1 Caveat,cursive;max-width:60%;text-align:right}
+.side svg{display:block;margin:0 0 4px auto;width:70px;height:60px}
+.name{margin:0;font:400 clamp(32px,3.6vw,46px)/1.05 "IM Fell English",Georgia,serif;letter-spacing:-.01em}
+.name em{font-style:normal;font-size:.58em;color:var(--ink2);margin-left:10px}
+.r hr,.toc hr{border:0;border-top:2px solid var(--rule);margin:12px 0}
+dl{margin:0 0 6px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px}
+dt{font-weight:700}
+dd{margin:0}
+.lbl{font-weight:700;margin:6px 0 2px}
+.notes p{margin:0 0 9px 18px}
+.pencil{color:#7c6a58;font-style:italic}
+.foot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap}
+.stamps{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stamp{font:400 clamp(20px,2.2vw,28px)/1 "IM Fell English",Georgia,serif;padding:8px 16px 6px;border:4px solid currentColor;border-radius:12px;transform:rotate(-6deg);opacity:.86;-webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='2'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 1.9'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='2'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 1.9'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.stamp+.stamp{transform:rotate(4deg)}
+.stamp.struck{opacity:.5;text-decoration:line-through;text-decoration-thickness:3px}
+.sig{font:700 24px/1 Caveat,cursive;white-space:nowrap;margin-left:auto}
+.sig b{letter-spacing:5px;margin-left:12px}
+.sig.two{font-size:20px;white-space:normal;text-align:right}
+.sig.two b{margin:0 6px 0 4px}
+.cover h2{margin:34px 0 6px;font:400 clamp(46px,6vw,76px)/1 "IM Fell English SC","IM Fell English",Georgia,serif;letter-spacing:-.02em}
+.cover p{margin:0 0 10px;font-size:19px;max-width:28em}
+.cover img{display:block;height:min(30vh,250px);margin:14px auto 0}
+.chap .chn{margin-top:26px;font:700 32px/1 Caveat,cursive;color:var(--ink2)}
+.chap h2{margin-top:4px}
+.chap .sub{font:italic 400 21px/1.2 "IM Fell English",Georgia,serif;color:var(--ink2);margin-bottom:14px}
+.chap img{height:min(26vh,220px)}
+.toc .chs a{font:400 1.45em/1.2 "IM Fell English",Georgia,serif;padding:8px 0;align-items:baseline}
+.toc .chs small{font:400 .62em/1 Kalam,cursive;color:var(--ink2);margin-left:8px}
+.sig .hd{display:inline-block;width:28px;height:22px;vertical-align:-4px;margin-left:6px}
+.cover .ret{position:absolute;left:34px;bottom:40px;font:700 23px/1.1 Caveat,cursive;transform:rotate(-3deg)}
+.toc h3{margin:0 0 4px;font:400 1.5em/1.1 "IM Fell English",Georgia,serif}
+.toc .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc a{display:flex;gap:8px;align-items:center;color:var(--ink);text-decoration:none;padding:2px 0;border-bottom:1px dashed rgba(96,70,47,.35);min-height:1.75em}
+.toc a:hover{color:var(--red)}
+.toc a span{font:700 1.2em/1 Caveat,cursive;color:var(--ink2);width:1.7em;flex:none}
+.toc a i{margin-left:auto;font-style:normal;color:var(--ink2);font-size:.88em}
+.toc .story{margin-top:16px}
+.toc .grid .story{margin-top:0}
+.toc .dh{margin-top:10px}
+.cast{position:absolute;inset:70px 20px 56px;display:flex;justify-content:center;align-items:flex-end;gap:2%}
+.cast img{max-height:100%;max-width:46%}
+.story-t{font:700 26px/1 Caveat,cursive;color:var(--ink2)}
+.journal p{margin:0 0 12px}
+.page.l .lt,.page.l .jl{display:none}
+.page.l.split{display:flex;flex-direction:column}
+.page.l.split .lt{display:block;margin-top:30px}
+.page.l.split .cast{position:static;height:30%;flex:none;margin:8px 0 12px}
+.page.l.split .jl{display:block;overflow:hidden}
+.page.r.split>.story-t,.page.r.split>.name,.page.r.split>hr{display:none}
+</style>
+
+<style>
+/* the page turn: a leaf lifts at the spine and turns over, front and back both drawn, shading moving across it */
+.leaf{position:absolute;top:0;bottom:0;width:50%;transform-style:preserve-3d;z-index:6;will-change:transform}
+.leaf.fwd{left:50%;transform-origin:left center;animation:flipF var(--dur) cubic-bezier(.42,.04,.22,1) forwards}
+.leaf.bwd{left:0;transform-origin:right center;animation:flipB var(--dur) cubic-bezier(.42,.04,.22,1) forwards}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid}
+.face>.page{height:100%}
+.face.back{transform:rotateY(180deg)}
+.face::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0}
+.leaf.fwd .face.front::after{background:linear-gradient(90deg,rgba(30,18,8,.55),rgba(30,18,8,.05) 60%,rgba(255,240,210,.18));animation:shadeOut var(--dur) ease-in forwards}
+.leaf.fwd .face.back::after{background:linear-gradient(270deg,rgba(30,18,8,.55),rgba(30,18,8,.05) 60%,rgba(255,240,210,.18));animation:shadeIn var(--dur) ease-out forwards}
+.leaf.bwd .face.front::after{background:linear-gradient(270deg,rgba(30,18,8,.55),rgba(30,18,8,.05) 60%,rgba(255,240,210,.18));animation:shadeOut var(--dur) ease-in forwards}
+.leaf.bwd .face.back::after{background:linear-gradient(90deg,rgba(30,18,8,.55),rgba(30,18,8,.05) 60%,rgba(255,240,210,.18));animation:shadeIn var(--dur) ease-out forwards}
+.drop{position:absolute;top:0;bottom:0;width:50%;z-index:5;pointer-events:none;animation:drop var(--dur) ease-in-out forwards}
+.drop.fwd{left:50%;background:linear-gradient(90deg,rgba(20,12,6,.55),transparent 55%)}
+.drop.bwd{left:0;background:linear-gradient(270deg,rgba(20,12,6,.55),transparent 55%)}
+@keyframes flipF{0%{transform:rotateY(0)}12%{transform:rotateY(-12deg) translateZ(2px)}100%{transform:rotateY(-180deg)}}
+@keyframes flipB{0%{transform:rotateY(0)}12%{transform:rotateY(12deg) translateZ(2px)}100%{transform:rotateY(180deg)}}
+@keyframes shadeOut{0%{opacity:0}50%{opacity:1}100%{opacity:1}}
+@keyframes shadeIn{0%{opacity:1}50%{opacity:1}100%{opacity:0}}
+@keyframes drop{0%{opacity:0}45%{opacity:1}100%{opacity:0}}
+</style>
+
+<script>
+{
+const C={beat:["Beats","b"],effect:["Effects","e"],melody:["Melodies","m"],voice:["Voices","v"],other:["Others","x"]};
+const RED="red",GREEN="green",AMBER="amber",INK="ink";
+const P2=[
+{id:"b1",cat:"beat",name:"Knox",title:"the Woodpecker",age:"don't ask a bird his age",what:"a woodpecker, and the one who writes the books down here",
+ notes:["That's me. I write the books: every polo in the Depths, what they are, and whether you can trust them. This one's the newest.",
+ "When the ink runs out I peck my notes into the margins. You'll find a few.",
+ "I gave this book to the hooded guy, Chuck and Artemiy when they walked into the game room, so they'd know who's who.",
+ "When Velvet's creatures came, Artemiy got the hooded guy and me out. I'm the one who knocked three times on Dr. Corvus' door.",
+ "Last note: the hooded guy was taken into a warped place. Corvus and I are the only two down here with wings, so we flew in after him."],
+ marks:[["THAT'S ME",INK]],side:"the one writing this"},
+{id:"b2",cat:"beat",name:"The Rattlesnake",age:"24 (old, for a snake)",what:"a rattlesnake",
+ notes:["Really friendly. Talks a lot, hugs a lot.",
+ "Just don't get bitten by accident. His venom takes three minutes to kick in, so if it happens, go straight to Dr. Corvus. Don't walk. Run.",
+ "He always says sorry afterwards."],
+ marks:[["FRIEND",GREEN]],side:"3 minutes. RUN to Corvus."},
+{id:"b3",cat:"beat",name:"The Fox",age:"12 in fox years (that's 77 in human years)",what:"a fox who knows every cave down here",
+ notes:["Super friendly. If you're new down here, find him first.",
+ "He can guide you through the caves and everything: every tunnel, every shortcut, every bit of the maze Silk hasn't webbed up yet.",
+ "Follow his tail and you won't get lost."],
+ marks:[["FRIEND",GREEN]],side:"follow the tail"},
+{id:"b4",cat:"beat",name:"The Miner",age:"???",what:"a miner who never stopped mining",
+ notes:["He came down here to mine and never stopped. Not to eat, not to sleep. His skin and flesh rotted away while he worked, and he just kept going.",
+ "Now he's one of us. Weird, but that's okay.",
+ "He can still talk, he just prefers not to. Mostly you hear his pickaxe somewhere inside the walls.",
+ "He's a good guy."],
+ marks:[["NEUTRAL",AMBER]],side:"listen for the pickaxe"},
+{id:"b5",cat:"beat",name:"Tusk",age:"52",
+ notes:["Grumpy sometimes, but not really that bad.",
+ "He's skeptical of the hooded guy. The hooded guy's an outsider, not from the Echo Depths, and Tusk doesn't trust outsiders.",
+ "Give him time. He comes around."],
+ marks:[["FRIEND",GREEN]],side:"grumpy. not bad."},
+{id:"e1",cat:"effect",name:"The Zombie DJ",age:"???",what:"a zombie with a scratching disc on his face",
+ notes:["Kind of crazy, to be honest.",
+ "He scratches the disc on his own face. Don't ask me how that works.",
+ "Not with us, not against us. He just wants the music to keep going."],
+ marks:[["NEUTRAL",AMBER]],side:"scratches his own face"},
+{id:"e2",cat:"effect",name:"The Hooded Guy",age:"???",what:"an outsider: a normal human, with green eyes under the hood",
+ notes:["We don't know his name. He'd rather not tell us, for some reason.",
+ "He's a good guy though. Chuck explained it: the hooded guy and his friends saved Chuck from the robot world that kept him locked up. That's why Chuck brought him down here. All weird, but sure.",
+ "He's not from the Echo Depths, so most of the cave didn't trust him at first. Tusk still doesn't.",
+ "He wandered off into the maze with things following him. He found a crowbar, but he never swung it: he just backed away, holding it in both hands, until he hit the wall. That's where Artemiy found him.",
+ "He read this book in the game room, and he's the one who found Dr. Corvus' page.",
+ "In Velvet's crypt he fought off a whole crowd of shadows Velvet summoned. In the end he was taken into a warped place, along with Velvet."],
+ marks:[["FRIEND",GREEN]],side:"never swung the crowbar"},
+{id:"e3",cat:"effect",name:"Pearl",title:"the Lure",age:"156",what:"an anglerfish girl who lives in the sea under the Depths",
+ notes:["Pearl comes up out of the water now and then, and on land she's lovely. She sits by the shore, talks with anyone who passes, asks how everyone's doing and remembers all our names.",
+ "She wears a pearl necklace and always keeps her little light on.",
+ "But down in the water, nobody knows. When her light goes back under, it drifts off into the deep where no one can follow, and things that swim after it don't always come back up. Is that her, or something else down there? I can't say for sure."],
+ marks:[["FRIEND on land",GREEN],["? in the water",AMBER]],side:"On land: sweet. In water: ???"},
+{id:"e4",cat:"effect",name:"Volta",title:"the Eel",age:"19 (young, for an eel)",what:"an electric eel from the flooded tunnels under the cave",
+ notes:["Lives in the black pools. You only see his eyes before the shock.","Works for Velvet: Velvet lets him into the dry tunnels, and he keeps everyone out of the water.","He hums when he's charged, so if the lights flicker, he's close.",
+ "He's never once passed up a chance to zap someone who got too close to the pools. If you hear humming near the water, back away slowly."],
+ marks:[["EVIL",RED]],side:"lights flicker = he's near"},
+{id:"e5",cat:"effect",name:"Dusty",title:"the Mothman",age:"6 (old, for a moth)",what:"a moth as big as a person",
+ notes:["Friendly! Shy, and follows any light he sees, Chuck's glow most of all.","Leaves dust on everything he touches.","Sees in total darkness and always warns us when something's coming.",
+ "He sleeps close to Chuck's glow. Once he flew straight into one of the screens in the game room because it was the brightest thing there. Pixel thought it was hilarious.","We love moths."],
+ marks:[["FRIEND",GREEN]],side:"we love moths <3"},
+{id:"m1",cat:"melody",name:"Silk",title:"the Spider",age:"87",what:"a cave spider who spins webs across the maze",
+ notes:["Knows every tunnel. Half the maze's dead ends are her webs.","Feels your footsteps through her threads, so she always knows where you are.","Collects secrets and sells them to Velvet.",
+ "She's patient. She'll wait for days for you to walk into the wrong web. Never take a gift wrapped in silk."],
+ marks:[["EVIL",RED]],side:"don't touch the threads"},
+{id:"m2",cat:"melody",name:"Chuck",age:"???",what:"the leader of the Depths",
+ notes:["The main guy down here. Extremely powerful, and the leader of the Depths. Nobody here messes with him.",
+ "Super nice though. Just strict sometimes.",
+ "The hooded guy and his friends saved him from the robot world that kept him locked up, so he brought the hooded guy down here to say thank you.",
+ "When Velvet let his creatures into the game room, Chuck locked in and fought them so the rest of us could run.","In the crypt he took on Velvet himself and kept the hooded guy behind him.","That glow Dusty follows? That's Chuck."],
+ marks:[["SAFE",GREEN]],side:"the boss (a nice one)"},
+{id:"m3",cat:"melody",name:"Artemiy",age:"27",what:"the main helper with one of the rooms",
+ notes:["Main helper with one of the rooms. If something needs doing, Artemiy's already doing it.",
+ "Somehow nobody has ever asked why his skin is purple. Oh well.",
+ "He found the hooded guy and Chuck at the end of the maze.","When Velvet attacked the game room, he led the hooded guy and me out.","In the crypt he lit the way for everyone, and got hurt doing it."],
+ marks:[["SAFE",GREEN]],side:"lights the way"},
+{id:"m4",cat:"melody",name:"Mimic",age:"22",what:"a guy with a piano thing on his head (or a piano thing with a guy under it)",
+ notes:["This one's interesting. He found that weird piano hat and put it on his own head. Now it's actively controlling his body, so the guy you see isn't quite... right in the head anymore. He did this to himself.",
+ "Super friendly though.","Best friends with Pixel. The two of them play games all day in the game room.",
+ "Sometimes the keys play by themselves when he's asleep."],
+ marks:[["SAFE",GREEN]],side:"the hat is in charge"},
+{id:"m5",cat:"melody",name:"Pixel",age:"3 (since he came out of the screen)",what:"an 8-bit guy who came out of one of the screens in the game room",
+ notes:["One day he just climbed out of one of the screens in the game room. Oh well.",
+ "Now he's best friends with Mimic, and they play games all day.",
+ "Not much else to say, except that sometimes he glitches way too loudly."],
+ marks:[["SAFE",GREEN]],side:"glitches LOUD"},
+{id:"v1",cat:"voice",name:"Velvet",title:"the Vampire",age:"413 (looks 50-something, don't tell him that)",what:"a vampire, king of the dark tunnels",
+ notes:["The most dangerous thing down here. Sings so beautifully you forget to run.","Hates light, and hates any music he didn't start.","Keeps Silk, Volta and the shadow creatures on his side with promises.","Can't be beaten in the dark, and nothing we have can stop him."],
+ marks:[["EVIL",RED]],side:"DON'T OPEN THE DOOR FOR HIM"},
+{id:"v2",cat:"voice",name:"The Banshee",age:"198 (looks 18)",what:"Velvet's daughter",
+ notes:["Velvet made her use her banshee scream on us, against her will.","In the crypt she broke free.",
+ "Fixed this page after the realm. I had her wrong: she was never on his side. Her dad made her do all of it.",
+ "She said sorry to all of us, and thanked us for stopping him. She's one of us now."],
+ marks:[["FRIEND",GREEN],["EVIL?",RED,"x"]],side:"his daughter"},
+{id:"v3",cat:"voice",name:"Muppet",title:"P.K4",age:"27 when he died. been dead a long time since",what:"a rapper who died long ago, cast in a lot of bandages",
+ notes:["Real name P.K4, but everyone calls him Muppet.",
+ "A rapper who died a long, long time ago. They wrapped him in a cast with a lot of bandages.",
+ "Now he's somehow back, because of something Dr. Corvus did. Nobody talks about how.",
+ "He's chill. Super chill. Too chill.","He smoked a lot of... yeah. That's where the smoke rings come from."],
+ marks:[["SAFE",GREEN]],side:"too chill"},
+{id:"v4",cat:"voice",name:"The Puppet",age:"a few months (Corvus made it this year)",what:"a puppet Dr. Corvus made for a little project",
+ notes:["Dr. Corvus made it for a little project.","It isn't real, don't worry. Just a puppet.","It sounds like a wind-up toy when it moves.",
+ "Still, I'd rather it didn't look at me like that."],
+ marks:[["NEUTRAL",AMBER]],side:"just a puppet. probably."},
+{id:"v5",cat:"voice",name:"Dr. Corvus",title:"the Plague Doctor",age:"nobody knows - older than Velvet",what:"the cave's doctor, in the old infirmary past the bone tunnels",
+ notes:["Dr. Corvus came down to the Depths when the sickness first spread, the same sickness that turned Velvet into what he is now. He patched up half the cave and never once took off his mask.",
+ "They say he made a cure that put Velvet to sleep for a hundred years, and that the last vial is still somewhere in his infirmary.",
+ "He talks in riddles and smells of old herbs, but if anyone can stop Velvet for good, it's him.","Knock three times. He doesn't open for anyone who doesn't.",
+ "He's also the reason Muppet is walking around again, and he made the Puppet. Don't ask what he's working on next.",
+ "Later: in the crypt his potion burst into light and weakened Velvet, but Velvet got away. Then he flew after the hooded guy with me."],
+ marks:[["SAFE",GREEN]],side:"knock knock knock"}
+];
+const S2=[
+{id:"story-1",n:1,title:"The Cave",cast:["m2","e2"],text:["Chuck brought the hooded guy down to his cave, to thank him for saving him from the robot world that kept him locked up. Most of us didn't trust an outsider down here.",
+ "He wandered off into the maze, and things followed him. He found a crowbar, but he never hit anything with it. He just backed away, holding it in both hands, until there was nowhere left to go.",
+ "That's where Artemiy found them."]},
+{id:"story-2",n:2,title:"Game Over",cast:["m4","m5"],text:["Artemiy, Chuck and the hooded guy walked into the game room, where Mimic and Pixel were playing. I gave them this book.",
+ "He flipped past Pearl, Volta, Dusty and Silk, and stopped on Velvet's page. That's when Velvet let Silk, Volta and his creatures in.",
+ "Chuck locked in and fought them. Artemiy got the hooded guy and me out, and on the way he found Dr. Corvus' page: if anyone can stop Velvet, it's him.",
+ "We ran to the old infirmary. I knocked three times, and the door opened."]},
+{id:"story-3",n:3,title:"The Last Echo",cast:["v1","v2"],text:["Velvet's crypt. Before the Banshee got there, the hooded guy had to fight off a crowd of shadows Velvet summoned.",
+ "Then the Banshee came. Her father made her scream at us, until she broke free.",
+ "Chuck fought Velvet and kept the hooded guy behind him. Artemiy lit the way and got hurt. Dr. Corvus threw a potion that burst into light and weakened Velvet, but Velvet escaped.",
+ "At the end, the hooded guy and Velvet were taken up into a warped dimension. Corvus and I are the only two with wings. We flew in after them."],end:"To be continued."}
+];
+
+// ---- Chapter 1: Project Code (the hooded guy writes; he never learned most of their names, so he names them by what they are)
+const P1=[
+{id:"b1",cat:"beat",name:"The Beanie",age:"???",what:"a guy in a beanie with a robot eye",role:"the snitch",
+ notes:["He was standing right there in the neon street when the robot with the piano-key grin scanned my buddy. He saw the whole thing.",
+ "A second later every light in the city turned red. He told them about us. I'm sure of it.",
+ "In the facility he hunted us through the gear halls. I punched him once. He deserved more.",
+ "When the crystal broke, some of the robots came back to themselves. Not him. He's still evil."],
+ marks:[["EVIL",RED]],side:"snitch."},
+{id:"b2",cat:"beat",name:"Visor",age:"???",what:"a guard in a visor helmet",role:"guards the facility",
+ notes:["He's the facility's guard. Nothing gets in or out without passing him.",
+ "He never leaves his post. The gear on his helmet never stops turning, and as long as it turns, he's watching.",
+ "He never had to chase us himself. That's what the others are for."],
+ marks:[["EVIL",RED]]},
+{id:"b3",cat:"beat",name:"Skull Bot",age:"???",what:"a robot with a skull for a face",role:"burns things",
+ notes:["Watch the gauge on its helmet. When the needle climbs, step back: it vents steam.",
+ "When the needle hits the top, run. It opens its mouth and shoots huge fireballs.",
+ "It chased us down the red street on the first night, and again through the gear halls in the facility.",
+ "It hid and searched with the Beanie, looking behind every gear for us. It didn't look behind the right one."],
+ marks:[["EVIL",RED]]},
+{id:"b4",cat:"beat",name:"The Hologram",age:"???",what:"a simple hologram",
+ notes:["Just light from a projector. Walk through it and you feel nothing.",
+ "I only saw it once, flickering red in the street behind the robot that scanned us. Then it was gone.",
+ "I don't know what it's for. I haven't seen it much. That's all I've got."],
+ marks:[["NEUTRAL",AMBER]]},
+{id:"b5",cat:"beat",name:"The Arcade",age:"older than me",what:"an arcade machine",role:"a game that plays itself",
+ notes:["There's nothing to do with it. No coin, no buttons: the game plays itself, automatically, for you.",
+ "It's alive. Whatever's on that screen is watching you.",
+ "Touching it was not a good idea. Leave it alone and it leaves you alone."],
+ marks:[["NEUTRAL",AMBER]],side:"DON'T touch it"},
+{id:"e1",cat:"effect",name:"Chuck",age:"???",what:"a demon",role:"a prisoner, then our fighter",
+ notes:["They kept him in a cage deep in the facility, chained up, with a padlock locked over his chest.",
+ "We broke the lock. The chains fell off and green light came pouring out of him. He's strong. Really strong.",
+ "He fought his way out with us, punching robots right across the gear halls.",
+ "At the end he helped us destroy the mind-crystal. He climbed up it and smashed it with his fists.",
+ "He told me his name later: Chuck. He said thank you, and that one day he'd show me where he's from. He did. That's chapter 2."],
+ marks:[["FRIEND",GREEN]]},
+{id:"e2",cat:"effect",name:"The Clock Guy",age:"???",what:"a guy with an alarm clock for a hat",role:"my buddy",
+ notes:["The first one I met after the crash. He saw me in the neon street, panicked, and his alarm went off. Then he waved. We've been buddies ever since.",
+ "His alarm isn't just loud. When it goes off it hits like a wave. In the crystal room it knocked the TV Bot flat.",
+ "He got scanned first. Green tick. That's when it all went red.",
+ "Without him I'd still be in that facility."],
+ marks:[["FRIEND",GREEN]]},
+{id:"e3",cat:"effect",name:"Me",title:"the hooded guy",age:"???",what:"a normal human",role:"the one writing this",
+ notes:["I came down in a rocket over a city of robots, and crashed. The rocket didn't make it.",
+ "I don't tell people my name. Don't ask.",
+ "No powers. I have my fists, and later a rocket launcher I found in a storeroom in the facility.",
+ "My hood stayed up for this whole chapter. At the very end, when the crystal was gone, I took it off. Green eyes, a normal face. Nothing special."],
+ marks:[["THAT'S ME",INK]]},
+{id:"e4",cat:"effect",name:"TV Bot",age:"???",what:"a robot with a TV in its chest",role:"calls the others",
+ notes:["The bulb on its antenna is the problem. It sends out radio waves, and in the blink of an eye every robot nearby knows where it is and comes running.",
+ "The bars on its screen jump at every sound. It's always listening, so keep quiet around it.",
+ "I punched it across the hall when the robots woke up. Chuck punched it again later. The clock guy's alarm flattened it in the crystal room. It keeps getting back up."],
+ marks:[["EVIL",RED]],side:"see it = more are coming"},
+{id:"e5",cat:"effect",name:"Dome Bot",age:"???",what:"a robot with a glass dome",
+ notes:["The cog inside its dome never stops, and the radar dish on its side turns to follow you.",
+ "It was in the facility the whole time, never far from us. I never found out what it does.",
+ "I don't know much about this one. What I do know: it's evil. Still."],
+ marks:[["EVIL",RED]]},
+{id:"m1",cat:"melody",name:"Key-Teeth",age:"???",what:"a robot with piano keys for teeth",role:"the one who started it all",
+ notes:["The one who started it all.",
+ "He stepped in front of us in the neon street, smiled that piano-key grin, waved, and ran a scanning beam over my buddy. Green tick. A second later the whole city turned red.",
+ "The facility, the chase, the cage, the crystal: all of it goes back to him.",
+ "I hate him."],
+ marks:[["EVIL",RED]]},
+{id:"m2",cat:"melody",name:"Organ Bot",age:"???",what:"a robot with organ pipes",role:"noise",
+ notes:["Loud. Its pipes blow one long note, and it never stops.",
+ "Loud and evil. There's not much more to it than that."],
+ marks:[["EVIL",RED]]},
+{id:"m3",cat:"melody",name:"The Crystal",age:"older than the facility",what:"a small crystal",role:"answers songs",
+ notes:["Not the big one. This little crystal grows out of a rock at the big crystal's feet.",
+ "When the big one turned red, so did it. Then the Singer sang, and it turned blue and shot a beam of light up into the big crystal.",
+ "It didn't pick a side. It answered her song, that's all.",
+ "It's still there, humming."],
+ marks:[["NEUTRAL",AMBER]]},
+{id:"m4",cat:"melody",name:"Plasma Bot",age:"???",what:"a robot with lightning in its dome",
+ notes:["The lightning crawling around inside its dome isn't for show. Touch the dome and it goes straight through you.",
+ "It stood in the hall with all the others, eyes glowing red, the night they brought us in.",
+ "When the crystal broke and the others came to, it was still evil. I keep my distance."],
+ marks:[["EVIL",RED]]},
+{id:"m5",cat:"melody",name:"Cradle Bot",age:"???",what:"a robot with a Newton's cradle",
+ notes:["It smiles. Don't fall for it.",
+ "It came after us with the rest of them, the little balls on its head clicking the whole time, click, click, click, like it was counting down.",
+ "Not friendly. Never was."],
+ marks:[["EVIL",RED]]},
+{id:"v1",cat:"voice",name:"The Nutcracker",age:"???",what:"a wind-up toy soldier",role:"the hunter",
+ notes:["You hear him winding up before he moves. When you hear it, run.",
+ "He was on our backs from the very first night. He chased us down the red street in the city, and again through the gear halls in the facility.",
+ "I hit him with the rocket launcher. It slowed him down. I don't think it stopped him."],
+ marks:[["EVIL",RED]]},
+{id:"v2",cat:"voice",name:"The Singer",age:"???",what:"a robot girl",role:"sang the crystal awake",
+ notes:["We found her in the room with the big crystal. She jumped when she saw us. Then she smiled.",
+ "When the crystal turned red and took over every robot's head, she sang. The little crystal answered her and turned blue, and that's what started breaking the big one.",
+ "Without her song we'd never have broken it.",
+ "She's on our side."],
+ marks:[["FRIEND",GREEN]]},
+{id:"v3",cat:"voice",name:"Half and Half",age:"???",what:"half man, half machine",role:"doesn't take sides",
+ notes:["One half a person in a suit, the other half metal.",
+ "He doesn't really care which side is talking, the robots or us. He listens, shrugs, and does his own thing."],
+ marks:[["NEUTRAL",AMBER]]},
+{id:"v4",cat:"voice",name:"The Veiled One",age:"???",what:"someone in a black hood with gold trim",role:"robot cultist",
+ notes:["Another hood. Not like mine.",
+ "A robot cultist. They worship the machines, and they keep their head down and sing to them.",
+ "They never tried to stop us. They never tried to help either."],
+ marks:[["NEUTRAL",AMBER]]},
+{id:"v5",cat:"voice",name:"The Sleeper",age:"???",what:"a glitching polo",role:"harmless",
+ notes:["It keeps glitching between so many different people. Every time I looked, it was someone else.",
+ "Through all of it, its eyes stay half shut.",
+ "It never hurt anything. It just glitches."],
+ marks:[["NEUTRAL",AMBER]]}
+];
+const S1=[
+{id:"story-1",n:1,title:"Crash Landing",cast:["e3","e2"],text:["I came down at night, in a rocket, over a city full of lights. The landing went fine for about two seconds. Then the rocket tipped over, and that was the end of it.",
+ "I climbed out and checked my map. A red X where I'd crashed, a river, and past the river a city with a little red robot drawn on it. I should have gone the other way.",
+ "The city was all neon, signs and windows buzzing in every colour. The first one I met was a guy with an alarm clock for a hat. He saw me, panicked, and his alarm went off so loud the windows shook. Then he waved. He's been my buddy ever since.",
+ "We didn't get far. A robot with piano keys for teeth stepped in front of us, smiled, and ran a scanning beam over my buddy. Green tick. The guy in the beanie next to him saw the whole thing, and a hologram flickered behind them.",
+ "A second later every light in the city turned red. They knew about us now.",
+ "We ran. The Skull Bot and the Nutcracker came after us down the red street. Then a ring of light closed around us, and everything went white.",
+ "When I could see again, it was dark. Searchlights swept over us. Then the lights came on: a hall full of robots standing in their pods, rows and rows of them, every one with glowing red eyes.",
+ "That's how we ended up in their facility."]},
+{id:"story-2",n:2,title:"Wind-Up",cast:["e3","e1"],text:["The robots in the pods woke up one by one: the TV Bot, the Beanie, the Skull Bot, the Nutcracker, and more than I could count.",
+ "I don't have powers. I have fists. I punched the TV Bot across the hall and the Beanie right after it. Lasers flew everywhere, and the clock guy's alarm went off again.",
+ "We ran down a hall full of turning gears, the Skull Bot and the Nutcracker right behind us. We hid behind a gear as big as a house while the Skull Bot and the Beanie looked everywhere but behind it.",
+ "Deeper in there was a green room with a cage. Someone was chained up inside: horns, a skull face, a padlock over his chest. We broke the lock. The chains fell off and green light came pouring out of him. That was Chuck, though I didn't know his name yet.",
+ "With Chuck on our side, things changed. In a storeroom full of shelves I found a rocket launcher. When the Nutcracker caught up with us again, I fired it, while Chuck punched robots across the hall.",
+ "At the end of the gear halls was a room with a giant blue crystal, and a robot girl standing in front of it. She jumped when she saw us. Then she smiled.",
+ "The whole place clicked and ticked and turned around us, like one giant wind-up toy."]},
+{id:"story-3",n:3,title:"Crystal",cast:["v2","m3"],text:["Then the crystal changed. It went from blue to red, and red threads came out of it and ran into the head of every robot in the facility. That's what had been controlling them all along: a mind-crystal.",
+ "They all came at us at once. The clock guy's alarm blasted the TV Bot flat. Chuck took on the Beanie. I got hit. A lot.",
+ "Then the Singer sang. At the foot of the big crystal a little one grew out of a rock, red like the rest. When she sang, it turned blue and shot a beam of light straight up into the big one, and something deep inside it started to burn.",
+ "I fired the rocket launcher at it. Chuck climbed right up the crystal and smashed it with his fists until it cracked from top to bottom. Then it burst into a thousand pieces.",
+ "Everything went quiet. Over the city, a beam of light went up into the sky and faded. One by one the robots came to, dazed, like they'd woken up from a very long sleep. Not all of them were good after that. Some of them were just evil on their own.",
+ "The little crystal was still there, blue, humming.",
+ "So I took my hood off. Green eyes, a normal face. Nothing special.",
+ "Chuck said thank you, and that one day he'd show me where he's from."],end:"Next: chapter 2, Knox's book."}
+];
+
+// ---- Chapter 3: Diddy Realm (the hooded guy writes; Knox pecks a few notes in the margins)
+const P3=[
+{id:"b1",cat:"beat",by:"knox",name:"Rewind",age:"21",what:"a glitching guy with tape over his eyes",
+ notes:["Everything about him skips and rewinds. He moves, then jumps back and does it again, like a tape that's been played way too many times.",
+ "I didn't see this one myself. Nightfall told me: in the castle, Rewind jumped him and RagDeWann. He hit Nightfall, glitched him, laughed about it, and then glitched himself right out of the realm.",
+ "Where he went, nobody knows. Not back here, I hope."],
+ marks:[["EVIL",RED]]},
+{id:"b2",cat:"beat",by:"knox",name:"Stitch",age:"We don't fucking care",what:"a scarecrow with a stitched-up sack for a face",
+ notes:["He and Grinner came at ME. Corvus and I had just landed in the graveyard, and there they were.",
+ "One button eye, one real eye, a stitched-up grin. Straw for arms, but he grabs hard.",
+ "Corvus threw a flash of light right in their faces, and we got out of there.",
+ "Later he went after MineCF too. MineCF knocked him flat. Good.",
+ "He doesn't care who you are. He just attacks."],
+ marks:[["EVIL",RED]]},
+{id:"b3",cat:"beat",by:"knox",name:"Static",age:"It's a TV",what:"a man with an old TV for a head",
+ notes:["The first thing I saw in the graveyard: him, standing behind the fence, watching Corvus and me walk past.",
+ "Nothing on his screen but snow. He never says a word. Just static.",
+ "I knocked on his screen once to see if anyone was home. More static. He didn't follow us, so: not a friend, not a threat. He's just there."],
+ marks:[["NEUTRAL",AMBER]]},
+{id:"b4",cat:"beat",by:"knox",name:"Grinner",age:"61",what:"a man in a suit who never stops grinning",
+ notes:["He was with Stitch in the graveyard. Neat suit, neat hair, and a grin that's way too wide.",
+ "He smiled at me like we were old friends. Then he went for me, right alongside Stitch. Both of them at once.",
+ "He kept grinning the whole time. He doesn't blink either. I watched him for a long time to make sure. Not once.",
+ "Don't trust a smile like that."],
+ marks:[["EVIL",RED]]},
+{id:"b5",cat:"beat",by:"hooded",name:"The Clock Guy",age:"24",what:"my buddy, in a work apron",
+ notes:["My buddy since the crash in chapter 1. New clothes now: a work apron full of tools.",
+ "He finally told me how he got here. When Chuck took me down to the Depths, he was going to stay behind in the robot city. Then he changed his mind and came through the portal after me. Too late: by then we were already gone, and he was down there all alone.",
+ "He walked around the caves until Velvet found him. Velvet brought him here and dropped him off to work for him, as his cleaner and repairer.",
+ "That's why he was already here when we all found each other again.",
+ "We took on the Warden together in the dungeon, and in the throne room his alarm knocked Velvet's shadows right back.",
+ "A few scratches. That's all."],
+ marks:[["FRIEND",GREEN]]},
+{id:"e1",cat:"effect",by:"hooded",name:"Sharex",title:"the hooded guy",age:"24",what:"me, hood off, raygun in hand",
+ notes:["That's me. My name is Sharex. I never told anyone, not in Chapter I and not in Chapter II. Now it's written down.",
+ "The hood's off for good, and I carry a raygun now.",
+ "Portal Pinny threw us all over the map. I woke up alone, saw Dial, and ran, straight into Izakito. He helped me up.",
+ "At the dungeon under the castle I blasted the gate open with the raygun.",
+ "The clock guy and I fought the Warden. I finished him off.",
+ "Only some scratches."],
+ marks:[["THAT'S ME",INK]]},
+{id:"e2",cat:"effect",by:"knox",name:"Knox",title:"the Woodpecker",age:"Don't ask a bird his age",what:"a woodpecker. Masked, most of the time",img:"e2_nomask",anim:"knox",
+ notes:["Sup, I'm back.",
+ "Corvus and I are the only two with wings, so we didn't fall out of Portal Pinny like everyone else. We flew in after them and landed in a graveyard.",
+ "Stitch and Grinner jumped me there. Corvus got me out.",
+ "In the castle, Corvus and I were first into the throne room. Velvet was waiting.",
+ "I wear a mask now. It gave me some kind of power. What kind? No idea. But I'm guessing it helped me in the fight against Velvet.",
+ "That's me with it off, by the way. A bit beaten up. I'm FINE."],
+ marks:[["THAT'S ME",INK]]},
+{id:"e3",cat:"effect",by:"knox",name:"Specimen",age:"He seems... 30-ish",what:"a head in a jar",
+ notes:["A head floating upside down in a jar of green liquid, on a body, with a tag around his neck like something out of a lab. I couldn't read the tag.",
+ "He was standing behind the graveyard fence when we landed, glowing a little.",
+ "He blinks when you tap the glass. Don't tap the glass. Ask RagDeWann."],
+ marks:[["NEUTRAL",AMBER]]},
+{id:"e4",cat:"effect",by:"hooded",name:"The Host",age:"22, before she died",what:"a TV journalist, always glitching",
+ notes:["She was a journalist, before. Then Velvet took her life.",
+ "That's what happens when you die in the Pinny Realm: your soul can't go to heaven. It stays trapped here, and it either glitches or corrupts. Hers came back trapped and corrupted, glitching a step ahead of herself.",
+ "Those glitches are power, and that's why the Warden wanted them. In the dungeon she walked right into him, and he unhinged his jaw and swallowed her whole.",
+ "When I beat him, she glitched back out of him, hurt, and fell to the floor.",
+ "In the throne room she tore into Velvet with those glitches. He had it coming.",
+ "And somehow she made it back into her own body. Lucky. She came home with us."],
+ marks:[["FRIEND",GREEN]]},
+{id:"e5",cat:"effect",by:"knox",name:"Error",age:"No one knows",what:"a ghost in a sheet full of holes",
+ notes:["He floated right up next to me in the graveyard. He didn't say anything and he didn't do anything. He just floated there.",
+ "A sheet with holes for eyes, and a few more holes that shouldn't be there.",
+ "Wherever he floats, things stop working for a second. My pen stopped writing when he went past. The ink came back after."],
+ marks:[["NEUTRAL",AMBER]]},
+{id:"m1",cat:"melody",by:"knox",name:"The Organist",age:"200",what:"the castle's organ player",
+ notes:["Long black hair, and organ pipes on his back like wings. Not real wings. I checked.",
+ "He plays in Velvet's castle day and night. That music you hear in every hall? Him.",
+ "He plays for Velvet, but I never saw him lift a finger for him either."],
+ marks:[["NEUTRAL",AMBER]]},
+{id:"m2",cat:"melody",by:"knox",name:"Nightfall",age:"18",what:"lost in the realm; full of stars",
+ notes:["One of the friends lost in this realm. Purple hair full of stars, a swirl on his face, and a suit.",
+ "He was already in the little house when Corvus and I found it, with the clock guy and RagDeWann.",
+ "In the castle he searched with RagDeWann. Rewind jumped them and hit him, and now his body glitches. That's what happens in here when a monster with those powers hurts you.",
+ "In the throne room he stood with the rest of us against Velvet's shadows."],
+ marks:[["FRIEND",GREEN]]},
+{id:"m3",cat:"melody",by:"hooded",name:"Dial",age:"69",what:"a man with a telephone dial for a mouth",
+ notes:["The first thing I saw when I woke up in the realm. I was lying across a grave, and he was standing right over it: hat, monocle, and an old telephone dial where his mouth should be.",
+ "The second I got up, he charged at me. I hadn't done anything to him. I still don't know why.",
+ "So I ran. Straight into Izakito."],
+ marks:[["EVIL",RED]]},
+{id:"m4",cat:"melody",by:"knox",name:"Dr. Corvus",title:"the Plague Doctor",age:"Nobody knows",what:"the plague doctor from chapter 2",
+ notes:["We flew in together, him and me. Too smart to get hurt, as always.",
+ "When Stitch and Grinner jumped me in the graveyard, Corvus threw a flash of light right in their faces. That's how we got away.",
+ "Last time, in the crypt, his potion only weakened Velvet. Not this time. While Izakito held Velvet down, Corvus threw it, it burst into light, and Velvet turned to stone."],
+ marks:[["FRIEND",GREEN]]},
+{id:"m5",cat:"melody",by:"hooded",name:"RagDeWann",age:"15",what:"lost in the realm; shades and a teal top",
+ notes:["Another friend lost in the realm. Shades on, always a little too calm, even when things go bad.",
+ "Knox and Corvus found him in the little house, with Nightfall and my buddy.",
+ "He looked beat up, so I asked him what happened. He said some dude with his head upside down in a jar attacked him, because he tapped the glass.",
+ "I think I know who he's talking about. Knox has a page on him.",
+ "In the castle he and Nightfall searched together. He was right there when Rewind went for Nightfall."],
+ marks:[["FRIEND",GREEN]]},
+{id:"v1",cat:"voice",by:"knox",name:"The Banshee",age:"198 (looks 18)",what:"Velvet's daughter",
+ notes:["I fixed my page on her in chapter 2. I had her wrong.",
+ "Back in the crypt Velvet made her scream at us. She never wanted to. He forced her.",
+ "When Portal Pinny opened, he brought her into the realm with him, and in the castle he kept his own daughter locked in a cage in the throne room.",
+ "When the realm shattered she fell back into the Depths with us. She said sorry, for everything. Her dad made her do all of it. Then she thanked us for stopping him."],
+ marks:[["FRIEND",GREEN]]},
+{id:"v2",cat:"voice",by:"hooded",name:"Izakito",age:"17",what:"lost in the realm; purple hair, a ZKT shirt",
+ notes:["Lost in the realm like the others. When I ran from Dial, I ran straight into him. He helped me up, and we walked on together.",
+ "We found MineCF fighting Stitch, got him out of there, and then found everyone else.",
+ "In the castle halls he watched from the back while MineCF fought off the monsters.",
+ "He explained how he and his friends ended up here: they did some stupid vampire ritual together, and everyone in it got sent straight into this realm.",
+ "At the end he grabbed Velvet from behind and held on, arms locked, so Corvus could throw the potion. Without him it doesn't work."],
+ marks:[["FRIEND",GREEN]]},
+{id:"v3",cat:"voice",by:"knox",name:"The Bride",age:"About as old as Velvet",what:"a bride with black tears",
+ notes:["A wedding veil, a white dress, and black tears running down her face.",
+ "She walks the castle halls, crying, like she's still waiting for someone.",
+ "Supposedly she's Velvet's wife. Nobody's ever seen the two of them together, and I didn't ask her."],
+ marks:[["NEUTRAL",AMBER]]},
+{id:"v4",cat:"voice",by:"knox",name:"Velvet",title:"the Vampire",age:"413 (looks 50-something, don't tell him that)",what:"the vampire who owns this realm",
+ notes:["This realm is his. Every stone of it.",
+ "He came out of Portal Pinny with his daughter and walked straight to his castle, like he was coming home. He was.",
+ "Corvus and I got to the throne room first. He was waiting for us, and he pulled shadows up out of the floor. Then MANY more.",
+ "The Host tore into him with her glitches, Izakito grabbed him from behind and held on, Corvus's potion hit, and he turned to stone. Then the whole realm shattered around us.",
+ "STONE. Good."],
+ marks:[["EVIL",RED]],side:"stone now"},
+{id:"v5",cat:"voice",by:"hooded",name:"MineCF",age:"17",what:"lost in the realm; a stickman in a green top hat",
+ notes:["A stickman with a green top hat and a plaster on his face. Looks like a doodle. Fights like a monster.",
+ "When Izakito and I found him he was fighting Stitch, and winning. He knocked Stitch flat.",
+ "In the castle halls he took on the Ghoul and the Crawler almost by himself, and in the throne room he was punching Velvet's shadows.",
+ "His body glitches now. That's what happens in here when a monster with those powers hurts you: it gets into you, and you start glitching. He took a lot of hits.",
+ "Same thing happened to Nightfall, when Rewind hit him."],
+ marks:[["FRIEND",GREEN]]},
+{id:"x1",cat:"other",by:"knox",name:"Artemiy",age:"27",what:"our purple guy from the Depths",img:"artemiy",
+ notes:["Our Artemiy, from the Depths. He runs one of the rooms down there, and he's the one guy whose purple skin nobody questions.",
+ "Last time, in the crypt, he lit the way for us and got hurt doing it.",
+ "This time he came to save the day. Velvet's shadows had us surrounded in the throne room, and then a portal opened and he stepped out of it in slow motion.",
+ "Then the lightning. It came out of his eyes and cracked across the whole throne room, and the shadows burned wherever it hit.",
+ "Stay on this page a while and you'll see what I mean."],anim:"artemiy",
+ marks:[["FRIEND",GREEN]]},
+{id:"x2",cat:"other",by:"hooded",name:"The Warden",age:"???",what:"the dungeon's jailer",img:"warden",
+ notes:["He climbed out of the red pit under the castle. An iron cage over his head, chains and a padlock on his chest, one eye burning through the bars.",
+ "He swallowed the Host whole for her glitch powers, and his eye turned cyan. Her powers, in him.",
+ "The clock guy and I fought him. I finished him with the raygun."],
+ marks:[["EVIL",RED]]},
+{id:"x3",cat:"other",by:"knox",name:"The Shadows",age:"???",what:"Velvet's shadows",img:"shadow",
+ notes:["Velvet pulls them up out of the floor. Red eyes, nothing else.",
+ "Sharex fought off a whole crowd of them in the crypt last time. This time Velvet pulled up MANY more, until they filled the whole throne room.",
+ "Artemiy's lightning burned them, MineCF punched them, and the clock guy's alarm knocked them back."],
+ marks:[["EVIL",RED]]},
+{id:"x4",cat:"other",by:"hooded",name:"The Ghoul",age:"???",what:"a corpse with its mouth torn open",img:"ghoul",
+ notes:["MineCF told me about this one. Grey-green skin, wet black hair hanging over its face, eyes that never blink, and a mouth ripped open from ear to ear. When it gets angry the jaw just drops.",
+ "It came at him and Izakito in the castle halls. MineCF took care of it, almost by himself."],
+ marks:[["EVIL",RED]]},
+{id:"x5",cat:"other",by:"hooded",name:"The Crawler",age:"???",what:"a spider in a polo's skin",img:"crawler",
+ notes:["Another one from MineCF's fight. It hangs from the ceiling and drops on you: eight yellow eyes, two hooked fangs, and six spider legs sticking out of its back.",
+ "MineCF smashed it into the floor. Izakito watched from the back."],
+ marks:[["EVIL",RED]]}
+];
+const S3=[
+{id:"story-1",n:1,by:"knox",title:"Portal Pinny",cast:["e2","m4"],text:["Portal Pinny opened over Velvet's realm, and everyone fell out of it.",
+ "From up in the air I saw Velvet come out first, with his daughter, and walk straight to his castle like he was coming home.",
+ "Everyone else came down all over the map, one here, one there. Nobody landed anywhere near anybody else.",
+ "Corvus and I didn't fall. We're the only two with wings, so we flew in after them and landed in a graveyard under a red moon.",
+ "Things watched us from behind the fence: a man with a TV for a head, a head in a jar. A ghost floated right up next to me.",
+ "Then Grinner and Stitch came out to meet us. Grinner smiled. Then they both went for me, together. Corvus threw a flash of light in their faces, and we got away.",
+ "Past the graveyard there was a little house with its lights on. Inside: the clock guy, Nightfall and RagDeWann. We weren't alone."]},
+{id:"story-2",n:2,by:"hooded",title:"Vision",cast:["e1","v2"],text:["I woke up alone in a graveyard, lying across a grave. The first thing I saw was a man with a telephone dial for a mouth, standing over me. Dial. Then he charged at me, and I ran.",
+ "I ran straight into Izakito. He helped me up, and we walked on together under the red moon.",
+ "Further on we heard fighting. MineCF was going at it with Stitch, the scarecrow. He knocked Stitch flat, and the three of us got away together.",
+ "Then we found the others, coming from the other way: Knox, Corvus, Nightfall, RagDeWann.",
+ "And the clock guy. My buddy. I was so happy to see him I forgot to ask how he even got here. He told me later: Velvet had brought him here to clean and fix things for him.",
+ "All of us together, we headed for the castle."]},
+{id:"story-3",n:3,by:"hooded",title:"Castle",cast:["v4","v1"],text:["The dungeon gate under the castle was locked. I blasted it open with my raygun, and we split up to search.",
+ "The clock guy and I went down to the red pit, and the Warden climbed out of it. Then the Host walked in, right into him, and he unhinged his jaw and swallowed her whole. His eye turned cyan with her glitches.",
+ "We fought him. I finished him, and she glitched back out of him and fell to the floor.",
+ "The others had their own fights. Rewind went for Nightfall and RagDeWann. MineCF fought off the Ghoul and the Crawler while Izakito watched.",
+ "Knox and Corvus got to the throne room first. The Banshee was in a cage, and Velvet was pulling shadows up out of the floor. Then MANY more.",
+ "We all made it in. A portal opened in slow motion and Artemiy stepped out, lightning in his eyes. The Host tore into Velvet with her glitches, the clock guy's alarm knocked the shadows back, and Izakito grabbed Velvet from behind and held on.",
+ "Corvus threw his potion. A flash of light, and Velvet was stone.",
+ "The realm cracked apart and we fell, all of us, back into the Depths. The Banshee too. She said sorry, for everything, and thank you for stopping her dad."],end:"The end."},
+// the last page of the book: a diary page, with a photo taped in
+{id:"diary",diary:true,by:"hooded",title:"Dear Axel,",photo:"img/v3/axel.webp",cap:"Axel",
+ text:["I really miss you, bro.",
+ "It's not the same without you. I keep seeing things I want to show you, and then I remember you're not here to see them.",
+ "So I'm putting you in the book. Everyone else in here is someone I met along the way. You were there before any of it.",
+ "I hope you're good, wherever you are."],end:"Your bro,"}
+];
+// ---- the three chapters: their pages get the chapter's prefix (pc-b1, ed-b1, dr-b1...)
+const CH=[
+ {k:"pc",n:1,title:"Project Code",sub:"the robot world",dir:"img/v1",by:"hooded",P:P1,S:S1,face:"e3",
+  intro:["Where it started: I crash-landed in a world of robots.","I never learned most of their names, so I wrote down what they are."],
+  col:{b:"#d62828",e:"#1e9e50",m:"#2f6fe0",v:"#e8c21b",x:"#8a8a8a",s:"#24302d"}},
+ {k:"ed",n:2,title:"Echo Depths",sub:"the caves",dir:"img/v2",by:"knox",P:P2,S:S2,face:"b1",
+  intro:["Knox wrote this chapter, not me. He gave me his book in the game room.","I kept every page exactly as he wrote it. He fixed the Banshee's page himself, later."],
+  col:{b:"#e2551d",e:"#22a8be",m:"#7bc62d",v:"#c21f3a",x:"#8a8a8a",s:"#2c1c13"}},
+ {k:"dr",n:3,title:"Diddy Realm",sub:"Velvet's warped realm",dir:"img/v3",by:"both",P:P3,S:S3,face:"v4",
+  intro:["Velvet's realm, where Portal Pinny took us.","Knox and I wrote this chapter together, a page each. Whoever wrote a page signed it.","Some here look human but aren't real. Some are friends, lost in here like us. Some are monsters."],
+  col:{b:"#b8312f",e:"#6e8f3a",m:"#7a4fc4",v:"#8e1d1d",x:"#3a2a2a",s:"#1c0b0d"}}
+];
+const DRC={b1:"#FF7A2F",b2:"#C79A5B",b3:"#4FD0F5",b4:"#EDE6D2",b5:"#1EC4AE",e1:"#5ED15A",e2:"#E2551D",e3:"#C6F03A",e4:"#FF5C9A",e5:"#FF3D3D",m1:"#A99BFF",m2:"#8B4DD8",m3:"#8FA9C4",m4:"#C4613A",m5:"#2BE38C",v1:"#B8B2C2",v2:"#D63BB0",v3:"#5B7BE0",v4:"#E0284E",v5:"#3BEF2A"};
+const ALL=[],STO=[];
+CH.forEach(c=>{
+  c.P.forEach(p=>ALL.push(Object.assign({},p,{key:c.k+"-"+p.id,ch:c})));
+  c.S.forEach(s=>STO.push(Object.assign({},s,{key:c.k+"-"+s.id,ch:c})));
+});
+const byKey=Object.fromEntries(ALL.map(p=>[p.key,p]));
+const stoKey=Object.fromEntries(STO.map(s=>[s.key,s]));
+const chOf=k=>CH.find(c=>k===c.k||k.startsWith(c.k+"-"));
+const ORDER=["contents"];
+CH.forEach(c=>{ORDER.push(c.k);ALL.filter(p=>p.ch===c).forEach(p=>ORDER.push(p.key));STO.filter(s=>s.ch===c).forEach(s=>ORDER.push(s.key))});
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const col={red:"var(--red)",green:"var(--green)",amber:"var(--amber)",ink:"var(--ink)"};
+const img=(c,id)=>{const p=byKey[c.k+"-"+id];return `${c.dir}/${p&&p.img?p.img:id}.webp`};
+// the mouse pointer takes the colour of the section you're in
+const curCache={};
+function setCur(c){
+  if(!curCache[c]){
+    const arrow=`<path d='M3 2v23l6-5.6 4.2 8.8 4-1.9-4.1-8.6H21z' fill='${c}' stroke='#1a110b' stroke-width='1.7' stroke-linejoin='round'/><path d='M5 6.5v13' stroke='#fff' stroke-opacity='.45' stroke-width='1.2' stroke-linecap='round'/>`;
+    const svg=x=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'>${arrow}${x}</svg>`)}") 3 2`;
+    curCache[c]=[svg("")+",auto",svg(`<path d='M25 1.5l1.5 3.6 3.6 1.5-3.6 1.5L25 11.7l-1.5-3.6-3.6-1.5 3.6-1.5z' fill='${c}' stroke='#1a110b' stroke-width='1.1' stroke-linejoin='round'/>`)+",pointer"];
+  }
+  const r=document.documentElement.style;r.setProperty("--cur",curCache[c][0]);r.setProperty("--curp",curCache[c][1]);
+}
+const arrow='<svg viewBox="0 0 70 60" aria-hidden="true"><path d="M58 56 C62 34 44 16 14 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M14 8 L26 4 M14 8 L22 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
+const hood='<svg viewBox="0 0 40 30" aria-hidden="true" class="hd"><path d="M4 28 C4 10 12 2 20 2 C28 2 36 10 36 28 Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M12 28 C12 16 15 10 20 10 C25 10 28 16 28 28" fill="currentColor" opacity=".55"/><circle cx="23.5" cy="18" r="1.8" fill="#3c8c3c"/></svg>';
+// who wrote the page: chapter 1 is the hooded guy's, chapter 2 Knox's; in chapter 3 they wrote a page each,
+// and by then he's told us his name, so he signs as Sharex
+const sigOf=(c,p)=>{const by=c.by==="both"?(p&&p.by)||"hooded":c.by;
+  return by==="knox"?'<div class="sig">- Knox <b>&#9679;&#9679;&#9679;</b></div>':`<div class="sig">- ${c.by==="both"?"Sharex":"the hooded guy"} ${hood}</div>`};
+const spread=document.getElementById("spread");
+
+const still=window.matchMedia("(prefers-reduced-motion:reduce)");
+const folio=(i,side)=>`<div class="folio">${i===0?(side?"i":""):(2*i+side)}</div>`;
+const corners=(i,side)=>side?(i<ORDER.length-1?'<button class="turnc nx" data-step="1" aria-label="Turn to the next page"></button>':""):(i>0?'<button class="turnc pv" data-step="-1" aria-label="Turn back a page"></button>':"");
+const pg=k=>2*ORDER.indexOf(k);
+
+function chapterList(c){
+  const groups=Object.entries(C).map(([k,[lab]])=>{
+    const ps=ALL.filter(p=>p.ch===c&&p.cat===k);
+    return ps.length?`<div><h3>${lab}</h3><ul>${ps.map(p=>`<li><a href="#${p.key}"><span>${p.cat==="other"?"&#8226;":p.id.toUpperCase()}</span>${esc(p.name)}<i>${pg(p.key)}</i></a></li>`).join("")}</ul></div>`:"";
+  }).join("");
+  const dia=STO.filter(s=>s.ch===c&&s.diary).map(s=>`<h3 class="dh">Diary</h3><ul><li><a href="#${s.key}"><span>&#9998;</span>${esc(s.title.replace(/,$/,""))}<i>${pg(s.key)}</i></a></li></ul>`).join("");
+  const st=`<div class="story"><h3>The story so far</h3><ul>${STO.filter(s=>s.ch===c&&!s.diary).map(s=>`<li><a href="#${s.key}"><span>${s.n}</span>${esc(s.title)}<i>${pg(s.key)}</i></a></li>`).join("")}</ul>${dia}</div>`;
+  // (with an odd number of groups, the stories take the free place beside the last one, so the page isn't cut short)
+  return (groups.match(/<div><h3>/g)||[]).length%2?`<div class="grid">${groups}${st}</div>`:`<div class="grid">${groups}</div>${st}`;
+}
+function pages(key){
+  const i=ORDER.indexOf(key);
+  const wrap=(cls,inner,side,at="")=>`<section class="page ${cls}"${at}>${inner}${folio(i,side)}${corners(i,side)}</section>`;
+  if(key==="contents"){
+    const chs=CH.map(c=>`<li><a href="#${c.k}"><span>${c.n}</span>${esc(c.title)} <small>${esc(c.sub)}${c.by==="knox"?" - by Knox":c.by==="both"?" - by Knox and me":""}</small><i>${pg(c.k)}</i></a></li>`).join("");
+    return [wrap("l cover",`<h2>The Lore Book</h2><p>Three worlds, everyone I met in them, and whether you can trust them.</p><p>Kept by the hooded guy. Knox wrote chapter 2, and we wrote chapter 3 together.</p><img src="img/v1/e3.webp" alt="a drawing of the hooded guy"><div class="ret">If you find this book, give it back.</div>`,0),
+            wrap("r toc",`<h2 class="name">Contents</h2><hr><div class="txt"><ul class="chs">${chs}</ul><p class="pencil">Turn the page, or pick a chapter.</p></div>`,1)];
+  }
+  const c=chOf(key);
+  if(key===c.k){
+    return [wrap("l cover chap",`<div class="chn">Chapter ${c.n}</div><h2>${esc(c.title)}</h2><p class="sub">${esc(c.sub)}</p>${c.intro.map(t=>`<p>${esc(t)}</p>`).join("")}<img src="${img(c,c.face)}" alt="a drawing from ${esc(c.title)}">`,0),
+            wrap("r toc",`<h2 class="name">${esc(c.title)}</h2><hr><div class="txt">${chapterList(c)}</div>`,1)];
+  }
+  const p=byKey[key];
+  if(p){
+    const hot=(p.marks[0]||[])[1]===RED;
+    const dl=[["Age:",p.age],["Role:",p.role]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("");
+    const notes=p.notes.map(t=>`<p>${esc(t)}</p>`).join("")+(p.pencil?`<p class="pencil">${esc(p.pencil)}</p>`:"");
+    const code=p.cat==="other"?`${esc(c.title)}<small>bonus</small>`:`${p.id.toUpperCase()}<small>${esc(p.cat)}</small>`;
+    const draw=p.anim==="artemiy"?`<div class="arx" role="img" aria-label="a drawing of Artemiy, then a photo of him with lightning"><img src="${img(c,p.id)}" class="ard" alt=""><div class="arp"><div class="arf"></div><span>Artemiy, right on time.</span></div></div>`:p.anim==="knox"?`<div class="kx" role="img" aria-label="a drawing of Knox shaking his mask off"><img src="${c.dir}/knox_body.webp" alt=""><div class="kq"><img src="${c.dir}/knox_head.webp" alt=""><img src="${c.dir}/knox_eyes.webp" class="ke" alt=""><img src="${c.dir}/knox_mask.webp" class="km" alt=""></div></div>`:`<img src="${img(c,p.id)}" alt="a drawing of ${esc(p.name)}">`;
+    return [wrap("l",`<div class="code">${code}</div><div class="draw">${draw}</div>${p.side?`<div class="side" style="color:${hot?"var(--red)":"var(--ink)"}">${arrow}${esc(p.side)}</div>`:""}`,0),
+            wrap("r",`<h2 class="name">${esc(p.name)}${p.title?`<em>${esc(p.title)}</em>`:""}</h2><hr><div class="txt">${dl?`<dl>${dl}</dl>`:""}<div class="lbl">Notes:</div><div class="notes">${notes}</div></div><div class="foot"><div class="stamps">${p.marks.map(m=>`<span class="stamp${m[2]?" struck":""}" style="color:${col[m[1]]}">${esc(m[0])}</span>`).join("")}</div>${sigOf(c,p)}</div>`,1)];
+  }
+  const s=stoKey[key];
+  if(s.diary)
+    return [wrap("l",`<div class="code">Diary</div><div class="draw"><div class="arx dx done"><div class="arp"><img src="${s.photo}" alt="a photo of ${esc(s.cap)}, taped into the book"><span>${esc(s.cap)}</span></div></div></div>`,0),
+            wrap("r",`<h2 class="name">${esc(s.title)}</h2><hr><div class="txt journal">${s.text.map(t=>`<p>${esc(t)}</p>`).join("")}<p class="pencil" style="font-weight:700">${esc(s.end)}</p></div><div class="foot"><div></div>${sigOf(c,s)}</div>`,1)];
+  // (a long story starts on the left page, under its title and drawings, and carries on to the right: see fit)
+  const head=`<div class="story-t">The story so far</div><h2 class="name">${esc(s.title)}</h2><hr>`,at=` data-s="${key}"`;
+  return [wrap("l",`<div class="code">Bonus ${s.n}</div><div class="lt">${head}</div><div class="cast">${s.cast.map(x=>`<img src="${img(c,x)}" alt="a drawing of ${esc(byKey[c.k+"-"+x].name)}">`).join("")}</div><div class="txt journal jl"></div>`,0,at),
+          wrap("r",`${head}<div class="txt journal">${s.text.map(t=>`<p>${esc(t)}</p>`).join("")}${s.end?`<p class="pencil" style="font-weight:700">${esc(s.end)}</p>`:""}</div><div class="foot"><div></div>${sigOf(c,s)}</div>`,1,at)];
+}
+
+function inkIn(root){root.querySelectorAll("img").forEach(i=>{if((i.complete&&i.naturalWidth)||i.closest(".kx,.arx"))return;i.classList.add("ink");const on=()=>i.classList.add("in");i.addEventListener("load",on,{once:true});i.addEventListener("error",on,{once:true})})}
+// a story too long for its right page starts on the left page instead, under its title and drawings
+function fitStory(L,R){
+  const jl=L.querySelector(".jl"),jr=R.querySelector(".txt"),over=t=>t.scrollHeight>t.clientHeight+1;
+  const back=()=>{while(jl.lastElementChild)jr.prepend(jl.lastElementChild)};
+  back();L.classList.remove("split");R.classList.remove("split");L.style.fontSize=R.style.fontSize="";
+  let fs=17;
+  while(over(jr)&&fs>15){fs-=0.5;R.style.fontSize=fs+"px"}
+  if(!over(jr))return;
+  L.classList.add("split");R.classList.add("split");
+  for(fs=17;;fs-=0.5){
+    L.style.fontSize=R.style.fontSize=fs+"px";back();
+    let q;
+    while((q=jr.firstElementChild)&&!q.classList.contains("pencil")){jl.append(q);if(over(jl)){jr.prepend(q);break}}
+    if(!over(jr)||fs<=13)break;
+  }
+}
+function fit(root){
+  inkIn(root);
+  root.querySelectorAll(".page.r[data-s]").forEach(R=>{const L=root.querySelector(`.page.l[data-s="${R.dataset.s}"]`);if(L)fitStory(L,R)});
+  root.querySelectorAll(".page.r").forEach(pg=>{
+    if(pg.dataset.s)return;
+    const t=pg.querySelector(".txt");
+    pg.style.fontSize="";
+    if(!t)return;
+    let fs=17;
+    while(t.scrollHeight>t.clientHeight+1&&fs>(pg.classList.contains("toc")?11.5:13)){fs-=0.5;pg.style.fontSize=fs+"px"}
+  });
+}
+let cur=null,busy=false,want=null,tok=0;
+const secOf=key=>{const p=byKey[key];if(p)return p.cat==="other"?"x":p.id[0];if(stoKey[key])return "s";return "c"};
+function label(key){
+  const i=ORDER.indexOf(key);
+  document.getElementById("prev").disabled=i===0;
+  document.getElementById("next").disabled=i===ORDER.length-1;
+  const c=key==="contents"?null:chOf(key),p=byKey[key],s=stoKey[key];
+  document.getElementById("where").textContent=!c?"Contents":key===c.k?`Chapter ${c.n}  ·  ${c.title}`:p?`${c.n}  ·  ${p.cat==="other"?"bonus":p.id.toUpperCase()}  ·  ${p.name}`:`${c.n}  ·  ${s.diary?"Diary":"The story so far"}  ·  ${s.title.replace(/,$/,"")}`;
+  const root=document.documentElement;
+  root.dataset.ch=c?c.k:"book";
+  document.querySelectorAll(".chb").forEach(b=>b.setAttribute("aria-current",String(b.dataset.go===(c?c.k:"cover"))));
+  if(c)setMusic(c.k);
+  const sec=secOf(key);
+  const cc=c||CH[0];
+  document.querySelectorAll(".tab").forEach(t=>{
+    const k=t.dataset.sec;
+    t.style.setProperty("--tc",k==="c"?"#d9c49a":cc.col[k]);
+    t.hidden=k==="x"&&!ALL.some(q=>q.ch===cc&&q.cat==="other");
+    t.setAttribute("aria-current",String(!!c&&k===sec));
+  });
+  const rib=!c?"#8e1d1d":p&&c.k==="dr"&&DRC[p.id]?DRC[p.id]:(sec==="c"?"#8e1d1d":c.col[sec]);
+  root.style.setProperty("--rib",rib);
+  setCur(!c||sec==="c"?"#e0b85a":sec==="s"?"#e9dcc2":rib);
+}
+function mark(id){try{if(location.hash.slice(1)!==id)history.replaceState(null,"","#"+id)}catch(e){}}
+// old links (#b1, #story-2 ...) were Knox's pages: they now live in chapter 2
+const fix=id=>ORDER.includes(id)?id:(ORDER.includes("ed-"+id)?"ed-"+id:"contents");
+// one page turn at a time; anything asked for during a turn waits for it to land (each turn has its own token,
+// so a late timer from an old turn can never land on top of a newer one)
+// the page being turned away stays as it ended (Knox keeps his mask off) instead of starting over
+let shownAt=performance.now();
+const settleCls=()=>{const t=performance.now()-shownAt;return {kx:t<900?"early":"done",arx:t<25000?"early":"done"}};
+const settled=h=>{const c=settleCls();return h.replace('class="kx"',`class="kx ${c.kx}"`).replace('class="arx"',`class="arx ${c.arx}"`)};
+// Artemiy's lightning: 26 s after his page lands his photo flashes, and the lightning strikes the whole book
+// (with his thunder hit, if page sounds are on). Turn the page before then and nothing happens.
+// A storm, about 3 s: three huge forked bolts tear down the book, strike again and again in the same place,
+// then more bolts and arcs crawl across the pages while the light dies down. Every bolt crackles (it shifts a
+// little 30 times a second) and leaves a purple after-image. The same storm drives the flat book and the 3D book.
+const ZAP=(()=>{
+  const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  const line=(r,x0,y0,x1,y1,rough)=>{let P=[[x0,y0],[x1,y1]];
+    for(let k=0;k<6;k++){const Q=[P[0]];for(let i=1;i<P.length;i++){const [ax,ay]=P[i-1],[bx,by]=P[i],dx=bx-ax,dy=by-ay,L=Math.hypot(dx,dy)||1,o=(r()-.5)*L*rough;Q.push([(ax+bx)/2-dy/L*o,(ay+by)/2+dx/L*o],P[i])}P=Q}
+    return P};
+  const bolt=(r,x0,y0,x1,y1,w,depth,out)=>{
+    const P=line(r,x0,y0,x1,y1,.6);out.push({p:P,w});if(depth<=0)return;
+    const n=depth>1?4+Math.floor(r()*4):1+Math.floor(r()*2),L0=Math.hypot(x1-x0,y1-y0);
+    for(let i=0;i<n;i++){const k=3+Math.floor(r()*(P.length-14)),[sx,sy]=P[k],[ex,ey]=P[k+8],a=Math.atan2(ey-sy,ex-sx)+(r()<.5?-1:1)*(.3+r()*.7),L=L0*(.15+r()*.3);
+      bolt(r,sx,sy,sx+Math.cos(a)*L,sy+Math.sin(a)*L,w*.55,depth-1,out)}};
+  const KF=[[0,0],[.02,1],[.09,.12],[.15,1],[.24,.3],[.31,1],[.6,.75],[1,0]];
+  const flick=u=>{if(u<=0||u>=1)return 0;for(let i=1;i<KF.length;i++)if(u<=KF[i][0])return KF[i-1][1]+(KF[i][1]-KF[i-1][1])*(u-KF[i-1][0])/(KF[i][0]-KF[i-1][0]);return 0};
+  function storm(seed){
+    const r=rng(seed|0),ev=[];
+    const add=(t,dur,kind,n,pow)=>{const bs=[];
+      for(let i=0;i<n;i++){
+        if(kind==="arc"){const y=18+r()*64;bolt(r,-14,y+(r()-.5)*24,114,y+(r()-.5)*24,.75,1,bs)}
+        else{const x=kind==="big"?[50,17,83][i]+(r()-.5)*12:10+r()*80;bolt(r,x+(r()-.5)*18,-14,x+(r()-.5)*34,114,kind==="big"?(i?.8:1.25):.8,kind==="big"?2:1,bs)}}
+      ev.push({t,dur,bs,pow})};
+    add(0,.7,"big",3,1);add(.7,.26,"one",1,.75);add(1.0,.34,"arc",1,.8);add(1.4,.3,"one",2,.85);add(1.82,.38,"arc",2,.7);add(2.36,.32,"one",1,.55);
+    const T=3.1;
+    return {T,at(t){
+      const out=[];let env=0;const j=Math.floor(t*30);
+      for(const e of ev){
+        const u=(t-e.t)/e.dur,end=e.t+e.dur;
+        if(u>0&&u<1){const a=e.pow*flick(u);env=Math.max(env,a);
+          for(let b=0;b<e.bs.length;b++){const B=e.bs[b],q=rng(j*7919+b*104729+(e.t*1e3|0));out.push({w:B.w,a,p:B.p.map(([x,y],i)=>i&&i<B.p.length-1?[x+(q()-.5)*1.1,y+(q()-.5)*.8]:[x,y])})}}
+        else if(t>=end&&t<end+.7){const a=.5*e.pow*(1-(t-end)/.7);for(const B of e.bs)if(B.w>.5)out.push({w:B.w,a,p:B.p,after:1})}
+      }
+      return {lines:out,env,done:t>=T}}};
+  }
+  const svg=L=>{let s='<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">';
+    for(const l of L){const d="M"+l.p.filter((_,i)=>i%2===0||i===l.p.length-1).map(q=>q[0].toFixed(1)+" "+q[1].toFixed(1)).join("L"),st=(c,o,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-opacity="${Math.min(1,o).toFixed(2)}" stroke-width="${w.toFixed(1)}" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+      s+=l.after?st("#8f74ff",l.a*.55,7*l.w):st("#8f74ff",l.a*.28,22*l.w)+st("#d6caff",l.a*.6,7.5*l.w)+st("#fff",l.a,2.6*l.w)}
+    return s+'</svg>'};
+  return {storm,svg};
+})();
+let strikeT=0,thunderT=0,thAB=null,thBuf=null;
+function armStrike(){
+  clearTimeout(strikeT);clearTimeout(thunderT);
+  const p=cur&&byKey[cur];
+  if(!p||p.anim!=="artemiy"||still.matches)return;
+  if(!thAB)thAB=grab("audio/thunder.mp3").catch(()=>null);
+  if(ac&&!thBuf)thAB.then(ab=>ab&&dec(ab.slice(0))).then(b=>{if(b)thBuf=b}).catch(()=>{});
+  const at=shownAt;
+  thunderT=setTimeout(()=>{if(shownAt===at&&!busy)thunder()},25720);   // (the crack comes 0.28 s into his thunder hit)
+  strikeT=setTimeout(()=>{if(shownAt===at&&!busy)strike()},26000);
+}
+function thunder(){                                     // (plays with music or page sounds on; loads late rather than skip)
+  if(!(AU.page||AU.music)||!ac)return;
+  if(ac.state!=="running")ac.resume().catch(()=>{});
+  const go=b=>{const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;g.gain.value=.95;s.connect(g);g.connect(ac.destination);s.start()};
+  if(thBuf){go(thBuf);return}
+  (thAB||(thAB=grab("audio/thunder.mp3").catch(()=>null))).then(ab=>ab&&dec(ab.slice(0))).then(b=>{if(b){thBuf=b;go(b)}}).catch(()=>{});
+}
+function strike(){
+  const o=document.createElement("div");o.className="strike";book.append(o);
+  const sky=document.createElement("div");sky.className="skyflash";document.body.append(sky);
+  const S=ZAP.storm(Math.random()*1e9),B=document.body,t0=performance.now();let fr=-1;
+  B.classList.add("zap");
+  const step=()=>{
+    const t=(performance.now()-t0)/1000,f=S.at(t),q=f.env*f.env,j=Math.floor(t*30);
+    if(j!==fr){fr=j;o.innerHTML=ZAP.svg(f.lines)}
+    o.style.setProperty("--f",f.env.toFixed(3));sky.style.opacity=(f.env*.9).toFixed(3);
+    B.style.setProperty("--qx",((Math.random()-.5)*30*q).toFixed(1)+"px");B.style.setProperty("--qy",((Math.random()-.5)*16*q).toFixed(1)+"px");B.style.setProperty("--qr",((Math.random()-.5)*1.4*q).toFixed(2)+"deg");
+    if(!f.done)requestAnimationFrame(step);else{o.remove();sky.remove();B.classList.remove("zap")}};
+  requestAnimationFrame(step);
+}
+function show(id){
+  id=fix(id);
+  if(busy){want=id;return}
+  if(id===cur)return;
+  const old=cur;cur=id;label(id);mark(id);
+  const [nl,nr]=pages(id);
+  const dist=old===null?0:ORDER.indexOf(id)-ORDER.indexOf(old);
+  if(dist)turnSound(Math.abs(dist));
+  if(!dist||still.matches){spread.innerHTML=nl+nr;shownAt=performance.now();armStrike();fit(spread);return}
+  const dur=Math.abs(dist)>1?520:700;
+  spread.style.setProperty("--dur",dur+"ms");
+  const [ol,or]=pages(old).map(settled);
+  const fwd=dist>0,my=++tok;
+  busy=true;
+  spread.innerHTML=(fwd?ol+nr:nl+or)
+    +`<div class="drop ${fwd?"fwd":"bwd"}"></div>`
+    +`<div class="leaf ${fwd?"fwd":"bwd"}"><div class="face front">${fwd?or:ol}</div><div class="face back">${fwd?nl:nr}</div></div>`;
+  fit(spread);
+  const leaf=spread.querySelector(".leaf");
+  const done=()=>{
+    if(my!==tok||!busy)return;
+    busy=false;
+    spread.innerHTML=nl+nr;shownAt=performance.now();armStrike();fit(spread);
+    const w=want;want=null;
+    if(w&&w!==cur)show(w);
+  };
+  leaf.addEventListener("animationend",e=>{if(e.target===leaf)done()});
+  setTimeout(done,dur+120);
+}
+function nav(id){show(id)}
+function step(d){
+  const base=busy&&want?want:cur;
+  const i=ORDER.indexOf(base)+d;
+  if(i>=0&&i<ORDER.length)nav(ORDER[i]);
+}
+// the side tabs jump within the chapter you're in (on the contents page: chapter 1)
+function secTarget(k){
+  const c=(cur&&cur!=="contents"?chOf(cur):null)||CH[0];
+  if(k==="c")return c.k;
+  if(k==="s")return c.k+"-story-1";
+  const p=ALL.find(q=>q.ch===c&&(k==="x"?q.cat==="other":q.cat!=="other"&&q.id[0]===k));
+  return p?p.key:c.k;
+}
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h==="room"){window.LORE.showRoom();return}if(!h||h==="cover"){closeBook();return}if(closed){openBook(h);return}if(fix(h)!==cur)nav(h)});
+document.getElementById("prev").addEventListener("click",()=>step(-1));
+document.getElementById("next").addEventListener("click",()=>step(1));
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>nav(secTarget(t.dataset.sec))));
+const rootEl=document.documentElement,cvr=document.getElementById("cvr");
+let closed=false;
+function curChb(k){document.querySelectorAll(".chb").forEach(b=>b.setAttribute("aria-current",String(b.dataset.go===k)))}
+// opening and shutting the book: the clasp lets go, the shut book slides over to where it will lie open,
+// and its cover swings over on the spine. The page under it is ready (its drawings loaded) before the cover lifts.
+const wrapEl=document.querySelector(".wrap");
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const PRE={};
+function pre(src,hi){
+  if(!PRE[src]){
+    const im=new Image();if(hi)try{im.fetchPriority="high"}catch(e){}
+    im.src=src;
+    PRE[src]=(im.decode?im.decode():new Promise((ok,no)=>{im.onload=ok;im.onerror=no})).catch(()=>{});
+  }
+  return PRE[src];
+}
+const imgsFor=id=>{const [l,r]=pages(fix(id));return [...(l+r).matchAll(/<img src="([^"]+)"/g)].map(m=>m[1])};
+const ready=(id,max)=>Promise.race([Promise.all(imgsFor(id).map(x=>pre(x,true))),wait(max)]);
+function play(el,frames,o){const a=el.animate(frames,Object.assign({fill:"forwards"},o));return Promise.race([a.finished.catch(()=>{}),wait(o.duration+400)])}
+let anim=false,pend=null;
+function after(){anim=false;const f=pend;pend=null;if(f)f()}
+const P="perspective(2400px) ",D=1000;
+// boxes in the page's own pixels, measured from the .wrap (the page is zoomed to 80% on laptops, and screen boxes are zoomed)
+function box(el){
+  const w=wrapEl.getBoundingClientRect(),r=el.getBoundingClientRect(),Z=(w.width&&wrapEl.offsetWidth)?w.width/wrapEl.offsetWidth:1;
+  return {left:(r.left-w.left)/Z,top:(r.top-w.top)/Z,width:r.width/Z,height:r.height/Z};
+}
+// where the cover lies when the book is open: on its right half, hinged on the spine
+function geom(){
+  const b=box(book);
+  return {x:b.left+b.width/2,y:b.top,w:b.width/2,h:b.height};
+}
+// the transform that puts the cover (box F, turning about its left middle) over the box r
+const flipTo=(F,r)=>`translate(${r.left-F.x}px,${r.top+r.height/2-F.y-F.h/2}px) scale(${r.width/F.w},${r.height/F.h})`;
+const place=(el,x,F)=>Object.assign(el.style,{left:x+"px",top:F.y+"px",width:F.w+"px",height:F.h+"px"});
+// the cover is one board in two pieces: its leather outside (turning on its left edge, the spine) and its inside,
+// the book's left half with the left page (turning on its right edge, the same spine). Each hides when it faces away.
+function makeBoard(F,cb,left){
+  const out=document.createElement("div");out.className="board out";place(out,F.x,F);
+  const cv=cvr.cloneNode(true);cv.removeAttribute("id");cv.className="cvr";
+  // laid out at the shut cover's own size (so it starts exactly like it), stretched onto the book's right half
+  if(cb)Object.assign(cv.style,{width:cb.width+"px",height:cb.height+"px",transformOrigin:"0 0",transform:`scale(${F.w/cb.width},${F.h/cb.height})`});
+  out.append(cv,document.createElement("i"));
+  const ins=document.createElement("div");ins.className="board in";place(ins,F.x-F.w,F);
+  const cs=getComputedStyle(book);ins.style.backgroundImage=cs.backgroundImage;ins.style.backgroundColor=cs.backgroundColor;
+  ins.innerHTML=`<span class="corner-b tl"></span><span class="corner-b bl"></span><div class="spread half">${left}</div><i></i>`;
+  for(const el of [out,ins])el.setAttribute("aria-hidden","true"),el.inert=true;
+  wrapEl.append(ins,out);inkIn(ins);
+  return {out,ins};
+}
+// the cover's turn, on the compositor's clock: shades sweep across both pieces and over the page under it
+const SL=420,SLE="cubic-bezier(.45,0,.35,1)",SWE="cubic-bezier(.25,.2,.25,1)";
+const SWC="cubic-bezier(.4,.05,.7,.85)",DC=880;      // shutting: the cover falls closed with a little weight
+function turn(bd,lift,opening,delay){
+  const o={duration:opening?D:DC,delay,easing:opening?SWE:SWC,fill:"forwards"};
+  const a=opening?[0,.6,.6]:[.6,.6,0],b=opening?[.6,.6,0]:[0,.6,.6];
+  bd.out.querySelector("i").animate(a.map((x,i)=>({opacity:x,offset:i/2})),o);
+  bd.ins.querySelector("i").animate(b.map((x,i)=>({opacity:x,offset:i/2})),o);
+  bd.ins.animate(opening?[{transform:P+"rotateY(180deg)",opacity:1},{transform:P+"rotateY(0deg)",opacity:1}]:[{transform:P+"rotateY(0deg)",opacity:1},{transform:P+"rotateY(180deg)",opacity:1}],o);
+  lift.animate(opening?[{opacity:1},{opacity:0}]:[{opacity:0},{opacity:0,offset:.35},{opacity:1}],{duration:opening?D*.7:DC,delay,easing:opening?"ease-in":"ease-out",fill:"forwards"});
+  setTimeout(()=>turnSound(1),delay);
+}
+const closedEl=document.getElementById("closed");
+const frames=n=>Promise.race([new Promise(r=>{const f=()=>--n<=0?r():requestAnimationFrame(f);requestAnimationFrame(f)}),wait(150)]);
+async function openBook(id){
+  if(anim){pend=()=>openBook(id);return}
+  if(!closed){nav(id);return}
+  id=fix(id);anim=true;
+  const c=id==="contents"?null:chOf(id);
+  if(c)setMusic(c.k);
+  const land=()=>{cur=null;busy=false;want=null;show(id)};
+  if(still.matches){await ready(id,1500);closed=false;rootEl.dataset.state="open";land();after();return}
+  const t0=performance.now();
+  // the clasp lets go while the page's drawings finish loading (if that takes a while, the emblem glows)
+  cvr.classList.remove("closing","latch");void cvr.offsetWidth;cvr.classList.add("unlatch");
+  const slow=setTimeout(()=>cvr.classList.add("wait"),400);
+  await ready(id,2500);
+  clearTimeout(slow);
+  // while the shut book still lies there, everything gets drawn: the open book at the page (all but invisible)
+  // and the cover's two pieces, so nothing has to be drawn once things start moving
+  const cl=box(closedEl),cb=box(cvr);
+  Object.assign(closedEl.style,{position:"absolute",left:cl.left+"px",top:cl.top+"px",width:cl.width+"px",zIndex:"29"});
+  closedEl.classList.add("keep");
+  closed=false;rootEl.dataset.state="opening";
+  book.style.opacity=".01";book.style.willChange="opacity";
+  land();
+  const F=geom();
+  let bd,lift;
+  if(F){
+    book.style.clipPath="inset(-90px -90px -90px 50%)";            // the book's left half is the cover itself
+    bd=makeBoard(F,cb,pages(id)[0]);
+    bd.out.style.transform=P+flipTo(F,cb);bd.ins.style.transform=P+"rotateY(0deg)";
+    lift=document.createElement("div");lift.className="lshade";spread.append(lift);
+  }else{                                                            // phone: the cover swings off the first page
+    bd=makeBoard({x:cb.left,y:cb.top,w:cb.width,h:cb.height},null,"");bd.ins.remove();
+  }
+  bd.out.style.opacity=".01";bd.ins.style.opacity=".01";
+  await Promise.all([wait(Math.max(0,330-(performance.now()-t0))),frames(2)]);
+  // the drawn cover takes over from the shut one, exactly where it lies
+  const r0=box(cvr);
+  closedEl.classList.remove("keep");closedEl.style.cssText="";cvr.classList.remove("unlatch","wait");
+  bd.out.style.opacity="";
+  if(!F){
+    book.style.opacity="";book.animate([{opacity:.01},{opacity:1}],{duration:450,easing:"ease-out"});
+    turnSound(1);
+    await play(bd.out,[{transform:"perspective(1400px) rotateY(0deg)",opacity:1},{transform:"perspective(1400px) rotateY(-62deg)",opacity:1,offset:.55},{transform:"perspective(1400px) rotateY(-100deg)",opacity:0}],{duration:820,easing:"cubic-bezier(.45,.05,.3,1)"});
+    bd.out.remove();book.style.willChange="";rootEl.dataset.state="open";after();return;
+  }
+  // one movement: the shut book slides over to the right half of where it will lie open, then its cover swings over.
+  // Under it the book is already open at the page; it shows the moment the cover covers its right half.
+  book.animate([{opacity:.01},{opacity:1}],{duration:1,delay:SL,fill:"forwards"});
+  turn(bd,lift,true,SL);
+  await play(bd.out,[{transform:P+flipTo(F,r0),easing:SLE},{transform:P+"rotateY(0deg)",offset:SL/(SL+D),easing:SWE},{transform:P+"rotateY(-180deg)"}],{duration:SL+D});
+  book.style.opacity="";book.getAnimations().forEach(x=>x.cancel());
+  // 3: the cover is down, the book's own left page takes over
+  book.style.clipPath="";book.style.willChange="";lift.remove();rootEl.dataset.state="open";
+  bd.out.remove();
+  await play(bd.ins,[{opacity:1},{opacity:0}],{duration:200,easing:"ease-out"});
+  bd.ins.remove();after();
+}
+async function closeBook(){
+  if(anim){pend=closeBook;return}
+  if(closed)return;
+  anim=true;
+  try{if(location.hash!=="#cover")history.replaceState(null,"","#cover")}catch(e){}
+  if(busy){tok++;busy=false;want=null;const [l,r]=pages(cur);spread.innerHTML=l+r;fit(spread)}   // a page still turning lands first
+  {const c=settleCls();spread.querySelectorAll(".kx,.arx").forEach(x=>x.classList.add(c[x.classList[0]]))}   // (they stay as they were while the book shuts)
+  const toClosed=()=>{closed=true;rootEl.dataset.state="closed";rootEl.dataset.ch="book";curChb("cover")};
+  const F=still.matches?null:geom();
+  if(!F){
+    toClosed();
+    if(!still.matches){cvr.classList.remove("unlatch","wait","latch","closing");void cvr.offsetWidth;cvr.classList.add("closing")}
+    turnSound(2);after();return;
+  }
+  // where the shut book will lie (measured with the book shut for a moment, before anything is drawn)
+  rootEl.dataset.state="closed";const r1=box(cvr);rootEl.dataset.state="open";
+  // 1: the cover lifts off the left page and swings back over the right one
+  const bd=makeBoard(F,r1,settled(pages(cur)[0]));
+  // (the leather side lies flat on the right page, all but invisible, so it's drawn before it has to show)
+  bd.out.style.transform=P+"rotateY(0deg)";bd.out.style.opacity=".01";bd.ins.style.transform=P+"rotateY(0deg)";
+  rootEl.dataset.state="opening";book.style.clipPath="inset(-90px -90px -90px 50%)";
+  const lift=document.createElement("div");lift.className="lshade";lift.style.opacity="0";spread.append(lift);
+  book.style.opacity="";
+  await frames(2);                                                  // (drawn before it moves)
+  // one movement: the cover lifts off the left page and swings back over the right one, then the shut book slides to the middle
+  bd.out.style.opacity="";
+  turn(bd,lift,false,0);
+  book.animate([{opacity:1},{opacity:0}],{duration:1,delay:DC,fill:"forwards"});
+  await play(bd.out,[{transform:P+"rotateY(-180deg)",easing:SWC},{transform:P+"rotateY(0deg)",offset:DC/(SL+DC),easing:"cubic-bezier(.3,.25,.3,1)"},{transform:P+flipTo(F,r1)}],{duration:SL+DC});
+  lift.remove();bd.ins.remove();
+  toClosed();book.style.opacity="";book.getAnimations().forEach(x=>x.cancel());
+  cvr.style.visibility="";bd.out.remove();book.style.opacity="";book.style.clipPath="";
+  cvr.classList.remove("closing","unlatch","wait");void cvr.offsetWidth;cvr.classList.add("latch");
+  after();
+}
+document.querySelectorAll(".chb").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.go==="cover")closeBook();else openBook(b.dataset.go)}));
+document.querySelectorAll(".menu button").forEach(b=>{
+  b.addEventListener("click",()=>openBook(b.dataset.open));
+  const warm=()=>{imgsFor(b.dataset.open).forEach(x=>pre(x,true));const k=b.dataset.open;if(AU.music&&TR[k])fetchTrack(k)};   // get its page ready while you aim at it
+  b.addEventListener("pointerenter",warm);b.addEventListener("focus",warm);
+});
+document.getElementById("shut").addEventListener("click",closeBook);
+spread.addEventListener("click",e=>{
+  const b=e.target.closest(".turnc");if(b){step(+b.dataset.step);return}
+  const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();nav(a.getAttribute("href").slice(1))}
+});
+document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT"||closed)return;if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
+// swipes: a quick sideways drag on the book (touch or pen); up-and-down still scrolls the page
+const book=document.getElementById("book");
+let sx=null,sy=0,st=0;
+book.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse")return;sx=e.clientX;sy=e.clientY;st=performance.now()});
+book.addEventListener("pointerup",e=>{
+  if(sx===null)return;
+  const dx=e.clientX-sx,dy=e.clientY-sy,dt=performance.now()-st;sx=null;
+  if(Math.abs(dx)>45&&Math.abs(dx)>1.3*Math.abs(dy)&&dt<1000)step(dx<0?1:-1);
+});
+book.addEventListener("pointercancel",()=>{sx=null});
+// drawings: the pages the book opens at come first, then this chapter's music, then all the others
+// (so the page you open isn't waiting in line behind 60 drawings and a song)
+Promise.all(["contents",...CH.map(c=>c.k)].flatMap(imgsFor).map(x=>pre(x,true))).then(()=>wait(300)).then(()=>{
+  if(AU.music)fetchTrack(mk);
+  ALL.forEach(p=>pre(img(p.ch,p.id)));
+});
+const nm=p=>`${p.name} (${p.ch.title})`;
+document.getElementById("names").innerHTML=ALL.map(p=>`<option value="${esc(nm(p))}"></option>`).join("");
+document.getElementById("find").addEventListener("submit",e=>{
+  e.preventDefault();
+  const q=document.getElementById("q").value.trim().toLowerCase();
+  if(!q)return;
+  const hit=ALL.find(p=>nm(p).toLowerCase()===q)||ALL.find(p=>p.name.toLowerCase()===q)||ALL.find(p=>p.name.toLowerCase().includes(q)||(p.title||"").toLowerCase().includes(q))||STO.find(s=>s.title.toLowerCase().includes(q))||CH.find(c=>c.title.toLowerCase().includes(q));
+  if(hit){openBook(hit.key||hit.k);document.getElementById("q").value=""}
+});
+// ---- sound: background music (loops seamlessly between PAD and PAD+LEN) and a page-turn sound
+const AU={music:true,vol:.5,page:true};
+try{const v=JSON.parse(localStorage.getItem("edlore-audio")||"{}");if(v&&typeof v==="object"){if(typeof v.music==="boolean")AU.music=v.music;if(typeof v.page==="boolean")AU.page=v.page;if(typeof v.vol==="number")AU.vol=Math.min(1,Math.max(0,v.vol))}}catch(e){}
+function saveAU(){try{localStorage.setItem("edlore-audio",JSON.stringify(AU))}catch(e){}}
+const PAD=.5;
+// each chapter has its own music, all made the same way: the chapter's mod sounds slowed down, deep in the cave
+const TR={pc:{u:"audio/music1.mp3",len:5715360/44100},ed:{u:"audio/music.mp3",len:5615089/44100},dr:{u:"audio/music3.mp3",len:5715360/44100}};
+const grab=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.arrayBuffer()});
+let mk=(location.hash.slice(1).match(/^(pc|ed|dr)/)||[])[1]||(location.hash.length>1&&location.hash!=="#cover"&&location.hash!=="#contents"?"ed":"pc");
+const AB={},BUF={},LOADING={},PLAY={};
+const fetchTrack=k=>AB[k]||(AB[k]=grab(TR[k].u).catch(()=>null));
+let pageAB=grab("audio/page.mp3").catch(()=>null);
+let ac=null,mg=null,sg=null,pbuf=null,wasOn=false;
+function dec(ab){return ab?new Promise((ok,no)=>{try{const p=ac.decodeAudioData(ab,ok,no);if(p&&p.catch)p.catch(no)}catch(e){no(e)}}):Promise.reject()}
+function unlock(){
+  if(!ac){
+    const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+    try{ac=new C()}catch(e){return}
+    mg=ac.createGain();mg.gain.value=0;mg.connect(ac.destination);
+    sg=ac.createGain();sg.gain.value=.6;sg.connect(ac.destination);
+    pageAB.then(dec).then(b=>{pbuf=b}).catch(()=>{});
+    applyMusic();
+  }
+  if(ac.state!=="running"&&!document.hidden)ac.resume().catch(()=>{});
+}
+function loadTrack(k){
+  if(!ac||BUF[k]||LOADING[k])return;
+  LOADING[k]=true;
+  fetchTrack(k).then(dec).then(b=>{BUF[k]=b;applyMusic()}).catch(()=>{LOADING[k]=false;delete AB[k]});
+}
+const level=()=>AU.vol*AU.vol*.9;
+function applyMusic(){
+  if(!ac||!mg)return;
+  const t=ac.currentTime;
+  for(const k of Object.keys(PLAY)){                       // (the other chapters' music fades out)
+    if(k===mk&&AU.music)continue;
+    const p=PLAY[k];delete PLAY[k];
+    p.g.gain.cancelScheduledValues(t);p.g.gain.setValueAtTime(p.g.gain.value,t);p.g.gain.linearRampToValueAtTime(0,t+1.4);
+    setTimeout(()=>{try{p.s.stop()}catch(e){}p.s.disconnect();p.g.disconnect()},1600);
+  }
+  if(!AU.music){wasOn=false;return}
+  if(!BUF[mk]){loadTrack(mk);return}
+  if(!PLAY[mk]){                                           // (this chapter's fades in)
+    const g=ac.createGain();g.gain.value=0;g.connect(mg);
+    const src=ac.createBufferSource();src.buffer=BUF[mk];src.loop=true;
+    src.loopStart=PAD;src.loopEnd=Math.min(PAD+TR[mk].len,BUF[mk].duration);
+    src.connect(g);src.start(t,PAD);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+(wasOn?2.2:3));
+    PLAY[mk]={s:src,g};
+  }
+  mg.gain.cancelScheduledValues(t);mg.gain.setValueAtTime(mg.gain.value,t);mg.gain.linearRampToValueAtTime(level(),t+(wasOn?.25:.05));
+  wasOn=true;
+}
+function setMusic(k){if(k&&k!==mk){mk=k;if(AU.music)fetchTrack(k);applyMusic()}}
+function turnSound(n){
+  if(!AU.page||!ac||!pbuf||ac.state!=="running")return;
+  const s=ac.createBufferSource();s.buffer=pbuf;
+  s.playbackRate.value=(n>1?1.2:1)*(.94+Math.random()*.12);
+  s.connect(sg);s.start();
+}
+["pointerdown","pointerup","touchend","keydown","click"].forEach(ev=>document.addEventListener(ev,unlock,{capture:true,passive:true}));
+document.addEventListener("visibilitychange",()=>{if(!ac)return;if(document.hidden)ac.suspend().catch(()=>{});else ac.resume().catch(()=>{})});
+const cog=document.getElementById("cog"),setp=document.getElementById("set"),swm=document.getElementById("swm"),swp=document.getElementById("swp"),vol=document.getElementById("vol"),volo=document.getElementById("volo");
+function paintSet(){swm.setAttribute("aria-checked",String(AU.music));swp.setAttribute("aria-checked",String(AU.page));vol.value=Math.round(AU.vol*100);volo.textContent=Math.round(AU.vol*100)+"%";vol.disabled=!AU.music}
+function openSet(o){setp.hidden=!o;cog.setAttribute("aria-expanded",String(o));if(o)swm.focus()}
+paintSet();
+cog.addEventListener("click",()=>openSet(setp.hidden));
+document.addEventListener("click",e=>{if(!setp.hidden&&!setp.contains(e.target)&&!cog.contains(e.target))openSet(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!setp.hidden){openSet(false);cog.focus()}});
+swm.addEventListener("click",()=>{AU.music=!AU.music;saveAU();paintSet();unlock();applyMusic()});
+swp.addEventListener("click",()=>{AU.page=!AU.page;saveAU();paintSet();unlock();if(AU.page)setTimeout(()=>turnSound(1),60)});
+vol.addEventListener("input",()=>{AU.vol=vol.value/100;volo.textContent=vol.value+"%";if(ac&&mg&&AU.music&&Object.keys(PLAY).length){const t=ac.currentTime;mg.gain.cancelScheduledValues(t);mg.gain.setTargetAtTime(level(),t,.04);wasOn=true}});
+vol.addEventListener("change",saveAU);
+// for the 3D book in the game room: its pages, their fitting, Artemiy's thunder
+const labelText=key=>{const c=key==="contents"?null:chOf(key),p=byKey[key],s=stoKey[key];return !c?"Contents":key===c.k?`Chapter ${c.n}  \u00b7  ${c.title}`:p?`${c.n}  \u00b7  ${p.cat==="other"?"bonus":p.id.toUpperCase()}  \u00b7  ${p.name}`:`${c.n}  \u00b7  ${s.diary?"Diary":"The story so far"}  \u00b7  ${s.title.replace(/,$/,"")}`};
+const armThunder=()=>{if(!thAB)thAB=grab("audio/thunder.mp3").catch(()=>null);if(ac&&!thBuf)thAB.then(ab=>ab&&dec(ab.slice(0))).then(b=>{if(b)thBuf=b}).catch(()=>{})};
+window.LORE=Object.assign(window.LORE||{},{setMusic,unlock,
+  book:{ORDER,pages,fix,chOf,byKey,fit,ZAP,thunder,turnSound,labelText,armThunder},
+  openBookAt:k=>{window.LORE.hideRoom();if(closed)openBook(k);else nav(k)}});
+document.getElementById("toroom").addEventListener("click",()=>{unlock();window.LORE.showRoom()});
+{const h0=location.hash.slice(1);
+ if(!h0||h0==="cover"||h0==="room"){closed=true;rootEl.dataset.state="closed";rootEl.dataset.ch="book";curChb("cover")}
+ else{rootEl.dataset.state="open";show(h0)}}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fit(spread));
+const ro=new ResizeObserver(()=>{if(!busy)fit(spread)});ro.observe(spread);
+}
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<!-- (room.js is added by the start screen when LOAD is pressed) -->
+<script>window.addEventListener("error",e=>{if(e.filename&&/room\.js|tvgame\.js|three/.test(e.filename))window.dispatchEvent(new CustomEvent("roomfail"))})</script>
+</body>
+</html>
