@@ -411,6 +411,40 @@ html[data-state=opening] .closed.keep{display:flex}
 .kx .ke{animation:kxGlow .8s linear 2.1s both}
 @keyframes kxShake{0%,100%{transform:none}12%{transform:translateX(-1.5%) rotate(-13deg)}28%{transform:translateX(1.5%) rotate(12deg)}44%{transform:translateX(-1.5%) rotate(-13deg)}60%{transform:translateX(1.5%) rotate(13deg)}78%{transform:rotate(-5deg)}90%{transform:rotate(2deg)}}
 @keyframes kxOff{0%{opacity:1;transform:none}100%{opacity:0;transform:translate(48%,58%) rotate(80deg)}}
+/* chapter 3: little animations on some drawings. Parts cut from the drawing itself (discs that spin or twitch)
+   and a few things drawn on top (music notes, sparkles, glints); they move with transform and opacity only */
+.ax{position:relative;height:100%;aspect-ratio:310/720;max-width:88%}
+.ax .axw{position:absolute;inset:0;transform-origin:50% 100%;animation:axBreath 3.8s ease-in-out infinite}
+.draw .ax img{position:absolute;max-width:none;max-height:none}
+.draw .ax img.axb{inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom}
+@keyframes axBreath{50%{transform:scaleY(1.012)}}
+.ax.sway .axw{animation:axSway 5s ease-in-out infinite}
+@keyframes axSway{0%,100%{transform:rotate(-1.1deg)}50%{transform:rotate(1.1deg) scaleY(1.01)}}
+.ax .n{opacity:0;animation:axNote 3.4s ease-out infinite}
+@keyframes axNote{0%{opacity:0;transform:translate(0,0) rotate(-8deg) scale(.7)}15%{opacity:1}70%{opacity:.85}100%{opacity:0;transform:translate(35%,-170%) rotate(12deg) scale(1)}}
+.ax .spin{animation:axSpin 7s linear infinite}
+.ax .rec{animation:axSpin 2.4s linear infinite}
+@keyframes axSpin{to{transform:rotate(360deg)}}
+.ax .tw{opacity:0;animation:axTw 2.6s ease-in-out infinite}
+@keyframes axTw{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(45deg)}}
+.ax .gauge{animation:axGauge 3.4s ease-out infinite}
+@keyframes axGauge{0%,100%{transform:rotate(0)}7%{transform:rotate(-17deg)}10%{transform:rotate(-11deg)}13%{transform:rotate(-14deg)}40%{transform:rotate(-14deg)}46%{transform:rotate(13deg)}49%{transform:rotate(8deg)}52%{transform:rotate(10deg)}78%{transform:rotate(10deg)}88%{transform:rotate(0)}}
+.ax .grill{animation:axGrill 3.8s ease-in-out infinite}
+@keyframes axGrill{50%{transform:scale(1.08)}}
+.ax.bird .axw{transform-origin:50% 92%;animation:axBird 5.5s ease-in-out infinite}
+@keyframes axBird{0%,100%{transform:none}6%,30%{transform:rotate(3deg)}36%,55%{transform:none}61%,80%{transform:rotate(-2.5deg)}86%{transform:none}}
+.ax .glow{opacity:.15;animation:axGlow 2.8s ease-in-out infinite}
+@keyframes axGlow{50%{opacity:.6}}
+.ax .dot{opacity:0;animation:axDot 4s ease-in-out infinite}
+@keyframes axDot{0%,60%,100%{opacity:0;transform:translate(0,0)}70%{opacity:1}85%{opacity:0;transform:translate(160%,120%)}}
+.ax .gl{opacity:0;animation:axGlint 4.6s ease-in-out infinite}
+@keyframes axGlint{0%,62%{opacity:0;transform:translateX(0)}70%{opacity:.9}80%,100%{opacity:0;transform:translateX(var(--gx,320%))}}
+.ax.glitch .axw{animation:axJit 4.2s steps(1,end) infinite}
+@keyframes axJit{0%,58%,64%,100%{transform:none}59%{transform:translateX(1.5%)}61%{transform:translateX(-1%)}63%{transform:translateX(.5%)}}
+.ax .sl{opacity:0;animation:axSl 4.2s steps(1,end) infinite}
+.ax .sl.b{animation-name:axSl2}
+@keyframes axSl{0%,58%,64%,100%{opacity:0;transform:none}59%{opacity:1;transform:translateX(7%)}61%{opacity:1;transform:translateX(-5%)}63%{opacity:0;transform:none}}
+@keyframes axSl2{0%,59%,65%,100%{opacity:0;transform:none}60%{opacity:1;transform:translateX(-6%)}62%{opacity:1;transform:translateX(4%)}64%{opacity:0;transform:none}}
 .kx.done,.kx.done *,.kx.early,.kx.early *{animation:none!important}   /* a page being turned away keeps how it was */
 .kx.early .km{opacity:1;transform:none}
 .kx.early .ke{opacity:0}
@@ -1049,6 +1083,17 @@ function chapterList(c){
   // (with an odd number of groups, the stories take the free place beside the last one, so the page isn't cut short)
   return (groups.match(/<div><h3>/g)||[]).length%2?`<div class="grid">${groups}${st}</div>`:`<div class="grid">${groups}</div>${st}`;
 }
+// chapter 3's little animations: [picture in img/v3/ax, left, top, width, height (in the drawing's 310 x 720), classes, delay s]
+const AXS={
+  m1:{k:"sway",p:[["note2",45,104,20,25,"n",0],["note1",245,104,20,25,"n",.85],["note1",20,186,18,23,"n",1.7],["note2",272,186,20,25,"n",2.55]]},
+  m2:{p:[["m2_spiral",91,208,48,48,"spin"],["star",129,84,22,22,"tw",0],["star",191,101,22,22,"tw",.5],["star",117,139,22,22,"tw",1.1],["star",213,159,22,22,"tw",1.6],["star",244,194,22,22,"tw",.8],["star",59,214,22,22,"tw",2]]},
+  m3:{p:[["m3_gauge",84,196,62,62,"gauge"],["m3_grill",125,284,60,60,"grill"]]},
+  m4:{k:"bird",p:[["glow_red",86,184,56,56,"glow",0],["glow_red",163,184,56,56,"glow",.35],["dot",99,198,10,10,"dot",0],["dot",176,198,10,10,"dot",.12]]},
+  m5:{p:[["glint",72,229,16,32,"gl",0],["glint",164,229,16,32,"gl",.18]]},
+  v2:{p:[["v2_disc",108,523,94,94,"rec"],["glint",88,206,14,28,"gl",0],["glint",173,206,14,28,"gl",.18]]},
+  v5:{k:"glitch",p:[["v5_s1",0,150,310,50,"sl"],["v5_s2",0,470,310,60,"sl b"],["note_c",115,384,18,22,"n",0]]}
+};
+const axDraw=(c,p,a)=>`<div class="ax ${a.k||""}" role="img" aria-label="a drawing of ${esc(p.name)}"><div class="axw"><img src="${img(c,p.id)}" class="axb" alt="">${a.p.map(([f,x,y,w,h,cl,d])=>`<img src="${c.dir}/ax/${f}.webp" class="${cl}" alt="" style="left:${(x/3.1).toFixed(2)}%;top:${(y/7.2).toFixed(2)}%;width:${(w/3.1).toFixed(2)}%;height:${(h/7.2).toFixed(2)}%${d?`;animation-delay:${d}s`:""}">`).join("")}</div></div>`;
 function pages(key){
   const i=ORDER.indexOf(key);
   const wrap=(cls,inner,side,at="")=>`<section class="page ${cls}"${at}>${inner}${folio(i,side)}${corners(i,side)}</section>`;
@@ -1068,7 +1113,7 @@ function pages(key){
     const dl=[["Age:",p.age],["Role:",p.role]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("");
     const notes=p.notes.map(t=>`<p>${esc(t)}</p>`).join("")+(p.pencil?`<p class="pencil">${esc(p.pencil)}</p>`:"");
     const code=p.cat==="other"?`${esc(c.title)}<small>bonus</small>`:`${p.id.toUpperCase()}<small>${esc(p.cat)}</small>`;
-    const draw=p.anim==="artemiy"?`<div class="arx" role="img" aria-label="a drawing of Artemiy, then a photo of him with lightning"><img src="${img(c,p.id)}" class="ard" alt=""><div class="arp"><div class="arf"></div><span>Artemiy, right on time.</span></div></div>`:p.anim==="knox"?`<div class="kx" role="img" aria-label="a drawing of Knox shaking his mask off"><img src="${c.dir}/knox_body.webp" alt=""><div class="kq"><img src="${c.dir}/knox_head.webp" alt=""><img src="${c.dir}/knox_eyes.webp" class="ke" alt=""><img src="${c.dir}/knox_mask.webp" class="km" alt=""></div></div>`:`<img src="${img(c,p.id)}" alt="a drawing of ${esc(p.name)}">`;
+    const draw=p.anim==="artemiy"?`<div class="arx" role="img" aria-label="a drawing of Artemiy, then a photo of him with lightning"><img src="${img(c,p.id)}" class="ard" alt=""><div class="arp"><div class="arf"></div><span>Artemiy, right on time.</span></div></div>`:p.anim==="knox"?`<div class="kx" role="img" aria-label="a drawing of Knox shaking his mask off"><img src="${c.dir}/knox_body.webp" alt=""><div class="kq"><img src="${c.dir}/knox_head.webp" alt=""><img src="${c.dir}/knox_eyes.webp" class="ke" alt=""><img src="${c.dir}/knox_mask.webp" class="km" alt=""></div></div>`:(c.dir.endsWith("v3")&&AXS[p.id])?axDraw(c,p,AXS[p.id]):`<img src="${img(c,p.id)}" alt="a drawing of ${esc(p.name)}">`;
     return [wrap("l",`<div class="code">${code}</div><div class="draw">${draw}</div>${p.side?`<div class="side" style="color:${hot?"var(--red)":"var(--ink)"}">${arrow}${esc(p.side)}</div>`:""}`,0),
             wrap("r",`<h2 class="name">${esc(p.name)}${p.title?`<em>${esc(p.title)}</em>`:""}</h2><hr><div class="txt">${dl?`<dl>${dl}</dl>`:""}<div class="lbl">Notes:</div><div class="notes">${notes}</div></div><div class="foot"><div class="stamps">${p.marks.map(m=>`<span class="stamp${m[2]?" struck":""}" style="color:${col[m[1]]}">${esc(m[0])}</span>`).join("")}</div>${sigOf(c,p)}</div>`,1)];
   }
@@ -1082,7 +1127,7 @@ function pages(key){
           wrap("r",`${head}<div class="txt journal">${s.text.map(t=>`<p>${esc(t)}</p>`).join("")}${s.end?`<p class="pencil" style="font-weight:700">${esc(s.end)}</p>`:""}</div><div class="foot"><div></div>${sigOf(c,s)}</div>`,1,at)];
 }
 
-function inkIn(root){root.querySelectorAll("img").forEach(i=>{if((i.complete&&i.naturalWidth)||i.closest(".kx,.arx"))return;i.classList.add("ink");const on=()=>i.classList.add("in");i.addEventListener("load",on,{once:true});i.addEventListener("error",on,{once:true})})}
+function inkIn(root){root.querySelectorAll("img").forEach(i=>{if((i.complete&&i.naturalWidth)||i.closest(".kx,.arx,.ax"))return;i.classList.add("ink");const on=()=>i.classList.add("in");i.addEventListener("load",on,{once:true});i.addEventListener("error",on,{once:true})})}
 // a story too long for its right page starts on the left page instead, under its title and drawings
 function fitStory(L,R){
   const jl=L.querySelector(".jl"),jr=R.querySelector(".txt"),over=t=>t.scrollHeight>t.clientHeight+1;

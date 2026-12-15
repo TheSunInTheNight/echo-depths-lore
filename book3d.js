@@ -53,7 +53,7 @@ export function makeBook({ THREE, renderer, host, coverTex, onTurn, onChapter, o
       this.list = walk(el); wrap.classList.remove("b3m");
     }
     signature() { return this.live.map(n => n.cs.opacity + n.cs.transform + (n.tag === "IMG" ? n.el.complete : n.cs.backgroundPositionX)).join("|") }
-    tick() { if (!this.el) return; if (this.dirty) { this.dirty = false; this.redo(); return } if (this.live.length && this.signature() !== this.sig) this.draw() }
+    tick() { if (!this.el) return; if (this.dirty) { this.dirty = false; this.redo(); return } if (this.live.length) { const t = performance.now(); if (t - (this.at || 0) > 40 && this.signature() !== this.sig) { this.at = t; this.draw() } } }   // (moving drawings: about 25 times a second)
     redo() { if (this.el.isConnected) this.build(); this.draw() }
     draw() {
       const g = this.g; g.setTransform(TS, 0, 0, TS, 0, 0); g.globalAlpha = 1; g.shadowColor = "transparent";
