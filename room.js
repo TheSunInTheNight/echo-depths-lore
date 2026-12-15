@@ -50,7 +50,7 @@ composer.addPass(new OutputPass());
 
 const manager = new THREE.LoadingManager();
 // (the start screen's loading bar: the models download is most of it, then textures, then the shaders get built)
-const PROG = { m: 0, i: 0 }, MODELS_BYTES = 3087158;
+const PROG = { m: 0, i: 0 }, MODELS_BYTES = 3094110;
 const report = () => window.dispatchEvent(new CustomEvent("roomprogress", { detail: 0.12 + 0.66 * PROG.m + 0.14 * PROG.i }));
 manager.onProgress = (u, a, b) => { PROG.i = b ? a / b : 0; report() };
 let loadedOnce = false;
@@ -591,14 +591,18 @@ function collide() {
 }
 const keys = new Set();
 let mode = "walk";                                         // walk | sitting | seated | standing
-let locked = false, dragging = false, lastX = 0, lastY = 0;
+let locked = false, dragging = false, lastX = 0, lastY = 0, menuOpen = false, selfUnlock = false, menuAt = 0;
 const visible = () => !ROOM.hidden;
-function look(dx, dy, k) { if (mode !== "walk") return; P.yaw -= dx * k; P.pitch = clamp(P.pitch - dy * k, -1.2, 1.1) }
+function look(dx, dy, k) { if (mode !== "walk" || menuOpen) return; k *= RS.ms / 100; P.yaw -= dx * k; P.pitch = clamp(P.pitch - (RS.inv ? -dy : dy) * k, -1.2, 1.1) }
 CV.addEventListener("click", () => {
-  if (mode !== "walk" || locked) return;
+  if (mode !== "walk" || locked || menuOpen) return;
   try { const r = CV.requestPointerLock && CV.requestPointerLock(); if (r && r.catch) r.catch(() => {}) } catch (e) {}
 });
-document.addEventListener("pointerlockchange", () => { locked = document.pointerLockElement === CV; DOT.hidden = !locked; hint() });
+document.addEventListener("pointerlockchange", () => {
+  locked = document.pointerLockElement === CV; DOT.hidden = !locked;
+  if (!locked && !selfUnlock && mode === "walk" && running && visible() && !document.hidden) openMenu();
+  selfUnlock = false; hint();
+});
 document.addEventListener("mousemove", e => { if (locked) look(e.movementX, e.movementY, 0.0022) });
 const ndc = e => { const r = CV.getBoundingClientRect(); return [((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1] };
 const bookPtr = (type, e) => { const [x, y] = ndc(e); CV.style.cursor = B3.pointer(type, x, y, cam) };
@@ -617,7 +621,13 @@ const up = e => {
 CV.addEventListener("pointerup", up); CV.addEventListener("pointercancel", up);
 const MOVE = { KeyW: 1, KeyA: 1, KeyS: 1, KeyD: 1, ArrowUp: 1, ArrowDown: 1, ArrowLeft: 1, ArrowRight: 1, ShiftLeft: 1, ShiftRight: 1 };
 window.addEventListener("keydown", e => {
-  if (!visible() || e.target.closest && e.target.closest("button,input") && !MOVE[e.code]) return;
+  if (!visible()) return;
+  if (menuOpen) {
+    if (e.code === "Escape" && performance.now() - menuAt > 350) { e.preventDefault(); e.stopImmediatePropagation(); closeMenu(false) }
+    return;
+  }
+  if (e.code === "Escape" && (mode === "walk" || mode === "seated")) { e.preventDefault(); e.stopImmediatePropagation(); openMenu(); return }
+  if (e.target.closest && e.target.closest("button,input") && !MOVE[e.code]) return;
   if (MOVE[e.code] && mode !== "read3d") { keys.add(e.code); e.preventDefault(); e.stopImmediatePropagation(); L.unlock && L.unlock() }
   if ((e.code === "KeyE" || e.code === "Enter" || e.code === "Space") && !e.repeat && !PROMPT.hidden) { e.preventDefault(); e.stopImmediatePropagation(); act(1) }
   if (mode === "read3d") {
@@ -630,9 +640,48 @@ window.addEventListener("keyup", e => { keys.delete(e.code) }, true);
 window.addEventListener("blur", () => keys.clear());
 function hint() {
   HINT.textContent = mode === "read3d" ? "\u2190 \u2192 turn the pages \u00b7 click or drag a page to turn it \u00b7 Esc closes the book" : mode !== "walk" ? "" :
-    locked ? "WASD or arrows: walk · mouse: look · Esc: let go of the mouse · go and sit at Knox's desk" :
-             "WASD or arrows: walk · drag (or click) to look · go and sit at Knox's desk";
+    menuOpen ? "" : locked ? "WASD or arrows: walk · mouse: look · Esc: menu · go and sit at Knox's desk" :
+             "WASD or arrows: walk · click to look around · Esc: menu · go and sit at Knox's desk";
 }
+
+// ------------------------------------------------------------------------------------------------ the pause menu
+const MENU = $("rmenu"), q = id => $(id);
+const sw = (id, on, dis) => { const b = q(id); b.setAttribute("aria-checked", String(!!on)); b.disabled = !!dis };
+const AUD = () => (L.audio ? L.audio.state() : { music: true, vol: 0.5, page: true, sv: 1 });
+function paintMenu() {
+  const a = AUD();
+  q("r_br").value = RS.br; q("o_br").textContent = RS.br + "%";
+  q("r_fov").value = RS.fov; q("o_fov").textContent = RS.fov + "\u00b0";
+  sw("s_pot", RS.pot); sw("s_glow", RS.glow && !RS.pot, RS.pot);
+  sw("s_mus", a.music); q("r_mv").value = Math.round(a.vol * 100); q("o_mv").textContent = Math.round(a.vol * 100) + "%"; q("r_mv").disabled = !a.music;
+  sw("s_sfx", a.page); q("r_sv").value = Math.round(a.sv * 100); q("o_sv").textContent = Math.round(a.sv * 100) + "%"; q("r_sv").disabled = !a.page;
+  q("r_ms").value = RS.ms; q("o_ms").textContent = RS.ms + "%"; sw("s_inv", RS.inv);
+}
+function openMenu() {
+  if (menuOpen || !visible()) return;
+  menuOpen = true; menuAt = performance.now(); keys.clear(); dragging = false; paintMenu(); MENU.hidden = false; hint();
+  if (document.pointerLockElement) { selfUnlock = true; document.exitPointerLock() }
+  setTimeout(() => q("rmres").focus({ preventScroll: true }), 0);
+}
+function closeMenu(relock) {
+  if (!menuOpen) return;
+  menuOpen = false; MENU.hidden = true; hint(); CV.focus({ preventScroll: true });
+  if (relock && mode === "walk") try { const r = CV.requestPointerLock && CV.requestPointerLock(); if (r && r.catch) r.catch(() => {}) } catch (e) {}
+}
+q("rcog").addEventListener("click", openMenu);
+q("rmres").addEventListener("click", () => closeMenu(true));
+MENU.addEventListener("pointerdown", e => { if (e.target === MENU) closeMenu(false) });
+const slide = (id, key, out, unit) => { const el = q(id); el.addEventListener("input", () => { RS[key] = +el.value; q(out).textContent = el.value + unit; applyRS() }); el.addEventListener("change", () => saveRS()) };
+slide("r_br", "br", "o_br", "%"); slide("r_fov", "fov", "o_fov", "\u00b0"); slide("r_ms", "ms", "o_ms", "%");
+const flip = (id, key) => q(id).addEventListener("click", () => { RS[key] = !RS[key]; applyRS(); saveRS(); paintMenu() });
+flip("s_pot", "pot"); flip("s_glow", "glow"); flip("s_inv", "inv");
+q("s_mus").addEventListener("click", () => { const a = AUD(); L.audio && L.audio.music(!a.music); paintMenu() });
+q("s_sfx").addEventListener("click", () => { const a = AUD(); L.audio && L.audio.page(!a.page); paintMenu() });
+q("r_mv").addEventListener("input", e => { L.audio && L.audio.vol(e.target.value / 100); q("o_mv").textContent = e.target.value + "%" });
+q("r_mv").addEventListener("change", e => L.audio && L.audio.vol(e.target.value / 100, true));
+q("r_sv").addEventListener("input", e => { L.audio && L.audio.sv(e.target.value / 100); q("o_sv").textContent = e.target.value + "%" });
+q("r_sv").addEventListener("change", e => L.audio && L.audio.sv(e.target.value / 100, true));
+q("rmreset").addEventListener("click", () => { Object.assign(RS, RS0); applyRS(); saveRS(); paintMenu() });
 
 // ------------------------------------------------------------------------------------------------ sitting down, the book
 let near = false, tw = null;
@@ -644,6 +693,7 @@ function showPrompt(which) {
   if (which === "seated") { ACT.textContent = "E · read the book"; ACT2.hidden = false; ACT2.textContent = "stand up" }
 }
 function act(k) {
+  if (menuOpen) return;
   if (mode === "walk" && near) sitDown();
   else if (mode === "seated") { if (k === 2) standUp(); else read() }
 }
@@ -677,7 +727,7 @@ $("rclose").addEventListener("click", closeRead);
 READ.querySelectorAll("[data-go3]").forEach(b => b.addEventListener("click", () => B3.go(b.dataset.go3)));
 ACT.addEventListener("click", () => act(1)); ACT2.addEventListener("click", () => act(2));
 function sitDown() {
-  mode = "sitting"; showPrompt(null); if (document.pointerLockElement) document.exitPointerLock();
+  mode = "sitting"; showPrompt(null); if (document.pointerLockElement) { selfUnlock = true; document.exitPointerLock() }
   keys.clear(); hint();
   const a = { x: P.x, z: P.z, y: EYE, yaw: P.yaw, pitch: P.pitch };
   const dy = wrap(SEAT.yaw - a.yaw);
@@ -715,6 +765,24 @@ function standUp() {
     () => { mode = "walk"; near = false; hint() });
 }
 
+// ------------------------------------------------------------------------------------------------ settings (the Esc menu)
+const RS0 = { br: 100, fov: 68, pot: false, glow: true, ms: 100, inv: false };
+const RS = Object.assign({}, RS0);
+try { const v = JSON.parse(localStorage.getItem("edlore-room") || "{}"); for (const k in RS) if (v && typeof v[k] === typeof RS[k]) RS[k] = v[k] } catch (e) {}
+const saveRS = () => { try { localStorage.setItem("edlore-room", JSON.stringify(RS)) } catch (e) {} };
+let shadowsOn = true;
+function applyRS() {
+  renderer.toneMappingExposure = 1.4 * RS.br / 100;
+  const pr = RS.pot ? 0.6 : Math.min(devicePixelRatio || 1, 1.5);
+  if (Math.abs(renderer.getPixelRatio() - pr) > 1e-3) { renderer.setPixelRatio(pr); composer.setPixelRatio(pr); resize() }
+  if (shadowsOn !== !RS.pot) {                          // (potato: no shadows; every material is rebuilt without them)
+    shadowsOn = !RS.pot; renderer.shadowMap.enabled = shadowsOn;
+    scene.traverse(o => { const m = o.material; if (m) (Array.isArray(m) ? m : [m]).forEach(x => { x.needsUpdate = true }) });
+  }
+  bloom.enabled = RS.glow && !RS.pot;
+  cam.fov = RS.fov; cam.updateProjectionMatrix();
+}
+
 // ------------------------------------------------------------------------------------------------ the loop
 const clock = new THREE.Clock();
 let running = false, frameN = 0;
@@ -723,7 +791,7 @@ function resize() {
   const w = ROOM.clientWidth, h = ROOM.clientHeight;
   if (!w || !h) return;
   renderer.setSize(w, h, false); composer.setSize(w, h);
-  cam.aspect = w / h; cam.fov = 68; cam.updateProjectionMatrix();
+  cam.aspect = w / h; cam.fov = RS.fov; cam.updateProjectionMatrix();
 }
 new ResizeObserver(resize).observe(ROOM);
 function tick() {
@@ -784,12 +852,13 @@ function tick() {
 
 // ------------------------------------------------------------------------------------------------ in and out
 function start() { if (running) return; running = true; clock.getDelta(); resize(); tick(); L.setMusic && L.setMusic("ed") }
-function stop() { running = false; if (document.pointerLockElement) document.exitPointerLock(); keys.clear() }
+function stop() { running = false; if (document.pointerLockElement) { selfUnlock = true; document.exitPointerLock() } keys.clear(); if (menuOpen) closeMenu(false) }
 function hide() { stop(); L.hideRoom && L.hideRoom() }
 window.addEventListener("roomshow", () => { start(); hint(); if (mode === "seated") showPrompt("seated") });
+applyRS();
 window.addEventListener("roomhide", stop);
 document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); else if (visible()) start() });
 hint();
-window.ROOM3D = { ok: true, state: () => ({ x: P.x, z: P.z, yaw: P.yaw, mode }), teleport: (x, z, yaw, pitch = 0) => { P.x = x; P.z = z; P.yaw = yaw; P.pitch = pitch }, act, game, book: B3, cam, chars: CH };
+window.ROOM3D = { ok: true, menu: o => (o ? openMenu() : closeMenu(false)), settings: RS, state: () => ({ x: P.x, z: P.z, yaw: P.yaw, mode }), teleport: (x, z, yaw, pitch = 0) => { P.x = x; P.z = z; P.yaw = yaw; P.pitch = pitch }, act, game, book: B3, cam, chars: CH };
 window.dispatchEvent(new CustomEvent("roomready"));
 if (visible()) start();
