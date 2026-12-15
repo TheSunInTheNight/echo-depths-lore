@@ -87,57 +87,92 @@ html.inroom body{overflow:hidden}
 .rread .sep{width:1px;align-self:stretch;background:rgba(226,208,168,.25);margin:0 4px}
 @media (max-width:640px){.rtop p{display:none}.rhint{font-size:13px;bottom:10px}}
 </style>
-<!-- the start screen: the Echo Depths thumbnail, LOAD, a loading bar while the cave is built, then ENTER -->
+<!-- the start screen: Knox's lore book on a dark cave wall, sealed with wax. LOAD breaks the seal; while the cave is built
+     the polos wake up one by one (that's the loading bar), chapter by chapter; then ENTER -->
 <style>
-.start{position:fixed;inset:0;z-index:60;display:grid;place-items:center;overflow:hidden;background:#07050c;color:#efe4ff;opacity:1;transition:opacity .7s ease,visibility 0s linear}
+.start{position:fixed;inset:0;z-index:60;display:grid;place-items:center;overflow:hidden;background:#06040b;color:#efe4ff;opacity:1;transition:opacity .7s ease,visibility 0s linear}
 .start[hidden]{display:none}
 .start.out{opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s linear .7s}
-@media (min-width:761px){.start{zoom:1.25}}
-.sbg{position:absolute;inset:-4%;background:url(img/start/echo.webp) center 38%/cover no-repeat;filter:saturate(1.1) brightness(.62);animation:sDrift 26s ease-in-out infinite alternate}
-@keyframes sDrift{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.12) translate(-1.5%,-1%)}}
-.start::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 60% 52% at 50% 44%,rgba(7,5,12,.15),rgba(7,5,12,.72) 62%,#07050c 100%),linear-gradient(transparent 55%,rgba(7,5,12,.92))}
+@media (min-width:761px){.start{zoom:1.1}}
+.sbg{position:absolute;inset:-6%;background:url(img/start/echo.webp) center 40%/cover no-repeat;filter:saturate(1.15) brightness(.34) blur(2px);animation:sDrift 30s ease-in-out infinite alternate}
+@keyframes sDrift{from{transform:scale(1.03)}to{transform:scale(1.13) translate(-1.5%,-1%)}}
+.start::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 46% 52% at 50% 42%,rgba(255,170,90,.13),transparent 70%),radial-gradient(ellipse 75% 70% at 50% 45%,transparent 40%,#06040b 100%)}
+.sflash{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 60% 55% at 74% 18%,rgba(196,170,255,.55),rgba(120,80,255,.12) 50%,transparent 75%);opacity:0;animation:sFlash 9s linear infinite}
+.sflash svg{position:absolute;right:16%;top:-2%;width:140px;height:62%;overflow:visible}
+@keyframes sFlash{0%,86%,100%{opacity:0}87%{opacity:1}88%{opacity:.15}89.5%{opacity:.9}92%{opacity:0}}
 .sember{position:absolute;z-index:2;bottom:-10px;width:var(--s);height:var(--s);border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c),0 0 22px var(--c);opacity:0;animation:sRise var(--d) linear var(--w) infinite}
 @keyframes sRise{0%{opacity:0;transform:translate(0,0)}12%{opacity:.9}80%{opacity:.6}100%{opacity:0;transform:translate(var(--x),-100vh)}}
-.sin{position:relative;z-index:3;width:min(680px,92vw);text-align:center;padding:24px 0}
-.skick{margin:0 0 6px;font:700 15px/1 Kalam,cursive;letter-spacing:.22em;text-transform:uppercase;color:#9fe8d8;text-shadow:0 0 14px rgba(80,230,200,.55)}
-.stitle{margin:0;font:400 clamp(52px,11vw,96px)/.95 "IM Fell English SC","IM Fell English",Georgia,serif;color:#f6ecff;text-shadow:0 0 18px rgba(170,130,255,.75),0 0 46px rgba(120,80,255,.55),0 4px 0 #1c1230;letter-spacing:.02em}
-.ssub{margin:14px auto 26px;max-width:470px;font:400 19px/1.45 Kalam,cursive;color:#e6dbf3;text-shadow:0 1px 4px #000,0 0 14px #000}
-.sact{display:grid;place-items:center;min-height:64px}
-.sbtn{appearance:none;border:2px solid #b99cff;border-radius:999px;background:linear-gradient(#2a1d48,#170f2a);color:#f3eaff;padding:12px 46px;font:400 26px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.14em;box-shadow:0 0 0 4px rgba(150,110,255,.16),0 0 26px rgba(150,110,255,.45);transition:transform .15s,box-shadow .2s}
-.sbtn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 0 0 5px rgba(150,110,255,.24),0 0 40px rgba(170,130,255,.7)}
-.sbtn.gold{border-color:#f0c674;background:linear-gradient(#5a3d14,#2e1d08);box-shadow:0 0 0 4px rgba(240,198,116,.18),0 0 30px rgba(240,198,116,.5);animation:sPulse 1.8s ease-in-out infinite}
-@keyframes sPulse{50%{box-shadow:0 0 0 7px rgba(240,198,116,.12),0 0 46px rgba(240,198,116,.75)}}
-.sbar{position:relative;width:min(440px,84vw);height:26px;border-radius:999px;border:2px solid #6f58a8;background:#0e0a19;box-shadow:inset 0 2px 8px #000,0 0 22px rgba(120,90,220,.35);overflow:hidden}
-.sbar[hidden],.sbtn[hidden]{display:none}
-.sbar i{position:absolute;inset:0 auto 0 0;width:var(--p,0%);background:linear-gradient(90deg,#33c7b1,#8f6bff 70%,#d6c6ff);box-shadow:0 0 16px #8f6bff;transition:width .25s ease-out}
-.sbar i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);background-size:220% 100%;animation:sShine 1.3s linear infinite}
-@keyframes sShine{from{background-position:120% 0}to{background-position:-120% 0}}
-.sbar span{position:absolute;inset:0;display:grid;place-items:center;font:700 14px/1 Kalam,cursive;color:#fff;text-shadow:0 1px 3px #000,0 0 8px #000}
-.snote{margin:12px 0 0;min-height:1.4em;font:400 15px/1.4 Kalam,cursive;color:#c9bce0;text-shadow:0 1px 4px #000,0 0 12px #000}
-.schap{display:flex;justify-content:center;gap:14px;margin-top:30px;flex-wrap:wrap}
-.schap figure{margin:0;width:150px;transform:rotate(var(--r));transition:transform .2s}
-.schap figure:hover{transform:rotate(0) translateY(-4px) scale(1.04)}
-.schap img{display:block;width:150px;height:84px;object-fit:cover;border-radius:6px;border:2px solid rgba(255,255,255,.18);box-shadow:0 8px 22px rgba(0,0,0,.6)}
-.schap figcaption{margin-top:6px;font:700 13px/1.2 Kalam,cursive;color:#cbbbe3}
-@media (prefers-reduced-motion:reduce){.sbg,.sember,.sbtn.gold,.sbar i::after{animation:none!important}}
+.sin{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:14px;width:min(1240px,96vw)}
+.skick{margin:0;font:700 14px/1 Kalam,cursive;letter-spacing:.24em;text-transform:uppercase;color:#9fe8d8;text-shadow:0 0 14px rgba(80,230,200,.55)}
+/* the book itself */
+.sbook{position:relative;width:286px;height:372px;perspective:1100px;animation:sFloat 6s ease-in-out infinite}
+@keyframes sFloat{50%{transform:translateY(-7px)}}
+.scover{position:absolute;inset:0;border-radius:5px 15px 15px 5px;transform:rotateX(9deg) rotateY(-14deg);transform-origin:50% 60%;
+  background:radial-gradient(ellipse 70% 55% at 38% 32%,rgba(255,190,140,.16),transparent 70%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .1 0 0 0 0 .02 0 0 0 0 .02 0 0 0 .35 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    linear-gradient(90deg,#2a0b0e 0,#4b1418 7%,#6a1c20 9%,#5a171b 30%,#4a1216 100%);
+  box-shadow:inset 0 0 0 2px #2a0a0c,inset 0 0 40px rgba(0,0,0,.55),18px 26px 40px rgba(0,0,0,.7),0 0 70px rgba(255,150,70,.12);animation:sCandle 3.2s ease-in-out infinite}
+@keyframes sCandle{0%,100%{filter:brightness(1)}30%{filter:brightness(1.07)}45%{filter:brightness(.95)}70%{filter:brightness(1.04)}}
+.scover::before{content:"";position:absolute;inset:14px 14px 14px 26px;border:2px solid rgba(232,190,110,.75);border-radius:4px;box-shadow:inset 0 0 0 5px transparent,inset 0 0 0 6px rgba(232,190,110,.35)}
+.scover::after{content:"";position:absolute;left:0;top:0;bottom:0;width:22px;border-radius:5px 0 0 5px;background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(255,255,255,.06) 60%,rgba(0,0,0,.35))}
+.scorner{position:absolute;width:34px;height:34px;background:linear-gradient(135deg,#f6dc9a,#b78a3c 55%,#7a5520);clip-path:polygon(0 0,100% 0,0 100%)}
+.scorner.tr{right:0;top:0;transform:scaleX(-1);border-radius:0 13px 0 0}.scorner.tl{left:0;top:0}.scorner.bl{left:0;bottom:0;transform:scaleY(-1)}.scorner.br{right:0;bottom:0;transform:scale(-1,-1)}
+.stitle{position:absolute;left:30px;right:18px;top:44px;margin:0;text-align:center;font:400 44px/.95 "IM Fell English SC","IM Fell English",Georgia,serif;
+  background:linear-gradient(180deg,#fff1c4,#e8be6e 45%,#a67a32 60%,#f2d590);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.6)) drop-shadow(0 0 10px rgba(240,200,110,.35))}
+.ssub2{position:absolute;left:30px;right:18px;top:150px;margin:0;text-align:center;font:400 13px/1.3 "IM Fell English SC",Georgia,serif;letter-spacing:.12em;color:#e3bf77;opacity:.9}
+.semb{position:absolute;left:50%;top:182px;width:58px;height:58px;margin-left:-23px;border-radius:50%;border:2px solid rgba(232,190,110,.75);box-shadow:inset 0 0 0 5px rgba(232,190,110,.18)}
+.semb i{position:absolute;width:12px;height:12px;border-radius:50%;left:50%;top:50%;margin:-6px;background:var(--c);box-shadow:0 0 8px var(--c);transform:rotate(var(--a)) translateY(-15px)}
+/* the wax seal: LOAD */
+.sact{position:absolute;left:50%;bottom:34px;margin-left:-46px;width:104px;height:104px;display:grid;place-items:center}
+.sbtn{appearance:none;cursor:pointer;border:0;width:104px;height:104px;border-radius:50%;color:#ffd99a;font:400 22px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.08em;
+  background:radial-gradient(circle at 38% 32%,#e0434a,#a3161f 45%,#6d0b12 75%);box-shadow:inset 0 0 0 6px rgba(0,0,0,.18),inset 0 -6px 10px rgba(0,0,0,.35),0 6px 14px rgba(0,0,0,.6),0 0 30px rgba(230,60,60,.35);
+  text-shadow:0 1px 0 #4a0508,0 0 8px rgba(255,200,120,.4);transition:transform .18s,box-shadow .2s;animation:sSeal 2.4s ease-in-out infinite}
+.sbtn::before{content:"";position:absolute;inset:9px;border-radius:50%;border:2px dashed rgba(255,190,140,.35)}
+.sbtn{position:relative}
+.sbtn:hover,.sbtn:focus-visible{transform:scale(1.07) rotate(-3deg);outline:none;box-shadow:inset 0 0 0 6px rgba(0,0,0,.18),inset 0 -6px 10px rgba(0,0,0,.35),0 8px 18px rgba(0,0,0,.6),0 0 46px rgba(255,90,90,.6)}
+@keyframes sSeal{50%{box-shadow:inset 0 0 0 6px rgba(0,0,0,.18),inset 0 -6px 10px rgba(0,0,0,.35),0 6px 14px rgba(0,0,0,.6),0 0 44px rgba(255,80,80,.55)}}
+.sbtn.crack{animation:sCrack .45s ease-in forwards}
+@keyframes sCrack{30%{transform:scale(1.12) rotate(6deg)}100%{transform:scale(.2) rotate(-30deg);opacity:0}}
+.sbtn[hidden],.sgo[hidden]{display:none}
+.spct{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);font:700 46px/1 Kalam,cursive;color:#ffe2a8;text-shadow:0 0 16px rgba(255,180,90,.6),0 2px 0 #3a0c10}
+.spct[hidden]{display:none}
+/* ENTER */
+.sgo{appearance:none;cursor:pointer;border:2px solid #f0c674;border-radius:999px;background:linear-gradient(#6a4718,#2e1d08);color:#fff0cc;padding:12px 38px;
+  font:400 24px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.1em;box-shadow:0 0 0 4px rgba(240,198,116,.18),0 0 34px rgba(240,198,116,.55);animation:sPulse 1.8s ease-in-out infinite}
+.sgo:hover,.sgo:focus-visible{outline:none;transform:translateY(-2px) scale(1.04)}
+@keyframes sPulse{50%{box-shadow:0 0 0 7px rgba(240,198,116,.12),0 0 52px rgba(240,198,116,.8)}}
+/* the polos: the loading bar */
+.srow{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px}
+.srow .lab{font:700 15px/1 Kalam,cursive;letter-spacing:.06em;color:#cdb8ff;text-shadow:0 0 10px rgba(150,110,255,.5)}
+.spolos{display:flex;gap:2px;height:96px;align-items:flex-end;padding:0 6px 4px;border-bottom:2px solid rgba(200,170,255,.25);transition:transform .35s ease,opacity .35s}
+.spolos.flip{transform:rotateX(90deg);opacity:0}
+.spolos i{display:block;width:58px;height:96px;background:var(--img) calc(var(--n)*-58px) 0/1160px 96px no-repeat;filter:brightness(0) drop-shadow(0 0 1px rgba(190,160,255,.55));opacity:.55;transition:filter .3s,opacity .3s}
+.spolos i.on{filter:none;opacity:1;animation:sPop .45s cubic-bezier(.3,1.6,.5,1) both,sBob 1.8s ease-in-out calc(var(--n)*-.09s) infinite .45s}
+@keyframes sPop{0%{transform:translateY(16px) scale(.7)}100%{transform:none}}
+@keyframes sBob{50%{transform:translateY(-4px)}}
+.snote{margin:0;min-height:1.4em;font:400 19px/1.4 Kalam,cursive;color:#e6dbf3;text-shadow:0 1px 4px #000,0 0 14px #000}
+.scount{font:700 15px/1 Kalam,cursive;color:#9fe8d8}
+.sbar{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 <div class="start" id="start" hidden aria-label="The Lore Book: start">
-  <div class="sbg" role="img" aria-label="Echo Depths: the hooded guy, Chuck and the Miner in the crystal cave"></div>
+  <div class="sbg" aria-hidden="true"></div>
+  <div class="sflash" aria-hidden="true"><svg viewBox="0 0 60 260" preserveAspectRatio="none"><path d="M38 0 L22 70 L34 74 L14 150 L28 154 L4 260" fill="none" stroke="#efe6ff" stroke-width="3" stroke-linejoin="round"/><path d="M38 0 L22 70 L34 74 L14 150 L28 154 L4 260" fill="none" stroke="#a88bff" stroke-opacity=".45" stroke-width="11" stroke-linejoin="round"/></svg></div>
   <div class="sin">
-    <p class="skick">Project Code &middot; Echo Depths &middot; Diddy Realm</p>
-    <h1 class="stitle">The Lore Book</h1>
-    <p class="ssub">Everyone in the three worlds, written down. Knox keeps the book in the game room. Go and get it.</p>
-    <div class="sact">
-      <button class="sbtn" id="sload" type="button">Load</button>
-      <div class="sbar" id="sbar" hidden role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Loading the game room"><i id="sfill"></i><span id="spct">0%</span></div>
-      <button class="sbtn gold" id="senter" type="button" hidden>Enter</button>
+    <p class="skick">Knox's lore book</p>
+    <div class="sbook">
+      <div class="scover">
+        <i class="scorner tl"></i><i class="scorner tr"></i><i class="scorner bl"></i><i class="scorner br"></i>
+        <h1 class="stitle">The Lore Book</h1>
+        <p class="ssub2">Project Code &middot; Echo Depths<br>&middot; Diddy Realm &middot;</p>
+        <div class="semb" aria-hidden="true"><i style="--c:#62e0b4;--a:0deg"></i><i style="--c:#ff8a5c;--a:120deg"></i><i style="--c:#b48cff;--a:240deg"></i></div>
+        <div class="sact"><button class="sbtn" id="sload" type="button" aria-label="Load: open the game room">Load</button></div>
+        <div class="spct" id="spct" hidden>0%</div>
+      </div>
     </div>
-    <p class="snote" id="snote" aria-live="polite"></p>
-    <div class="schap" aria-hidden="true">
-      <figure style="--r:-4deg"><img src="img/start/pc.webp" alt=""><figcaption>1 &middot; Project Code</figcaption></figure>
-      <figure style="--r:1.5deg"><img src="img/start/ed.webp" alt=""><figcaption>2 &middot; Echo Depths</figcaption></figure>
-      <figure style="--r:4deg"><img src="img/start/dr.webp" alt=""><figcaption>3 &middot; Diddy Realm</figcaption></figure>
-    </div>
+    <button class="sgo" id="senter" type="button" hidden>Enter the game room</button>
+    <div class="srow" aria-hidden="true"><span class="lab" id="slab">1 &middot; Project Code</span><div class="spolos" id="spolos"></div></div>
+    <p class="snote" id="snote" aria-live="polite">Everyone in the three worlds, written down. Break the seal.</p>
+    <div class="sbar" id="sbar" hidden role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Loading the game room"><i id="sfill"></i></div>
   </div>
 </div>
 <div class="room" id="room" hidden aria-label="The Echo Depths game room">
@@ -169,7 +204,20 @@ window.LORE=window.LORE||{};
   const start=document.getElementById("start"),bar=document.getElementById("sbar"),fill=document.getElementById("sfill"),pct=document.getElementById("spct"),
         note=document.getElementById("snote"),bLoad=document.getElementById("sload"),bEnter=document.getElementById("senter");
   let state="idle",shown=0,want=0,creep=0,raf=0;
-  const NOTES=[[0,"lighting the candles..."],[.15,"waking up Knox..."],[.4,"Mimic and Pixel are picking their fighters..."],[.65,"Muppet's getting comfy on the couch..."],[.85,"dusting off the book..."],[.97,"almost there..."]];
+  const row=document.getElementById("spolos"),lab=document.getElementById("slab"),CHS=[["1","Project Code"],["2","Echo Depths"],["3","Diddy Realm"]];
+  let rowCh=-1,lit=-1;
+  function setRow(ch,all){
+    if(ch!==rowCh){rowCh=ch;lab.textContent=`${CHS[ch][0]} \u00b7 ${CHS[ch][1]}`;
+      row.innerHTML=Array.from({length:20},(_,n)=>`<i style="--n:${n};--img:url(img/start/row${ch+1}.webp)"></i>`).join("");lit=-1}
+    const k=all?20:0;[...row.children].forEach((e,n)=>e.classList.toggle("on",n<k));if(all)lit=20}
+  function litTo(total){                                   // (60 polos, 20 a chapter: the row flips to the next chapter as one fills)
+    const ch=Math.min(2,Math.floor(total/20)),inRow=total>=60?20:total-ch*20;
+    if(ch!==rowCh){row.classList.add("flip");setTimeout(()=>{setRow(ch,false);row.classList.remove("flip");lit=0;litTo(total)},300);return}
+    if(row.classList.contains("flip"))return;
+    for(let n=Math.max(0,lit);n<inRow;n++)row.children[n].classList.add("on");lit=Math.max(lit,inRow);
+  }
+  setRow(0,true);
+  const NOTES=[[0,"lighting the candles..."],[.12,"waking up the robots of Project Code..."],[.34,"down into the Echo Depths..."],[.5,"Mimic and Pixel are picking their fighters..."],[.67,"through the portal, into Diddy Realm..."],[.85,"Muppet's getting comfy on the couch..."],[.97,"dusting off the book..."]];
   function embers(){
     if(start.querySelector(".sember"))return;
     for(let i=0;i<22;i++){const e=document.createElement("i");e.className="sember";const c=["#7cf0d8","#b79bff","#8fe6ff","#d9c4ff"][i%4];
@@ -179,15 +227,16 @@ window.LORE=window.LORE||{};
   function showStart(){start.hidden=false;start.classList.remove("out");embers();setTimeout(()=>{const b=state==="loaded"?bEnter:state==="idle"?bLoad:null;b&&b.focus({preventScroll:true})},60)}
   function paint(){
     creep=Math.min(.12,creep+.0016);const tgt=Math.max(want,state==="loading"?creep:0);shown+=(tgt-shown)*.12;if(tgt-shown<.002)shown=tgt;
-    const p=Math.round(shown*100);fill.style.setProperty("--p",p+"%");pct.textContent=p+"%";bar.setAttribute("aria-valuenow",p);
+    const p=Math.round(shown*100);fill.style.setProperty("--p",p+"%");pct.textContent=p+"%";bar.setAttribute("aria-valuenow",p);if(state!=="idle")litTo(Math.floor(shown*60));
     let n="";for(const [at,t] of NOTES)if(shown>=at)n=t;if(state==="loading"&&note.textContent!==n&&!slow)note.textContent=n;
     if(state==="loading"||shown<1)raf=requestAnimationFrame(paint);
-    else{bar.hidden=true;bEnter.hidden=false;note.textContent="the cave is open.";bEnter.focus({preventScroll:true})}
+    else{bar.hidden=true;pct.textContent="open";bEnter.hidden=false;note.textContent="Everyone's awake. The cave is open.";bEnter.focus({preventScroll:true})}
   }
   let slow=false;
   function loadRoom(){
     if(state!=="idle")return;state="loading";LORE.unlock&&LORE.unlock();
-    bLoad.hidden=true;bar.hidden=false;note.textContent=NOTES[0][1];raf=requestAnimationFrame(paint);
+    bLoad.classList.add("crack");setTimeout(()=>{bLoad.hidden=true;pct.hidden=false},420);bar.hidden=false;note.textContent=NOTES[0][1];
+    row.classList.add("flip");setTimeout(()=>{setRow(0,false);row.classList.remove("flip")},300);raf=requestAnimationFrame(paint);
     const sc=document.createElement("script");sc.type="module";sc.src="room.js";sc.onerror=()=>window.dispatchEvent(new CustomEvent("roomfail"));document.body.appendChild(sc);
     setTimeout(()=>{if(state==="loading"){slow=true;note.textContent="still opening the cave... (slow connection?)"}},30000);
     setTimeout(()=>{if(state==="loading")fail()},90000);
@@ -514,16 +563,90 @@ html[data-state=opening] .closed.keep{display:flex}
 .ax .lid{transform-origin:50% 0;transform:scaleY(0);animation:axLid 4.6s ease-in-out infinite}
 .ax .lid.bg{animation-duration:7.3s}
 @keyframes axLid{0%,82%,100%{transform:scaleY(0)}87%{transform:scaleY(1)}92%{transform:scaleY(0)}}
+/* chapters 1 and 2: gears, records, speakers, needles, jaws, keys, screens and glows */
+.ax.still .axw{animation:none}
+.ax .pump{animation:axPump .857s ease-out infinite}
+@keyframes axPump{0%,100%{transform:scale(1)}10%{transform:scale(1.05)}35%{transform:scale(1)}50%{transform:scale(1.035)}70%{transform:scale(1)}}
+.ax .spinr{animation:axSpinR 7s linear infinite}
+@keyframes axSpinR{to{transform:rotate(-360deg)}}
+.ax .needle{transform:rotate(var(--a));animation:axNeedle 3s ease-in-out infinite}
+@keyframes axNeedle{0%,100%{transform:rotate(var(--a))}20%{transform:rotate(calc(var(--a) + 25deg))}24%{transform:rotate(calc(var(--a) + 18deg))}28%{transform:rotate(calc(var(--a) + 28deg))}55%{transform:rotate(calc(var(--a) + 6deg))}}
+.ax .fire{opacity:.25;animation:axFire 1.3s linear infinite}
+@keyframes axFire{0%,100%{opacity:.25}17%{opacity:.45}33%{opacity:.3}50%{opacity:.55}66%{opacity:.28}83%{opacity:.5}}
+.ax.holo .axw{animation:axHolo 3.1s steps(1,end) infinite}
+@keyframes axHolo{0%,100%{opacity:.92;transform:none}20%{opacity:.75}22%{opacity:.95}50%{opacity:.85;transform:translateX(.6%)}52%{opacity:.95;transform:none}74%{opacity:.7}76%{opacity:.92}}
+.ax .scan{animation:axScan 3.6s linear infinite}
+@keyframes axScan{from{transform:translateY(-100%)}to{transform:translateY(1800%)}}
+.ax .inv{animation:axInv 2s steps(1,end) infinite}
+@keyframes axInv{0%{transform:translateX(-3%)}25%,75%{transform:none}50%{transform:translateX(3%)}}
+.ax .blk{animation:axBlk 1.4s steps(1,end) infinite}
+@keyframes axBlk{0%{opacity:0}50%{opacity:1}}
+.ax .blk2{animation:axBlk2 1.2s steps(1,end) infinite}
+@keyframes axBlk2{0%{opacity:.9}50%{opacity:.1}}
+.ax .blk3{opacity:0;animation:axWink 4s steps(1,end) infinite}
+@keyframes axWink{0%,89.9%{opacity:0}90%,93.9%{opacity:1}94%,100%{opacity:0}}
+.ax .crL{animation:axCrL 1.6s infinite}
+@keyframes axCrL{0%{transform:rotate(0);animation-timing-function:cubic-bezier(.2,.6,.4,1)}25%{transform:rotate(28deg);animation-timing-function:cubic-bezier(.6,0,.8,.4)}50%,100%{transform:rotate(0)}}
+.ax .crR{animation:axCrR 1.6s infinite}
+@keyframes axCrR{0%,50%{transform:rotate(0);animation-timing-function:cubic-bezier(.2,.6,.4,1)}75%{transform:rotate(-28deg);animation-timing-function:cubic-bezier(.6,0,.8,.4)}100%{transform:rotate(0)}}
+.ax.march .axw{transform-origin:50% 100%;animation:axMarch 1.1s steps(1,end) infinite}
+@keyframes axMarch{0%{transform:rotate(-1.2deg)}25%,75%{transform:translateY(-.8%)}50%{transform:rotate(1.2deg)}}
+.ax .chomp{animation:axChomp 3.4s ease-in-out infinite}
+@keyframes axChomp{0%,40%,100%{transform:none}46%,58%{transform:translateY(var(--d))}52%,64%{transform:none}}
+.ax .eqb{transform-origin:50% 100%;animation:axEq .45s ease-in-out infinite alternate}
+@keyframes axEq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+.ax .zz{opacity:0;animation:axZz 4.2s ease-out infinite}
+@keyframes axZz{0%{opacity:0;transform:translate(0,0) scale(.5) rotate(-10deg)}15%{opacity:1}100%{opacity:0;transform:translate(140%,-260%) scale(1.2) rotate(12deg)}}
+.ax.rattle .axw{animation:axRattle 4.4s linear infinite}
+@keyframes axRattle{0%,72%,90%,100%{transform:none}74%,78%,82%,86%{transform:translateX(.6%) rotate(.4deg)}76%,80%,84%,88%{transform:translateX(-.6%) rotate(-.4deg)}}
+.ax .lamp{opacity:.35;animation:axLamp 2.3s linear infinite}
+@keyframes axLamp{0%,100%{opacity:.35}20%{opacity:.6}35%{opacity:.3}50%{opacity:.65}60%{opacity:.15}64%{opacity:.6}80%{opacity:.4}}
+.ax .chat{animation:axChat 3s linear infinite}
+@keyframes axChat{0%,60%,100%{transform:none}63%,69%,75%{transform:translateY(var(--d))}66%,72%,78%{transform:none}}
+.ax.grumpy .axw{transform-origin:50% 100%;animation:axGrumpy 6s ease-in-out infinite}
+@keyframes axGrumpy{0%,70%,90%,100%{transform:none}74%{transform:rotate(-1.6deg)}78%{transform:rotate(1.6deg)}82%{transform:rotate(-1.2deg)}86%{transform:rotate(.6deg)}}
+.ax .scr{animation:axScr 1.7s ease-in-out infinite}
+@keyframes axScr{0%{transform:rotate(0)}20%{transform:rotate(-35deg)}35%{transform:rotate(5deg)}50%{transform:rotate(-25deg)}65%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+.ax .beat2{opacity:.15;animation:axBeat2 .4286s ease-out infinite}
+@keyframes axBeat2{0%{opacity:.6}100%{opacity:.12}}
+.ax.bop .axw{transform-origin:50% 100%;animation:axBop .857s ease-in-out infinite}
+@keyframes axBop{0%,50%,100%{transform:none}25%,75%{transform:translateY(.7%)}}
+.ax .lure{opacity:.35;animation:axLure 2.6s ease-in-out infinite}
+@keyframes axLure{50%{opacity:.85;transform:scale(1.12)}}
+.ax.eel .axw{transform-origin:50% 0;animation:axEel 3.2s ease-in-out infinite}
+@keyframes axEel{0%,100%{transform:none}25%{transform:skewX(2.2deg)}75%{transform:skewX(-2.2deg)}}
+.ax .zap{opacity:0;animation:axZap 2.4s steps(1,end) infinite}
+@keyframes axZap{0%,60%,100%{opacity:0}62%{opacity:1;transform:none}66%{opacity:.2}68%{opacity:1;transform:scaleX(-1)}72%{opacity:0}}
+.ax.flutter .axw{animation:axFlutter 1.9s ease-in-out infinite}
+@keyframes axFlutter{0%,100%{transform:none}20%{transform:translateY(-.9%)}30%{transform:translateY(-.4%)}45%{transform:translateY(-1.1%)}60%{transform:translateY(-.3%)}}
+.ax .dust{opacity:0;animation:axDust 4.4s linear infinite}
+@keyframes axDust{0%{opacity:0;transform:none}15%{opacity:.9}100%{opacity:0;transform:translate(120%,700%)}}
+.ax .thrS{transform-origin:50% 0;animation:axThrS 6.5s ease-in-out infinite}
+@keyframes axThrS{0%,100%{transform:none}38%,46%{transform:scaleY(.913)}50%{transform:scaleY(1.211)}53%{transform:rotate(.8deg) scaleY(1.144)}56%{transform:rotate(-.9deg) scaleY(1.192)}60%{transform:rotate(.6deg) scaleY(1.168)}66%{transform:rotate(-.4deg) scaleY(1.178)}74%{transform:rotate(.2deg) scaleY(1.173)}}
+.ax .fl2{opacity:0;animation:axFl2 5s linear infinite}
+@keyframes axFl2{0%,80%,100%{opacity:0}82%{opacity:.9}84%{opacity:.2}86%{opacity:1}90%{opacity:0}}
+.ax .key{opacity:0;animation:axKey 2.4s steps(1,end) infinite}
+@keyframes axKey{0%,22%,100%{opacity:0}10%{opacity:1}}
+.ax.pixel .axw{animation:axPix 1.4s steps(1,end) infinite}
+@keyframes axPix{0%{transform:none}50%{transform:translateY(-.6%)}}
+.ax.puppet .axw{transform-origin:48.4% 5.3%;animation:axPup 3.2s ease-in-out infinite}
+@keyframes axPup{0%,100%{transform:rotate(-2.2deg)}25%,75%{transform:translateY(-.6%)}50%{transform:rotate(2.2deg)}}
+.ax.tilt .axw{transform-origin:50% 70%;animation:axTilt 6s ease-in-out infinite}
+@keyframes axTilt{0%,40%,100%{transform:none}50%,62%{transform:rotate(-3.5deg)}70%{transform:none}78%,86%{transform:rotate(2.5deg)}}
+.ax .glw{opacity:.08;animation:axGlw 5s ease-in-out infinite}
+@keyframes axGlw{50%{opacity:.3}}
+.ax .jolt{animation:axJolt 3.4s ease-in-out infinite}
+@keyframes axJolt{0%,70%,85%,100%{transform:none}73%{transform:rotate(2deg)}76%{transform:rotate(-1.6deg)}79%{transform:rotate(1.2deg)}82%{transform:rotate(-.6deg)}}
 .kx.done,.kx.done *,.kx.early,.kx.early *{animation:none!important}   /* a page being turned away keeps how it was */
 .kx.early .km{opacity:1;transform:none}
 .kx.early .ke{opacity:0}
-/* Artemiy's page in chapter 3: after 20 s he raises his arm, waves goodbye and fades away; at 25 s a photo of him is
-   taped into the book. It plays once and stays on the lightning. (as with Knox, the resting styles are how it ends) */
+/* Artemiy's page in chapter 3: after 23 s he turns and walks off the page to the left, and as he goes a photo of him
+   is taped into the book. It plays once and stays on the lightning. (as with Knox, the resting styles are how it ends) */
 .arx{position:relative;width:100%;height:100%;display:flex;justify-content:center;align-items:flex-end}
-.draw .arx .ard{opacity:0;animation:arOut 1.4s ease-in 22.6s both}
-.arx .arm{opacity:0;transform-origin:50% 90.6%;transform:rotate(22deg);animation:arWave 3.6s ease-in-out 20s both}
-@keyframes arWave{0%{opacity:0;transform:rotate(172deg)}5%{opacity:1}15%{transform:rotate(14deg)}19%{transform:rotate(22deg)}
-  27%,43%,59%{transform:rotate(38deg)}35%,51%{transform:rotate(14deg)}67%{transform:rotate(16deg)}75%{transform:rotate(34deg)}85%,100%{opacity:1;transform:rotate(22deg)}}
+.draw .arx .ard{opacity:0;animation:arWalk 2.6s linear 23s both}
+.draw .arx .ard .axw{transform-origin:50% 100%;animation:arStep .36s ease-in-out 23s 8 both}
+@keyframes arWalk{0%{opacity:1;transform:none}99%{opacity:1;transform:translateX(-240%)}100%{opacity:0;transform:translateX(-240%)}}
+@keyframes arStep{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-2.2%) rotate(-3deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-2.2%) rotate(3deg)}}
 .arx .arp{position:absolute;left:0;right:0;top:15%;padding:9px 9px 6px;background:#f3ead8;box-shadow:0 8px 18px rgba(40,24,10,.4);transform:rotate(-3deg);animation:arIn .4s ease-out 25s both}
 .arx .arp::before,.arx .arp::after{content:"";position:absolute;top:-12px;width:86px;height:26px;background:rgba(236,222,180,.78);box-shadow:0 1px 2px rgba(0,0,0,.15)}
 .arx .arp::before{left:-14px;transform:rotate(-24deg)}
@@ -537,7 +660,11 @@ html[data-state=opening] .closed.keep{display:flex}
 .draw .arx.early .ard{opacity:1}
 .arx.early .arp,.arx.gone .arp{opacity:0}
 .arx.gone,.arx.gone *{animation:none!important}
-/* the diary page at the end of chapter 3: a photo taped in, there from the start */
+/* the diary page at the end of chapter 3: Axel, drawn in. His heart glasses beat and little hearts float up */
+.ax .beat{transform-origin:50% 45%;animation:axBeat 1.6s ease-in-out infinite}
+@keyframes axBeat{0%,40%,100%{transform:scale(1)}12%{transform:scale(1.07)}24%{transform:scale(.99)}32%{transform:scale(1.05)}}
+.ax .hrt{opacity:0;animation:axHrt 4.6s ease-out infinite}
+@keyframes axHrt{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:1}50%{transform:translate(-40%,-220%) scale(1) rotate(-10deg)}100%{opacity:0;transform:translate(30%,-460%) scale(1.1) rotate(8deg)}}
 .arx.dx .arp{left:13%;right:13%;top:3%;transform:rotate(-2.5deg)}
 .draw .arx.dx .arp img{display:block;width:100%;max-width:none;max-height:none;height:auto;aspect-ratio:4/5}
 
@@ -1090,8 +1217,9 @@ const S3=[
  "We all made it in. A portal opened in slow motion and Artemiy stepped out, lightning in his eyes. The Host tore into Velvet with her glitches, the clock guy's alarm knocked the shadows back, and Izakito grabbed Velvet from behind and held on.",
  "Corvus threw his potion. A flash of light, and Velvet was stone.",
  "The realm cracked apart and we fell, all of us, back into the Depths. The Banshee too. She said sorry, for everything, and thank you for stopping her dad."],end:"The end."},
-// the last page of the book: a diary page, with a photo taped in
-{id:"diary",diary:true,by:"hooded",title:"Dear Axel,",photo:"img/v3/axel.webp",cap:"Axel",
+// the last page of the book: a diary page, with Axel drawn in
+{id:"diary",diary:true,by:"hooded",title:"Dear Axel,",cap:"Axel",
+ ax:{k:"sway",b:"v3/axel_polo",p:[["v3/ax/axel_glasses",66,241,180,66,"beat"],["v3/ax/heart",226,196,24,21,"hrt",0],["v3/ax/heart",44,214,19,17,"hrt",1.7],["v3/ax/heart",252,306,17,15,"hrt",3.1]]},
  text:["I really miss you, bro.",
  "It's not the same without you. I keep seeing things I want to show you, and then I remember you're not here to see them.",
  "So I'm putting you in the book. Everyone else in here is someone I met along the way. You were there before any of it.",
@@ -1178,13 +1306,18 @@ const AXS={
   v3:{k:"sway",p:[["drop_ink",91,288,7,11,"fall",0],["drop_ink",179,288,7,11,"fall",1.3],["drop_ink",94,292,6,10,"fall",2.2]]},
   v4:{p:[["glow_red",95,209,36,36,"glow",0],["glow_red",175,209,36,36,"glow",.3],["bat_a",246,36,54,27,"bat",0]]},
   // the bonus pages (Artemiy has his own wave, above)
-  x2:{k:"glitch",p:[["x2_lockbg",118,446,78,126,""],["x2_lock",118,446,78,126,"lk"],["x2_s1",0,170,310,110,"sl"],["x2_s2",0,430,310,72,"sl b"],["glow_red",170,202,44,44,"glow",0],["glow_cyan",164,196,56,56,"cy"],["x2_iris",174,206,38,36,"cy"]]},
+  x2:{k:"glitch",b:"x2_base",p:[["x2_lock",118,446,78,126,"jolt",0,"transform-origin:47.4% 4.8%"],["x2_s1",0,170,310,110,"sl"],["x2_s2",0,430,310,72,"sl b"],["glow_red",170,202,44,44,"glow",0],["glow_cyan",164,196,56,56,"cy"],["x2_iris",174,206,38,36,"cy"]]},
   x3:{k:"smoke",p:[["glow_red",97,189,46,46,"glow",0],["glow_red",166,189,46,46,"glow",0],["x3_lid",98,196,44,32,"lid2"],["x3_lid",167,196,44,32,"lid2"],["x3_wisp",12,130,36,36,"wsp",0],["x3_wisp",258,134,36,36,"wsp r",1.6],["x3_wisp",128,10,44,44,"wsp",.8],["x3_wisp",10,330,32,32,"wsp",3.1],["x3_wisp",266,320,32,32,"wsp r",2.3]]},
   x4:{k:"angry",p:[["x4_hole",63,278,187,117,"hl"],["x4_jaw",63,278,187,117,"jaw"],["x4_front",63,278,187,117,""]]},
   x5:{k:"dangle",p:[["x5_lid",117.7,148.7,19.6,19.6,"lid",0],["x5_lid",171.2,148.7,19.6,19.6,"lid",1.1],["x5_lid",69.2,195.7,19.6,19.6,"lid",2],["x5_lid",221.2,196.2,19.6,19.6,"lid",.5],["x5_lidb",95,191,52,58,"lid bg",0],["x5_lidb",163,191,52,58,"lid bg",0],["x5_thread",151.5,0,6,114,"ext thr"]]}
 };
-const axDraw=(c,p,a)=>{const one=([f,x,y,w,h,cl,d])=>`<img src="${c.dir}/ax/${f}.webp" class="${cl}" alt="" style="left:${(x/3.1).toFixed(2)}%;top:${(y/7.2).toFixed(2)}%;width:${(w/3.1).toFixed(2)}%;height:${(h/7.2).toFixed(2)}%${d?`;animation-delay:${d}s`:""}">`,ext=q=>/\bext\b/.test(q[5]);
-  return `<div class="ax ${a.k||""}" role="img" aria-label="a drawing of ${esc(p.name)}"><div class="axw"><img src="${img(c,p.id)}" class="axb" alt="">${a.p.filter(q=>!ext(q)).map(one).join("")}</div>${a.p.filter(ext).map(one).join("")}</div>`};
+const asrc=(c,f)=>f.includes("/")?`img/${f}.webp`:`${c.dir}/ax/${f}.webp`;
+// chapters 1 and 2: every drawing has its own little animation too (made the same way as chapter 3's)
+const AX1={"b1":{"p":[["b1_spk",107.0,450.0,98.0,98.0,"pump",0,"transform-origin:49.5% 49.5%"],["v3/ax/glow_red",180.0,222.0,30.0,30.0,"glow"]],"k":"sway","b":"b1_base"},"b2":{"p":[["b2_g1bg",114.0,96.0,35.0,36.0,""],["b2_g1",114.0,96.0,35.0,36.0,"spinr",0,"transform-origin:45.7% 47.2%"],["b2_g2bg",149.0,92.0,44.0,43.0,""],["b2_g2",149.0,92.0,44.0,43.0,"spin",0,"transform-origin:47.7% 48.8%"],["v3/ax/glow_orange",92.0,223.0,46.0,46.0,"glow"],["v3/ax/glow_orange",173.0,223.0,46.0,46.0,"glow",0.3],["b2_eq",112,508,80,44,"eqb",-0.0,"animation-duration:0.38s"],["b2_eq",126,508,8,44,"eqb",-0.26,"animation-duration:0.59s"],["b2_eq",138,508,8,44,"eqb",-0.78,"animation-duration:0.45s"],["b2_eq",151,508,8,44,"eqb",-0.39,"animation-duration:0.66s"],["b2_eq",163,508,8,44,"eqb",-1.04,"animation-duration:0.52s"],["b2_eq",176,508,8,44,"eqb",-1.95,"animation-duration:0.38s"]],"k":"sway","b":"b2_base"},"b3":{"p":[["b3_ndbg",139.0,94.0,29.0,17.0,""],["b3_nd",138.6,76.6,46.1,46.1,"needle",0,"--a:-108deg"],["v3/ax/glow_orange",102.0,187.0,26.0,26.0,"glow"],["v3/ax/glow_orange",165.0,187.0,26.0,26.0,"glow",0.2],["v3/ax/glow_orange",98.0,396.0,104.0,118.0,"fire"]],"k":"sway"},"b4":{"p":[["v3/ax/scan",0.0,0.0,310.0,40.0,"scan"],["b4_s1",0.0,178.0,310.0,42.0,"sl"],["b4_s2",0.0,330.0,310.0,30.0,"sl b"],["b4_s3",0.0,468.0,310.0,30.0,"sl"]],"k":"holo"},"b5":{"p":[["b5_invbg",86.0,136.0,137.0,25.0,""],["b5_inv",86.0,136.0,137.0,25.0,"inv"],["b5_coin",95.0,179.0,103.0,52.0,"blk"],["v3/ax/glow_orange",113.0,457.0,26.0,26.0,"glow"],["v3/ax/glow_orange",150.0,457.0,26.0,26.0,"glow",0.4]],"k":"still"},"e1":{"p":[["v3/ax/glow_green",100.0,247.0,30.0,30.0,"glow2"],["v3/ax/glow_green",177.0,247.0,30.0,30.0,"glow2"],["v3/ax/glow_green",137.0,138.0,40.0,40.0,"glow2",0.6],["e1_lock",119.0,452.0,66.0,81.0,"jolt",0,"transform-origin:50.0% 3.7%"]],"k":"sway","b":"e1_base"},"e2":{"p":[["e2_secbg",143.0,60.0,14.0,77.0,""],["e2_sec",101.0,50.0,96.0,96.0,"sec"],["v3/ax/wave_r",270.0,382.0,24.0,36.0,"wv r"],["v3/ax/wave_r",270.0,382.0,24.0,36.0,"wv r",1.2]],"k":"ring"},"e3":{"p":[["v3/ax/glow_green",182.0,225.0,36.0,36.0,"glow2"],["e3_lid",178.0,231.0,44.0,24.0,"lid2"]],"k":"sway"},"e4":{"p":[["v3/ax/glow_green",197.0,43.0,34.0,34.0,"blk2"],["v3/ax/glow_green",88.0,189.0,46.0,46.0,"glow2"],["v3/ax/glow_green",173.0,189.0,46.0,46.0,"glow2",0.2],["e4_st0",86.0,405.0,125.0,116.0,"st s0"],["e4_st1",86.0,405.0,125.0,116.0,"st s1"],["e4_st2",86.0,405.0,125.0,116.0,"st s2"]],"k":"sway"},"e5":{"p":[["e5_gbg",80.0,65.0,131.0,101.0,""],["e5_g0",82.0,76.0,83.0,89.0,"spin",0,"transform-origin:45.8% 49.4%;animation-duration:9s"],["e5_g1",153.0,66.0,54.0,54.0,"spinr",0,"transform-origin:50.0% 48.1%;animation-duration:6s"],["e5_g2",167.0,118.0,43.0,45.0,"spinr",0,"transform-origin:46.5% 48.9%;animation-duration:5s"],["v3/ax/glow_green",101.0,223.0,34.0,34.0,"glow2"],["v3/ax/glow_green",171.0,223.0,34.0,34.0,"glow2",0.25]],"k":"sway"},"m1":{"p":[["m1_spk",116.0,433.0,80.0,80.0,"pump",0,"transform-origin:49.4% 49.4%"],["v3/ax/note1",84.0,250.0,20.0,25.0,"n"],["v3/ax/note2",206.0,250.0,20.0,25.0,"n",1.4],["m1_k0",112.0,266.0,12.0,10.0,"key"],["m1_k1",156.0,266.0,12.0,10.0,"key",0.5],["m1_k2",200.0,266.0,11.0,10.0,"key",1.0],["v3/ax/glow_white",95.0,210.0,40.0,40.0,"glow"],["v3/ax/glow_white",175.0,210.0,40.0,40.0,"glow",0.2]],"k":"sway","b":"m1_base"},"m2":{"p":[["v3/ax/note1",58.0,28.0,20.0,25.0,"n"],["v3/ax/note_c",144.0,8.0,18.0,22.0,"n",1.2],["v3/ax/note2",226.0,30.0,20.0,25.0,"n",2.4],["m2_ka0",105.0,483.0,11.0,13.0,"key"],["m2_ka1",164.0,483.0,11.0,13.0,"key",0.7],["m2_kb0",134.0,521.0,11.0,13.0,"key",0.35],["m2_kb1",193.0,521.0,11.0,13.0,"key",1.05]],"k":"sway"},"m3":{"p":[["v3/ax/star",152.0,95.0,26.0,26.0,"tw"],["v3/ax/star",91.0,196.0,18.0,18.0,"tw",0.55],["v3/ax/star",217.0,253.0,18.0,18.0,"tw",1.1],["v3/ax/star",254.0,364.0,16.0,16.0,"tw",1.65],["v3/ax/star",71.0,322.0,16.0,16.0,"tw",2.2],["v3/ax/glint",140.0,150.0,28.0,56.0,"gl",0,"--gx:240%"],["v3/ax/glow_blue",70.0,120.0,170.0,260.0,"glw"]],"k":"float"},"m4":{"p":[["m4_pl0",70.0,62.0,160.0,160.0,"st s0",0,"animation-duration:.5s"],["m4_pl1",70.0,62.0,160.0,160.0,"st s1",0,"animation-duration:.5s"],["m4_pl2",70.0,62.0,160.0,160.0,"st s2",0,"animation-duration:.5s"],["v3/ax/glow_white",124.0,134.0,52.0,52.0,"glow"],["v3/ax/glow_white",86.0,273.0,44.0,44.0,"glow2"],["v3/ax/glow_white",164.0,273.0,44.0,44.0,"glow2",0.2]],"k":"sway"},"m5":{"p":[["m5_bL",82.0,62.0,35.0,116.0,"crL",0,"transform-origin:55.7% 0.9%"],["m5_bR",193.0,62.0,35.0,116.0,"crR",0,"transform-origin:41.4% 0.9%"],["v3/ax/glow_white",91.0,260.0,44.0,44.0,"glow2"],["v3/ax/glow_white",168.0,260.0,44.0,44.0,"glow2",0.2]],"k":"still","b":"m5_base"},"v1":{"p":[["v1_hole",68.0,277.0,175.0,25.0,"chompbg"],["v1_jaw",68.0,277.0,175.0,87.0,"chomp",0,"--d:8.0%"],["v3/ax/glint",136.0,52.0,12.0,24.0,"gl",0,"--gx:220%"]],"k":"march"},"v2":{"p":[["v3/ax/note1",96.0,292.0,18.0,22.0,"n"],["v3/ax/note_c",146.0,284.0,16.0,20.0,"n",0.8],["v3/ax/note2",196.0,288.0,18.0,22.0,"n",1.6],["v2_gear",186.0,47.0,36.0,36.0,"spin",0,"transform-origin:48.6% 48.6%"],["v3/ax/star",91.0,139.0,16.0,16.0,"tw",0.4]],"k":"sway","b":"v2_base"},"v3":{"p":[["v3/ax/glow_orange",173.0,218.0,34.0,34.0,"glow"],["v3/ax/star",153.0,175.0,14.0,14.0,"tw"],["v3/ax/star",157.0,324.0,12.0,12.0,"tw",1.3]],"k":"sway"},"v4":{"p":[["v3/ax/glint",72.0,206.0,14.0,30.0,"gl",0,"--gx:1050%"],["v3/ax/star",141.0,539.0,18.0,18.0,"tw",0.8],["v3/ax/glint",128.0,526.0,12.0,26.0,"gl",2.2,"--gx:300%"]],"k":"float"},"v5":{"p":[["v5_s1",0.0,170.0,310.0,90.0,"sl"],["v5_s2",0.0,480.0,310.0,60.0,"sl b"],["v3/ax/zz",212.0,148.0,18.0,20.0,"zz"],["v3/ax/zz",212.0,148.0,18.0,20.0,"zz",1.4],["v3/ax/zz",212.0,148.0,18.0,20.0,"zz",2.8]],"k":"glitch"}};
+const AX2={"b1":{"p":[["b1_rec",91.0,439.0,128.0,128.0,"rec",0,"transform-origin:49.6% 49.6%"],["v3/ax/glow_orange",93.0,193.0,30.0,30.0,"glow"],["v3/ax/glow_orange",182.0,193.0,30.0,30.0,"glow",0.2]],"k":"bird","b":"b1_base"},"b2":{"p":[["v3/ax/glow_orange",95.0,91.0,34.0,34.0,"glow"],["v3/ax/glow_orange",183.0,91.0,34.0,34.0,"glow",0.25],["v3/ax/star",136.0,436.0,14.0,14.0,"tw",0.5]],"k":"rattle"},"b3":{"p":[],"k":"tilt"},"b4":{"p":[["v3/ax/glow_yellow",113.0,68.0,74.0,74.0,"lamp"],["v3/ax/glow_orange",92.0,227.0,36.0,36.0,"glow"],["v3/ax/glow_orange",172.0,227.0,36.0,36.0,"glow",0.2],["b4_hole",102.0,344.0,110.0,16.0,"chatbg"],["b4_jaw",102.0,344.0,110.0,46.0,"chat",0,"--d:13.0%"]],"k":"sway"},"b5":{"p":[["v3/ax/glow_red",93.0,115.0,30.0,30.0,"glow"],["v3/ax/glow_red",175.0,115.0,30.0,30.0,"glow",0.2]],"k":"grumpy"},"e1":{"p":[["e1_disc",91.0,144.0,134.0,134.0,"scr",0,"transform-origin:49.6% 49.6%"],["v3/ax/glow_blue",28.0,190.0,54.0,80.0,"beat2"],["v3/ax/glow_blue",228.0,190.0,54.0,80.0,"beat2"],["e1_eq",110,500,6,42,"eqb",-0.0,"animation-duration:0.38s"],["e1_eq",120,500,6,42,"eqb",-0.26,"animation-duration:0.59s"],["e1_eq",130,500,7,42,"eqb",-0.78,"animation-duration:0.45s"],["e1_eq",140,500,7,42,"eqb",-0.39,"animation-duration:0.66s"],["e1_eq",150,500,7,42,"eqb",-1.04,"animation-duration:0.52s"],["e1_eq",161,500,6,42,"eqb",-1.95,"animation-duration:0.38s"],["e1_eq",171,500,6,42,"eqb",-0.78,"animation-duration:0.59s"],["e1_eq",181,500,7,42,"eqb",-1.82,"animation-duration:0.45s"],["e1_eq",191,500,7,42,"eqb",-3.12,"animation-duration:0.66s"]],"k":"bop","b":"e1_base"},"e2":{"p":[["v3/ax/glow_green",182.0,224.0,36.0,36.0,"glow2"],["e2_lid",178.0,230.0,44.0,24.0,"lid2"]],"k":"sway"},"e3":{"p":[["v3/ax/glow_blue",26.0,55.0,62.0,62.0,"lure"],["v3/ax/bubble",40.0,480.0,10.0,10.0,"bub"],["v3/ax/bubble",272.0,420.0,8.0,8.0,"bub",0.8],["v3/ax/bubble",58.0,330.0,9.0,9.0,"bub",1.6],["v3/ax/bubble",252.0,520.0,10.0,10.0,"bub",2.4],["v3/ax/bubble",24.0,250.0,7.0,7.0,"bub",3.2],["v3/ax/star",92.0,52.0,12.0,12.0,"tw",0.3],["v3/ax/star",188.0,82.0,12.0,12.0,"tw",1.4]],"k":"sway"},"e4":{"p":[["v3/ax/zapA",226.0,296.0,24.0,40.0,"zap"],["v3/ax/zapB",64.0,420.0,22.0,36.0,"zap",0.7],["v3/ax/zapA",228.0,488.0,24.0,40.0,"zap",1.4],["v3/ax/glow_blue",99.0,198.0,28.0,28.0,"glow"],["v3/ax/glow_blue",181.0,198.0,28.0,28.0,"glow",0.2]],"k":"eel"},"e5":{"p":[["v3/ax/dust",40.0,300.0,7.0,7.0,"dust"],["v3/ax/dust",262.0,280.0,7.0,7.0,"dust",1.1],["v3/ax/dust",70.0,420.0,7.0,7.0,"dust",2.2],["v3/ax/dust",240.0,400.0,7.0,7.0,"dust",3.3],["v3/ax/glow_white",100.0,207.0,36.0,36.0,"glow"],["v3/ax/glow_white",160.0,207.0,36.0,36.0,"glow",0.2]],"k":"flutter"},"m1":{"p":[["m1_thread",147.0,0.0,6.0,150.0,"ext thrS"],["v3/ax/glow_green",103.0,240.0,44.0,44.0,"glow2"],["v3/ax/glow_green",163.0,240.0,44.0,44.0,"glow2",0.2],["v3/ax/glow_green",91.0,207.0,22.0,22.0,"glow2",0.4],["v3/ax/glow_green",199.0,207.0,22.0,22.0,"glow2",0.7],["v3/ax/glow_green",119.0,187.0,22.0,22.0,"glow2",1.0],["v3/ax/glow_green",169.0,187.0,22.0,22.0,"glow2",1.3]],"k":"dangle"},"m2":{"p":[["v3/ax/glow_green",109.0,233.0,38.0,38.0,"glow2"],["v3/ax/glow_green",171.0,233.0,38.0,38.0,"glow2",0.2],["v3/ax/glow_green",139.0,137.0,36.0,36.0,"glow2",0.5],["v3/ax/glow_green",95.0,506.0,120.0,48.0,"glow2",0.9]],"k":"lean"},"m3":{"p":[["v3/ax/glow_green",88.0,268.0,134.0,42.0,"glow2"],["v3/ax/glow_white",106.0,218.0,44.0,44.0,"fl2"],["v3/ax/glow_white",166.0,218.0,44.0,44.0,"fl2"]],"k":"sway"},"m4":{"p":[["m4_k0",100.0,132.0,9.0,19.0,"key"],["m4_k1",142.0,132.0,4.0,19.0,"key",0.45],["m4_k2",184.0,132.0,4.0,19.0,"key",0.9],["m4_k3",225.0,132.0,7.0,19.0,"key",1.35],["v3/ax/note1",96.0,56.0,20.0,25.0,"n",0.4],["v3/ax/note2",198.0,56.0,20.0,25.0,"n",1.8]],"k":"sway"},"m5":{"p":[["m5_wink",133.0,451.0,34.0,16.0,"blk3"],["m5_s1",0.0,200.0,310.0,40.0,"sl"],["m5_s2",0.0,440.0,310.0,40.0,"sl b"]],"k":"pixel"},"v1":{"p":[["v3/ax/glow_red",132.0,387.0,36.0,36.0,"glow"],["v3/ax/bat_a",246.0,40.0,54.0,27.0,"bat"]],"k":"sway"},"v2":{"p":[["v3/ax/wave_l",100.0,306.0,27.0,40.0,"wv l"],["v3/ax/wave_r",183.0,306.0,27.0,40.0,"wv r"],["v3/ax/wave_l",100.0,306.0,27.0,40.0,"wv l",1.2],["v3/ax/wave_r",183.0,306.0,27.0,40.0,"wv r",1.2]],"k":"shudder"},"v3":{"p":[["v3/ax/glow_red",138.0,525.0,24.0,24.0,"glow"],["v3/ax/note1",212.0,292.0,18.0,22.0,"n"],["v3/ax/note2",78.0,300.0,18.0,22.0,"n",1.6]],"k":"sway"},"v4":{"p":[],"k":"puppet"},"v5":{"p":[["v3/ax/glow_red",114.0,202.0,46.0,46.0,"glow"],["v3/ax/glow_red",182.0,202.0,46.0,46.0,"glow",0.2],["v3/ax/glint",124.0,206.0,12.0,26.0,"gl",0,"--gx:560%"]],"k":"bird"}};
+const AXC={pc:AX1,ed:AX2,dr:AXS};
+const axDraw=(c,p,a)=>{const one=([f,x,y,w,h,cl,d,st])=>`<img src="${asrc(c,f)}" class="${cl}" alt="" style="left:${(x/3.1).toFixed(2)}%;top:${(y/7.2).toFixed(2)}%;width:${(w/3.1).toFixed(2)}%;height:${(h/7.2).toFixed(2)}%${d?`;animation-delay:${d}s`:""}${st?";"+st:""}">`,ext=q=>/\bext\b/.test(q[5]);
+  return `<div class="ax ${a.k||""}" role="img" aria-label="a drawing of ${esc(p.name)}"><div class="axw"><img src="${a.b?asrc(c,a.b):img(c,p.id)}" class="axb" alt="">${a.p.filter(q=>!ext(q)).map(one).join("")}</div>${a.p.filter(ext).map(one).join("")}</div>`};
 function pages(key){
   const i=ORDER.indexOf(key);
   const wrap=(cls,inner,side,at="")=>`<section class="page ${cls}"${at}>${inner}${folio(i,side)}${corners(i,side)}</section>`;
@@ -1204,13 +1337,13 @@ function pages(key){
     const dl=[["Age:",p.age],["Role:",p.role]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("");
     const notes=p.notes.map(t=>`<p>${esc(t)}</p>`).join("")+(p.pencil?`<p class="pencil">${esc(p.pencil)}</p>`:"");
     const code=p.cat==="other"?`${esc(c.title)}<small>bonus</small>`:`${p.id.toUpperCase()}<small>${esc(p.cat)}</small>`;
-    const draw=p.anim==="artemiy"?`<div class="arx" role="img" aria-label="a drawing of Artemiy waving goodbye, then a photo of him with lightning"><div class="ard ax"><div class="axw"><img src="${c.dir}/ax/x1_arm.webp" class="arm" alt="" style="left:72.9%;top:36.81%;width:19.35%;height:22.22%"><img src="${img(c,p.id)}" class="axb" alt=""></div></div><div class="arp"><div class="arf"></div><span>Artemiy, right on time.</span></div></div>`:p.anim==="knox"?`<div class="kx" role="img" aria-label="a drawing of Knox shaking his mask off"><img src="${c.dir}/knox_body.webp" alt=""><div class="kq"><img src="${c.dir}/knox_head.webp" alt=""><img src="${c.dir}/knox_eyes.webp" class="ke" alt=""><img src="${c.dir}/knox_mask.webp" class="km" alt=""></div></div>`:(c.dir.endsWith("v3")&&AXS[p.id])?axDraw(c,p,AXS[p.id]):`<img src="${img(c,p.id)}" alt="a drawing of ${esc(p.name)}">`;
+    const draw=p.anim==="artemiy"?`<div class="arx" role="img" aria-label="a drawing of Artemiy walking off the page, then a photo of him with lightning"><div class="ard ax"><div class="axw"><img src="${img(c,p.id)}" class="axb" alt=""></div></div><div class="arp"><div class="arf"></div><span>Artemiy, right on time.</span></div></div>`:p.anim==="knox"?`<div class="kx" role="img" aria-label="a drawing of Knox shaking his mask off"><img src="${c.dir}/knox_body.webp" alt=""><div class="kq"><img src="${c.dir}/knox_head.webp" alt=""><img src="${c.dir}/knox_eyes.webp" class="ke" alt=""><img src="${c.dir}/knox_mask.webp" class="km" alt=""></div></div>`:(AXC[c.k]&&AXC[c.k][p.id])?axDraw(c,p,AXC[c.k][p.id]):`<img src="${img(c,p.id)}" alt="a drawing of ${esc(p.name)}">`;
     return [wrap("l",`<div class="code">${code}</div><div class="draw">${draw}</div>${p.side?`<div class="side" style="color:${hot?"var(--red)":"var(--ink)"}">${arrow}${esc(p.side)}</div>`:""}`,0),
             wrap("r",`<h2 class="name">${esc(p.name)}${p.title?`<em>${esc(p.title)}</em>`:""}</h2><hr><div class="txt">${dl?`<dl>${dl}</dl>`:""}<div class="lbl">Notes:</div><div class="notes">${notes}</div></div><div class="foot"><div class="stamps">${p.marks.map(m=>`<span class="stamp${m[2]?" struck":""}" style="color:${col[m[1]]}">${esc(m[0])}</span>`).join("")}</div>${sigOf(c,p)}</div>`,1)];
   }
   const s=stoKey[key];
   if(s.diary)
-    return [wrap("l",`<div class="code">Diary</div><div class="draw"><div class="arx dx done"><div class="arp"><img src="${s.photo}" alt="a photo of ${esc(s.cap)}, taped into the book"><span>${esc(s.cap)}</span></div></div></div>`,0),
+    return [wrap("l",`<div class="code">Diary</div><div class="draw">${axDraw(c,{id:"diary",name:s.cap},s.ax)}</div><div class="side" style="color:var(--ink)">${arrow}${esc(s.cap)}</div>`,0),
             wrap("r",`<h2 class="name">${esc(s.title)}</h2><hr><div class="txt journal">${s.text.map(t=>`<p>${esc(t)}</p>`).join("")}<p class="pencil" style="font-weight:700">${esc(s.end)}</p></div><div class="foot"><div></div>${sigOf(c,s)}</div>`,1)];
   // (a long story starts on the left page, under its title and drawings, and carries on to the right: see fit)
   const head=`<div class="story-t">The story so far</div><h2 class="name">${esc(s.title)}</h2><hr>`,at=` data-s="${key}"`;
@@ -1278,7 +1411,7 @@ const fix=id=>ORDER.includes(id)?id:(ORDER.includes("ed-"+id)?"ed-"+id:"contents
 // so a late timer from an old turn can never land on top of a newer one)
 // the page being turned away stays as it ended (Knox keeps his mask off) instead of starting over
 let shownAt=performance.now();
-const settleCls=()=>{const t=performance.now()-shownAt;return {kx:t<900?"early":"done",arx:t<20000?"early":t<25000?"gone":"done",ax:t<1800?"":"up"}};
+const settleCls=()=>{const t=performance.now()-shownAt;return {kx:t<900?"early":"done",arx:t<23000?"early":t<25600?"gone":"done",ax:t<1800?"":"up"}};
 const settled=h=>{const c=settleCls();return h.replace('class="kx"',`class="kx ${c.kx}"`).replace('class="arx"',`class="arx ${c.arx}"`).replace(/class="ax smoke"/g,`class="ax smoke ${c.ax}"`)};
 // Artemiy's lightning: 26 s after his page lands his photo flashes, and the lightning strikes the whole book
 // (with his thunder hit, if page sounds are on). Turn the page before then and nothing happens.

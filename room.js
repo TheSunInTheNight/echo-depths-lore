@@ -50,7 +50,7 @@ composer.addPass(new OutputPass());
 
 const manager = new THREE.LoadingManager();
 // (the start screen's loading bar: the models download is most of it, then textures, then the shaders get built)
-const PROG = { m: 0, i: 0 }, MODELS_BYTES = 1812209;
+const PROG = { m: 0, i: 0 }, MODELS_BYTES = 3087158;
 const report = () => window.dispatchEvent(new CustomEvent("roomprogress", { detail: 0.12 + 0.66 * PROG.m + 0.14 * PROG.i }));
 manager.onProgress = (u, a, b) => { PROG.i = b ? a / b : 0; report() };
 let loadedOnce = false;
@@ -338,8 +338,8 @@ function drawSmall(i, t) {
   box(2.4, 0.9, 0.24, cm, cx, 0.52, cz + 0.42);              // back
   box(0.26, 0.62, 0.9, cm, cx - 1.2, 0.31, cz); box(0.26, 0.62, 0.9, cm, cx + 1.2, 0.31, cz);
   for (const dx of [-0.6, 0.6]) { const c = box(1.08, 0.07, 0.78, std({ map: couchTex, color: 0xd09080 }), cx + dx, 0.435, cz - 0.04); c.geometry.translate(0, 0, 0) }
-  const bb = (x, z, col) => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.55, 24, 14), std({ color: col, roughness: 0.8 })); m.scale.set(1, 0.52, 1); m.position.set(x, 0.25, z); scene.add(m) };
-  bb(-2.35, -1.35, 0x5e3a8a); bb(0.35, -1.35, 0x2e6a5a);
+  const bb = (x, z, col) => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.42, 28, 16), std({ color: col, roughness: 0.8 })); m.scale.set(1.08, 0.45, 1); m.position.set(x, 0.19, z); scene.add(m) };
+  bb(-2.35, -1.17, 0x5e3a8a); bb(0.35, -1.17, 0x2e6a5a);
   // the lava lamp on its crate, by the couch
   box(0.45, 0.45, 0.45, std({ map: woodTex, color: 0x9a7050 }), 0.75, 0.225, 1.15);
   const base = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.11, 0.2, 12), std({ color: 0x3e3a48, metalness: 0.4, roughness: 0.5 })); base.position.set(0.75, 0.55, 1.15); scene.add(base);
@@ -422,7 +422,7 @@ const onPolos = (g => {
     rigUp(CH[name], name, o, head);
     o.traverse(m => { if (m.isMesh && m.material.emissive && m.material.emissive.getHex() === 0) { m.material = m.material.clone(); m.material.emissive.copy(m.material.color); m.material.emissiveIntensity = 0.2 } });
   };
-  place("muppet", -1, 0.82, Math.PI); place("mimic", -2.35, -1.25, Math.PI); place("pixel", 0.35, -1.25, Math.PI); place("knox", DESK.x + 0.66, DESK.z, -Math.PI / 2);
+  place("muppet", -1, 0.6, Math.PI); place("mimic", -2.35, -1.25, Math.PI); place("pixel", 0.35, -1.25, Math.PI); place("knox", DESK.x + 0.66, DESK.z, -Math.PI / 2);
   if (CH.pixel) { CH.pixel.glitch = CH.pixel.root.getObjectByName("pixel_glitch"); CH.pixel.gl = 0 }
   if (CH.knox) CH.knox.root.traverse(m => { if (m.isMesh && /knox_(lens|hot)/.test(m.material.name)) (CH.knox.eyes = CH.knox.eyes || []).push(m.material) });
 });
@@ -572,7 +572,7 @@ function people(dt, t) {
 // ------------------------------------------------------------------------------------------------ walking about
 const OB = [                                                // (things you can't walk through: x0, x1, z0, z1)
   [TVX - 1.5, TVX + 1.5, -4, -3.35], [-3.0, -1.7, -1.95, -0.75], [-0.3, 1.0, -1.95, -0.75],
-  [-2.4, 0.4, 0.25, 1.25], [0.48, 1.02, 0.88, 1.42], [-5, -4.15, -3.05, -0.15], [1.35, 3.45, 3.5, 4],
+  [-2.4, 0.4, 0.0, 1.25], [0.48, 1.02, 0.88, 1.42], [-5, -4.15, -3.05, -0.15], [1.35, 3.45, 3.5, 4],
   [DESK.x - 0.45, 5, DESK.z - 0.95, DESK.z + 0.95], [CHAIR.x - 0.28, CHAIR.x + 0.28, CHAIR.z - 0.28, CHAIR.z + 0.28],
   [-3.2, -2.0, 3.85, 4], [4.0, 5, -4, -3.0], [-5, -4.0, 3.0, 4], [-5, -4.0, -4, -2.95]
 ];
