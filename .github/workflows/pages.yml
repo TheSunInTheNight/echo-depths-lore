@@ -1,6 +1,4 @@
-# Puts the lore book online with GitHub Pages.
-# It downloads the book's files (page, drawings, music, page sound) from the version in SRC,
-# checks each one is an exact copy, and publishes them. To publish a newer version, change SRC.
+# Puts the lore book online with GitHub Pages: every push to main publishes the files in this repo.
 name: Put the lore book online
 on:
   push:
@@ -20,43 +18,11 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Download the book
+      - uses: actions/checkout@v4
+      - name: Gather the book
         run: |
-          set -euo pipefail
-          SRC="https://8b69e38e-e77d-4f37-98e6-9f2498285257.frame.claudeusercontent.com/_f/1796952897-bef2"
-          mkdir -p site/img site/audio
-          cd site
-          get() { curl -fsSL --retry 3 "$SRC/$1" -o "$1"; }
-          # the page itself comes as plain text, so it arrives exactly as written
-          curl -fsSL --retry 3 "$SRC/src/index.html.txt" -o index.html
-          for f in b1 b2 b3 b4 b5 e1 e2 e3 e4 e5 m1 m2 m3 m4 m5 v1 v2 v3 v4 v5; do get "img/$f.webp"; done
-          get audio/music.mp3
-          get audio/page.mp3
-          sha256sum -c <<'SUMS'
-          9d959d2fe75e72a1f54a2628b3fc9910bdc51b4a5eec3b90c32850af70b39002  index.html
-          9feb12d68b65eb3bf2a9cc9fe3991c19688bcff0760cea6384e4414d639300c0  img/b1.webp
-          c8b385cb6018b81b8f8319e58e4b9cce65a67774f0466fbd5eef68eb5f0dee75  img/b2.webp
-          62f90cf5b49a30733d924a087d244c4dcc57abf9c13c4a5da80d5c5bcf6176b4  img/b3.webp
-          d6bd409cb9a7e57b5bb5d69c7c6d9392b65afbe6a7400a5faca3c536feef4d09  img/b4.webp
-          b40dcd611dda41234c7f6363c8f974ad0ed2c24a3190efcddb7aa169e240d8e5  img/b5.webp
-          0ebf99a91a1ee86e428c8f85071dab96fd8a58dc03e07923d825d9d7c8564fc9  img/e1.webp
-          343b50503f85721e5345de73623f7c67c6b8fd306a8ee776671b5596a2a3863d  img/e2.webp
-          776c5ad62a54a453242927e74a85ee2c69808cbd75254f9c6a463d3dc98e9cb5  img/e3.webp
-          ebe9ee16ce443bea6708d6b8abbb990fc9041dc5fdd85f6200cd798653ed4bb5  img/e4.webp
-          41cdcb0f0494dea9738267ddfb22ef2f6d75ec2cc8fbf73d25be32d1ec1ca1e6  img/e5.webp
-          2955cae8d101090f8d373281e142927396ecfafb61c50df8887468a7416544c7  img/m1.webp
-          95773219c45596e5ac7cea96d964e32f2d47950bf6c9754bf5f657ed096a1d17  img/m2.webp
-          93c83b7735d5af3481f8af3a36137bc71269b9d76e01605f399d727b052fece4  img/m3.webp
-          1aef1fcd6d960d89275c0de23f10a5023510f0777c7a9d9956c7b604bbc2b78c  img/m4.webp
-          c5184807787013543554845f3f2d7b1c740196b81be5320ed2671afff882001c  img/m5.webp
-          41556f128ce86b0e026d8c9ae57696bbb5e4899bf229f24e58b18a7e9b3f759a  img/v1.webp
-          7a3f5aa343d21b8669ff49ad4c299ccc6b0f3647265bc25bef0449788dff7f7d  img/v2.webp
-          bf5c431125c2189c5c59ad921927c4c87c57440c2a20002076f874b046ca9882  img/v3.webp
-          b5b253d8cba0f37078ec0b3a910474b6a9d8fb0711fb4b57904dc7b5d2a327be  img/v4.webp
-          3137beb1d7b8d1c259c0ff76c9cfe2904861d6199ff690cdf8ba66a90cb677a4  img/v5.webp
-          d35583aa93d7dc4d6abe6c84e868feb53ac1adbac9a603aeda0e2b4a562ce2af  audio/music.mp3
-          a329d05538adf8cfe829edd3ea07818e113e7396adf816eec5acb93f5bb722fa  audio/page.mp3
-          SUMS
+          mkdir site
+          cp -r index.html room.js book3d.js tvgame.js img audio models draco site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
