@@ -22,7 +22,7 @@ jobs:
       - name: Gather the book
         run: |
           mkdir site
-          cp -r index.html room.js book3d.js tvgame.js img audio models draco site/
+          cp -r index.html *.js img audio models draco site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
