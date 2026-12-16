@@ -10,6 +10,7 @@ import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js"
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { FightGame, ptext } from "./tvgame.js";
 import { makeBook } from "./book3d.js";
+import { makeArcade } from "./arcade.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 
@@ -50,7 +51,7 @@ composer.addPass(new OutputPass());
 
 const manager = new THREE.LoadingManager();
 // (the start screen's loading bar: the models download is most of it, then textures, then the shaders get built)
-const PROG = { m: 0, i: 0 }, MODELS_BYTES = 3094110;
+const PROG = { m: 0, i: 0 }, MODELS_BYTES = 4085466;
 const report = () => window.dispatchEvent(new CustomEvent("roomprogress", { detail: 0.12 + 0.66 * PROG.m + 0.14 * PROG.i }));
 manager.onProgress = (u, a, b) => { PROG.i = b ? a / b : 0; report() };
 let loadedOnce = false;
@@ -254,7 +255,7 @@ function arcade(z, title, col, kind) {
   });
   box(0.76, 0.24, 0.22, glow({ map: mq, color: 0x8a8a8a }), 0, 1.78, 0.3, g);
   const scr = canvasTex(128, 96, () => {}, { nearest: true });
-  const sm = plane(0.56, 0.44, glow({ map: scr }), 0, 1.3, 0.37, 0, g); sm.rotation.x = -0.16;
+  const sm = plane(0.56, 0.44, glow({ map: scr }), 0, 1.37, 0.41, 0, g); sm.rotation.x = -0.16;   // (far enough out that its top, tilted back, stays clear of the cabinet)
   const panel = box(0.74, 0.07, 0.34, std({ color: 0x2a2236 }), 0, 0.98, 0.46, g); panel.rotation.x = 0.35;
   for (const [bx, c] of [[0.08, 0xff4a5a], [0.18, 0x4ad8ff], [0.28, 0xffd24a]]) {
     const b = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.03, 12), glow({ color: new THREE.Color(c).multiplyScalar(1.4) })); b.position.set(bx, 1.03, 0.47); g.add(b);
@@ -262,7 +263,7 @@ function arcade(z, title, col, kind) {
   const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.1, 6), std({ color: 0x111111 })); stick.position.set(-0.18, 1.06, 0.46); g.add(stick);
   const knob = new THREE.Mesh(new THREE.SphereGeometry(0.03, 10, 8), std({ color: 0xc8202a, roughness: 0.4 })); knob.position.set(-0.18, 1.11, 0.46); g.add(knob);
   if (kind === "invaders") { const l = new THREE.PointLight(0x9a7aff, 2.2, 4, 1.8); l.position.set(0.0, 1.3, 1.0); g.add(l) }   // (one light for the row)
-  ARC.push({ tex: scr, kind, t: rand() * 10, col });
+  ARC.push({ tex: scr, kind, t: rand() * 10, col, title, z, game: makeArcade(kind) });
 }
 arcade(-2.6, "CAVE KONG", "#ff5a8a", "kong");
 arcade(-1.6, "INVADERS", "#58e06e", "invaders");
@@ -427,19 +428,22 @@ const onPolos = (g => {
   if (CH.knox) CH.knox.root.traverse(m => { if (m.isMesh && /knox_(lens|hot)/.test(m.material.name)) (CH.knox.eyes = CH.knox.eyes || []).push(m.material) });
 });
 const onBook = (g => { if (got.book) return; got.book = 1; setTimeout(() => got.polos && modelsEnd(), 0); const L = g.scene.getObjectByName("board_L"), R = g.scene.getObjectByName("board_R"); if (L && R) B3.setBoards(L, R) });
-// (the models travel as one JSON file: the two .glb files from Blender, base64)
+// (the models travel as two JSON files: the two .glb files from Blender, base64; the polos' one is cut in two, and
+// the second half is in models2.json)
 manager.itemStart("models");
 setTimeout(modelsEnd, 45000);                       // (never leave the loading bar hanging)
-fetch("models/models.json").then(async r => {
+const MODEL_FILES = ["models/models.json", "models/models2.json"], gotBytes = [0, 0];
+const getJson = (u, i) => fetch(u).then(async r => {
   if (!r.ok) throw new Error("models " + r.status);
   let txt;
   if (r.body && r.body.getReader) {
     const rd = r.body.getReader(), parts = []; let n = 0;
-    for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); n += value.length; PROG.m = Math.min(1, n / MODELS_BYTES); report() }
+    for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); n += value.length; gotBytes[i] = n; PROG.m = Math.min(1, (gotBytes[0] + gotBytes[1]) / MODELS_BYTES); report() }
     const all = new Uint8Array(n); let o = 0; for (const q of parts) { all.set(q, o); o += q.length } txt = new TextDecoder().decode(all);
   } else txt = await r.text();
-  PROG.m = 1; report(); return JSON.parse(txt);
-}).then(j => {
+  return JSON.parse(txt);
+});
+Promise.all(MODEL_FILES.map(getJson)).then(([a, b]) => { PROG.m = 1; report(); return { book: a.book, polos: a.polos + b.polos } }).then(j => {
   const buf = b => Uint8Array.from(atob(b), c => c.charCodeAt(0)).buffer;
   const all = () => { if (!got.polos) gltf.parse(buf(j.polos), "", onPolos, e => { console.warn("polos", e); modelsEnd() }); if (!got.book) gltf.parse(buf(j.book), "", onBook, e => { console.warn("book", e); modelsEnd() }) };
   all();
@@ -593,14 +597,14 @@ const keys = new Set();
 let mode = "walk";                                         // walk | sitting | seated | standing
 let locked = false, dragging = false, lastX = 0, lastY = 0, menuOpen = false, selfUnlock = false, menuAt = 0;
 const visible = () => !ROOM.hidden;
-function look(dx, dy, k) { if (mode !== "walk" || menuOpen) return; k *= RS.ms / 100; P.yaw -= dx * k; P.pitch = clamp(P.pitch - (RS.inv ? -dy : dy) * k, -1.2, 1.1) }
+function look(dx, dy, k) { if ((mode !== "walk" && mode !== "couch") || menuOpen) return; k *= RS.ms / 100; P.yaw -= dx * k; P.pitch = clamp(P.pitch - (RS.inv ? -dy : dy) * k, -1.2, 1.1) }
 CV.addEventListener("click", () => {
-  if (mode !== "walk" || locked || menuOpen) return;
+  if ((mode !== "walk" && mode !== "couch") || locked || menuOpen) return;
   try { const r = CV.requestPointerLock && CV.requestPointerLock(); if (r && r.catch) r.catch(() => {}) } catch (e) {}
 });
 document.addEventListener("pointerlockchange", () => {
   locked = document.pointerLockElement === CV; DOT.hidden = !locked;
-  if (!locked && !selfUnlock && mode === "walk" && running && visible() && !document.hidden) openMenu();
+  if (!locked && !selfUnlock && (mode === "walk" || mode === "couch") && running && visible() && !document.hidden) openMenu();
   selfUnlock = false; hint();
 });
 document.addEventListener("mousemove", e => { if (locked) look(e.movementX, e.movementY, 0.0022) });
@@ -626,9 +630,17 @@ window.addEventListener("keydown", e => {
     if (e.code === "Escape" && performance.now() - menuAt > 350) { e.preventDefault(); e.stopImmediatePropagation(); closeMenu(false) }
     return;
   }
-  if (e.code === "Escape" && (mode === "walk" || mode === "seated")) { e.preventDefault(); e.stopImmediatePropagation(); openMenu(); return }
+  if (mode === "arcade" || mode === "toarcade" || mode === "fromarcade") {     // (at a cabinet, the keys are the game's)
+    if (e.code === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); if (mode === "arcade" && !e.repeat) leaveArcade(); return }
+    AK.add(e.code);
+    if (!e.repeat && /^(Space|Enter|NumpadEnter|KeyJ|KeyK|KeyZ|KeyX)$/.test(e.code)) arcFire = true;
+    if (/^(Key|Arrow|Space|Enter|NumpadEnter)/.test(e.code)) { e.preventDefault(); e.stopImmediatePropagation() }
+    return;
+  }
+  if (e.code === "Escape" && (mode === "walk" || mode === "seated" || mode === "couch")) { e.preventDefault(); e.stopImmediatePropagation(); openMenu(); return }
   if (e.target.closest && e.target.closest("button,input") && !MOVE[e.code]) return;
   if (MOVE[e.code] && mode !== "read3d") { keys.add(e.code); e.preventDefault(); e.stopImmediatePropagation(); L.unlock && L.unlock() }
+  if (mode === "couch" && MOVE[e.code] && !/Shift/.test(e.code)) standCouch();
   if ((e.code === "KeyE" || e.code === "Enter" || e.code === "Space") && !e.repeat && !PROMPT.hidden) { e.preventDefault(); e.stopImmediatePropagation(); act(1) }
   if (mode === "read3d") {
     const d = { ArrowRight: 1, PageDown: 1, KeyD: 1, ArrowLeft: -1, PageUp: -1, KeyA: -1 }[e.code];
@@ -636,12 +648,22 @@ window.addEventListener("keydown", e => {
     if (e.code === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); closeRead() }
   }
 }, true);
-window.addEventListener("keyup", e => { keys.delete(e.code) }, true);
-window.addEventListener("blur", () => keys.clear());
+window.addEventListener("keyup", e => { keys.delete(e.code); AK.delete(e.code) }, true);
+window.addEventListener("blur", () => { keys.clear(); AK.clear() });
 function hint() {
-  HINT.textContent = mode === "read3d" ? "\u2190 \u2192 turn the pages \u00b7 click or drag a page to turn it \u00b7 Esc closes the book" : mode !== "walk" ? "" :
-    menuOpen ? "" : locked ? "WASD or arrows: walk · mouse: look · Esc: menu · go and sit at Knox's desk" :
+  const t = menuOpen ? "" : mode === "read3d" ? "\u2190 \u2192 turn the pages \u00b7 click or drag a page to turn it \u00b7 Esc closes the book" : mode === "couch" ? "mouse: look around · E or a step: stand up" : mode === "arcade" && arcOn ? arcOn.game.help : mode !== "walk" ? "" :
+    locked ? "WASD or arrows: walk · mouse: look · Esc: menu · go and sit at Knox's desk" :
              "WASD or arrows: walk · click to look around · Esc: menu · go and sit at Knox's desk";
+  setHint(t);
+}
+const seenHints = new Set(); let hintT = 0;
+function setHint(t) {
+  if (!visible()) { HINT.dataset.t = ""; return }
+  if (HINT.dataset.t === t) return;
+  HINT.dataset.t = t; clearTimeout(hintT);
+  if (!t || seenHints.has(t)) { HINT.classList.add("gone"); return }
+  seenHints.add(t); HINT.textContent = t; HINT.classList.remove("gone");
+  hintT = setTimeout(() => HINT.classList.add("gone"), 10000);
 }
 
 // ------------------------------------------------------------------------------------------------ the pause menu
@@ -666,7 +688,7 @@ function openMenu() {
 function closeMenu(relock) {
   if (!menuOpen) return;
   menuOpen = false; MENU.hidden = true; hint(); CV.focus({ preventScroll: true });
-  if (relock && mode === "walk") try { const r = CV.requestPointerLock && CV.requestPointerLock(); if (r && r.catch) r.catch(() => {}) } catch (e) {}
+  if (relock && (mode === "walk" || mode === "couch")) try { const r = CV.requestPointerLock && CV.requestPointerLock(); if (r && r.catch) r.catch(() => {}) } catch (e) {}
 }
 q("rcog").addEventListener("click", openMenu);
 q("rmres").addEventListener("click", () => closeMenu(true));
@@ -687,14 +709,24 @@ q("rmreset").addEventListener("click", () => { Object.assign(RS, RS0); applyRS()
 let near = false, tw = null;
 function tween(dur, fn, done) { tw = { t: 0, dur: REDUCED ? 0.01 : dur, fn, done } }
 const SEAT = { x: CHAIR.x + 0.06, y: 1.16, z: CHAIR.z, yaw: -Math.PI / 2, pitch: -0.12 };   // (looking along +x, at Knox)
+const COUCH = [{ x: -1.74, z: 0.66 }, { x: -0.26, z: 0.66 }];                     // (either side of Muppet, facing the TV)
+let couchNear = null, onCouch = null;
 function showPrompt(which) {
   PROMPT.hidden = !which;
   if (which === "sit") { ACT.textContent = "E · sit down at Knox's desk"; ACT2.hidden = true }
   if (which === "seated") { ACT.textContent = "E · read the book"; ACT2.hidden = false; ACT2.textContent = "stand up" }
+  if (which === "couch") { ACT.textContent = "E · sit on the couch"; ACT2.hidden = true }
+  if (which === "couchUp") { ACT.textContent = "E · stand up"; ACT2.hidden = true }
+  if (which === "arcade") { ACT.textContent = "E · play " + arcNear.title; ACT2.hidden = true }
+  if (which === "arcadeOn") { ACT.textContent = "Esc · leave"; ACT2.hidden = true }
 }
 function act(k) {
   if (menuOpen) return;
   if (mode === "walk" && near) sitDown();
+  else if (mode === "walk" && couchNear) sitCouch(couchNear);
+  else if (mode === "walk" && arcNear) playArcade(arcNear);
+  else if (mode === "couch") standCouch();
+  else if (mode === "arcade") leaveArcade();
   else if (mode === "seated") { if (k === 2) standUp(); else read() }
 }
 function read() {
@@ -733,6 +765,41 @@ function sitDown() {
   const dy = wrap(SEAT.yaw - a.yaw);
   tween(1.1, u => { const e = ease(u); P.x = a.x + (SEAT.x - a.x) * e; P.z = a.z + (SEAT.z - a.z) * e; P.y = a.y + (SEAT.y - a.y) * e; P.yaw = a.yaw + dy * e; P.pitch = a.pitch + (SEAT.pitch - a.pitch) * e },
     () => hasBook ? seated() : handOver());
+}
+// sitting on the couch: you keep the mouse to look around; E, or a step, gets you up again
+function sitCouch(s) {
+  mode = "tocouch"; onCouch = s; showPrompt(null); keys.clear(); P.vx = P.vz = 0; hint();
+  const a = { x: P.x, z: P.z, y: P.y, yaw: P.yaw, pitch: P.pitch }, dy = wrap(0 - a.yaw);
+  tween(0.9, u => { const e = ease(u); P.x = a.x + (s.x - a.x) * e; P.z = a.z + (s.z - a.z) * e; P.y = a.y + (1.12 - a.y) * e - Math.sin(Math.PI * e) * 0.06; P.yaw = a.yaw + dy * e; P.pitch = a.pitch + (-0.1 - a.pitch) * e },
+    () => { mode = "couch"; showPrompt("couchUp"); hint() });
+}
+function standCouch() {
+  if (mode !== "couch") return;
+  mode = "offcouch"; showPrompt(null); keys.clear(); hint();
+  const s = onCouch, a = { x: P.x, z: P.z, y: P.y };
+  tween(0.7, u => { const e = ease(u); P.x = a.x + (s.x - a.x) * e; P.z = a.z + (-0.36 - a.z) * e; P.y = a.y + (EYE - a.y) * e },
+    () => { mode = "walk"; onCouch = null; couchNear = null; near = false; hint() });
+}
+// the arcade cabinets: step up to one and the view moves in to its screen; the game takes the keys until Esc
+const AK = new Set(); let arcFire = false, arcNear = null, arcOn = null;
+const SCR_X = -4.6 + 0.41, SCR_Y = 1.37, SCR_TILT = 0.16;           // (the screen's middle and its tilt; see arcade())
+function playArcade(a) {
+  mode = "toarcade"; arcOn = a; showPrompt(null); keys.clear(); AK.clear(); arcFire = false; P.vx = P.vz = 0; hint();
+  if (document.pointerLockElement) { selfUnlock = true; document.exitPointerLock() }
+  if (document.activeElement && document.activeElement !== CV && document.activeElement.blur) document.activeElement.blur();
+  CV.focus({ preventScroll: true });
+  const d = 0.44 / (0.64 * 2 * Math.tan(cam.fov * Math.PI / 360));    // (the screen fills about two thirds of the view)
+  const to = { x: SCR_X + Math.cos(SCR_TILT) * d, y: SCR_Y + Math.sin(SCR_TILT) * d, z: a.z, yaw: Math.PI / 2, pitch: -SCR_TILT };
+  const s = { x: P.x, y: P.y, z: P.z, yaw: P.yaw, pitch: P.pitch }, dy = wrap(to.yaw - s.yaw);
+  tween(0.8, u => { const e = ease(u); P.x = s.x + (to.x - s.x) * e; P.y = s.y + (to.y - s.y) * e; P.z = s.z + (to.z - s.z) * e; P.yaw = s.yaw + dy * e; P.pitch = s.pitch + (to.pitch - s.pitch) * e },
+    () => { mode = "arcade"; showPrompt("arcadeOn"); hint() });
+}
+function leaveArcade() {
+  if (mode !== "arcade") return;
+  mode = "fromarcade"; showPrompt(null); AK.clear(); arcOn.game.quit(); hint();
+  const s = { x: P.x, y: P.y, z: P.z, pitch: P.pitch }, to = { x: -3.5, y: EYE, z: arcOn.z, pitch: -0.05 };
+  tween(0.6, u => { const e = ease(u); P.x = s.x + (to.x - s.x) * e; P.y = s.y + (to.y - s.y) * e; P.z = s.z + (to.z - s.z) * e; P.pitch = s.pitch + (to.pitch - s.pitch) * e },
+    () => { mode = "walk"; arcOn = null; arcNear = null; near = false; couchNear = null; hint() });
 }
 let hasBook = false;
 function handOver() {
@@ -814,8 +881,10 @@ function tick() {
     const spd = Math.hypot(P.vx, P.vz); P.bob += spd * dt * 5.2; P.y = EYE + Math.sin(P.bob) * 0.025 * Math.min(1, spd / 2);
     // close enough to the desk to sit?
     const d = Math.hypot(P.x - (CHAIR.x - 0.45), P.z - CHAIR.z);
-    const was = near; near = d < 1.15;
-    if (near !== was) showPrompt(near ? "sit" : null);
+    const was = near, wasC = couchNear, wasA = arcNear; near = d < 1.15;
+    couchNear = null; if (!near) for (const s of COUCH) if (Math.hypot(P.x - s.x, P.z + 0.32) < 0.72) couchNear = s;
+    arcNear = null; if (!near && !couchNear && P.x < -2.9 && -Math.sin(P.yaw) < -0.3) for (const a of ARC) if (Math.abs(P.z - a.z) < 0.45) arcNear = a;
+    if (near !== was || couchNear !== wasC || arcNear !== wasA) showPrompt(near ? "sit" : couchNear ? "couch" : arcNear ? "arcade" : null);
   }
   // the camera (yaw 0 looks toward -z, the TV wall)
   cam.position.set(P.x, P.y, P.z);
@@ -824,7 +893,14 @@ function tick() {
   // the TV game, the arcades, the small TVs
   game.update(dt);
   if (frameN % 2 === 0) { game.draw(); tvTex.needsUpdate = true }
-  if (frameN % 5 === 0) ARC.forEach(a => drawArcade(a, dt * 5));
+  if (arcOn) {                                             // (the one you're at runs every frame; the others show their demo)
+    if (mode === "arcade" && !menuOpen) {
+      const k = AK; arcOn.game.update(dt, { l: k.has("KeyA") || k.has("ArrowLeft"), r: k.has("KeyD") || k.has("ArrowRight"), u: k.has("KeyW") || k.has("ArrowUp"), d: k.has("KeyS") || k.has("ArrowDown"), fire: arcFire });
+      arcFire = false;
+    }
+    arcOn.game.draw(arcOn.tex.userData.g); arcOn.tex.needsUpdate = true;
+  }
+  if (frameN % 5 === 0) ARC.forEach(a => { if (a !== arcOn) drawArcade(a, dt * 5) });
   if (frameN % 4 === 0) SMALL.forEach((_, i) => drawSmall(i, t));
   const c = game.color; tvLight.color.setRGB(c[0], c[1], c[2]); tvLight.intensity = 5 + 2.5 * (game.white > 0.2 ? game.white : 0) + Math.sin(t * 13) * 0.3;
   // the room's own life: the neon sign's flicker, the lava, the candle
@@ -832,7 +908,8 @@ function tick() {
   scene.userData.neon.color.setScalar(1.3 * fl); scene.userData.neonL.intensity = 2.2 * fl;
   scene.userData.blobs.forEach((b, i) => { b.position.y = 0.86 + Math.sin(t * (0.35 + i * 0.13) + i * 2) * 0.13; b.position.x = 0.75 + Math.sin(t * 0.5 + i) * 0.02 });
   const rd = mode === "read3d" || mode === "reading" || mode === "closing";
-  bloom.strength += ((rd ? 0.18 : 0.7) - bloom.strength) * Math.min(1, dt * 3);
+  const at = mode === "arcade" || mode === "toarcade";
+  bloom.strength += ((rd ? 0.18 : at ? 0.28 : 0.7) - bloom.strength) * Math.min(1, dt * 3);
   candleL.intensity = (rd ? 1.2 : 2.2) + Math.sin(t * 17) * 0.2 + Math.sin(t * 5.3) * 0.22; deskSpot.intensity = (rd ? 2.4 : 3) + Math.sin(t * 17) * (rd ? 0.08 : 0.3);
   readV += ((rd ? 1.1 : 0) - readV) * Math.min(1, dt * 3); readL.intensity = readV; scene.userData.flame.scale.y = 1.8 + Math.sin(t * 15) * 0.25;
   people(dt, t);
@@ -859,6 +936,6 @@ applyRS();
 window.addEventListener("roomhide", stop);
 document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); else if (visible()) start() });
 hint();
-window.ROOM3D = { ok: true, menu: o => (o ? openMenu() : closeMenu(false)), settings: RS, state: () => ({ x: P.x, z: P.z, yaw: P.yaw, mode }), teleport: (x, z, yaw, pitch = 0) => { P.x = x; P.z = z; P.yaw = yaw; P.pitch = pitch }, act, game, book: B3, cam, chars: CH };
+window.ROOM3D = { ok: true, menu: o => (o ? openMenu() : closeMenu(false)), settings: RS, state: () => ({ x: P.x, z: P.z, yaw: P.yaw, mode }), arcade: () => ({ on: arcOn && arcOn.kind, near: arcNear && arcNear.kind, list: ARC.map(a => a.game) }), teleport: (x, z, yaw, pitch = 0) => { P.x = x; P.z = z; P.yaw = yaw; P.pitch = pitch }, act, game, book: B3, cam, chars: CH };
 window.dispatchEvent(new CustomEvent("roomready"));
 if (visible()) start();
