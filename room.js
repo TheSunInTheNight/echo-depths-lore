@@ -784,6 +784,7 @@ function standCouch() {
 const AK = new Set(); let arcFire = false, arcNear = null, arcOn = null;
 const SCR_X = -4.6 + 0.41, SCR_Y = 1.37, SCR_TILT = 0.16;           // (the screen's middle and its tilt; see arcade())
 function playArcade(a) {
+  L.unlock && L.unlock(); L.audio && L.audio.duck && L.audio.duck(true);      // (the room's music steps back for the game's own sounds)
   mode = "toarcade"; arcOn = a; showPrompt(null); keys.clear(); AK.clear(); arcFire = false; P.vx = P.vz = 0; hint();
   if (document.pointerLockElement) { selfUnlock = true; document.exitPointerLock() }
   if (document.activeElement && document.activeElement !== CV && document.activeElement.blur) document.activeElement.blur();
@@ -796,6 +797,7 @@ function playArcade(a) {
 }
 function leaveArcade() {
   if (mode !== "arcade") return;
+  L.audio && L.audio.duck && L.audio.duck(false);
   mode = "fromarcade"; showPrompt(null); AK.clear(); arcOn.game.quit(); hint();
   const s = { x: P.x, y: P.y, z: P.z, pitch: P.pitch }, to = { x: -3.5, y: EYE, z: arcOn.z, pitch: -0.05 };
   tween(0.6, u => { const e = ease(u); P.x = s.x + (to.x - s.x) * e; P.y = s.y + (to.y - s.y) * e; P.z = s.z + (to.z - s.z) * e; P.pitch = s.pitch + (to.pitch - s.pitch) * e },
@@ -928,8 +930,8 @@ function tick() {
 }
 
 // ------------------------------------------------------------------------------------------------ in and out
-function start() { if (running) return; running = true; clock.getDelta(); resize(); tick(); L.setMusic && L.setMusic("ed") }
-function stop() { running = false; if (document.pointerLockElement) { selfUnlock = true; document.exitPointerLock() } keys.clear(); if (menuOpen) closeMenu(false) }
+function start() { if (running) return; running = true; clock.getDelta(); resize(); tick(); L.setMusic && L.setMusic("ed"); if (mode === "arcade" && L.audio && L.audio.duck) L.audio.duck(true) }
+function stop() { running = false; L.audio && L.audio.duck && L.audio.duck(false); if (document.pointerLockElement) { selfUnlock = true; document.exitPointerLock() } keys.clear(); if (menuOpen) closeMenu(false) }
 function hide() { stop(); L.hideRoom && L.hideRoom() }
 window.addEventListener("roomshow", () => { start(); hint(); if (mode === "seated") showPrompt("seated") });
 applyRS();

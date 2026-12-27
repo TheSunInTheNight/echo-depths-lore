@@ -3,12 +3,14 @@
 //   CAVE KONG    climb the girders to the gem at the top while Kong rolls barrels down at you; jump them for points
 //   INVADERS     shoot the rows of invaders before they land
 //   DEPTH RACER  weave through the traffic; the road gets faster the longer you last
-// Every screen is 128 x 96 pixels. No sounds of their own: the room's music keeps playing.
+// Every screen is 128 x 96 pixels. Their sounds are in arcsnd.js; the room's music goes on, softer, while you play.
 //   const a = makeArcade("kong"); a.update(dt, { l, r, u, d, fire }); a.draw(g)   (fire: pressed this frame)
 import { ptext } from "./tvgame.js";
+import { makeSnd } from "./arcsnd.js";
 
 const W = 128, H = 96, KEY = "edlore-arcade";
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const pan = x => (x - 64) / 100;                                    // (where on the screen, for the ears)
 const rnd = (a = 1, b) => (b === undefined ? Math.random() * a : a + Math.random() * (b - a));
 const num = (n, k = 5) => String(Math.max(0, Math.floor(n))).padStart(k, "0");
 const his = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {} } catch (e) { return {} } };
@@ -33,19 +35,20 @@ class Cab {
   constructor(kind, col) {
     this.kind = kind; this.col = col; this.state = "title"; this.t = 0; this.st = 0;
     this.hi = +his()[kind] || 0; this.score = 0; this.newHi = false; this.banner = null; this.dead = 0;
-    this.start();
+    this.snd = makeSnd(kind); this.start();
   }
   update(dt, k) {
     this.t += dt; this.st += dt;
     if (this.banner && (this.banner.t -= dt) <= 0) this.banner = null;
     if (this.state === "play") { this.step(dt, k); return }
-    if (k.fire && (this.state === "title" || this.st > 1)) { this.start(); this.state = "play"; this.st = 0 }
+    if (this.state === "over" && this.fan && this.st > 1.7) { this.fan = false; this.snd.record() }
+    if (k.fire && (this.state === "title" || this.st > 1)) { this.start(); this.state = "play"; this.st = 0; this.fan = false; this.snd.start() }
   }
-  over() {
-    this.state = "over"; this.st = 0; this.newHi = this.score > this.hi; this.banner = null;
+  over(left) {
+    this.state = "over"; this.st = 0; this.newHi = this.score > this.hi; this.banner = null; this.fan = this.newHi && !left; if (!left) this.snd.over();
     if (this.newHi) { this.hi = Math.floor(this.score); const o = his(); o[this.kind] = this.hi; try { localStorage.setItem(KEY, JSON.stringify(o)) } catch (e) {} }
   }
-  quit() { if (this.state === "play") this.over(); this.state = "title"; this.st = 0 }   // (walking away ends the game)
+  quit() { if (this.state === "play") this.over(true); this.fan = false; this.state = "title"; this.st = 0 }   // (walking away ends the game)
   say(text, t = 1.6) { this.banner = { text, t } }
   draw(g) {
     g.fillStyle = "#06040c"; g.fillRect(0, 0, W, H);
@@ -117,27 +120,29 @@ class Kong extends Cab {
   step(dt, k) {
     this.pops = this.pops.filter(q => (q.t -= dt) > 0);
     if (this.dead > 0) { if ((this.dead -= dt) <= 0) { if (this.lives <= 0) this.over(); else this.round() } return }
-    if (this.win > 0) { if ((this.win -= dt) <= 0) { this.lvl++; this.round(); this.say("LEVEL " + this.lvl) } return }
+    if (this.win > 0) { if ((this.win -= dt) <= 0) { this.lvl++; this.round(); this.say("LEVEL " + this.lvl); this.snd.level() } return }
     const p = this.p, v = (k.r ? 1 : 0) - (k.l ? 1 : 0), bs = 24 + this.lvl * 5;
     // Kong throws a barrel now and then
     this.thr = Math.max(0, this.thr - dt);
-    if ((this.kt -= dt) <= 0) { this.bar.push({ x: 32, i: 0, d: 1, st: "roll", y: sy(0, 32) - 3, vy: 0, j: 0, rot: 0 }); this.thr = 0.45; this.kt = Math.max(1.0, 2.8 - this.lvl * 0.25) * rnd(0.8, 1.25) }
+    if ((this.kt -= dt) <= 0) { this.bar.push({ x: 32, i: 0, d: 1, st: "roll", y: sy(0, 32) - 3, vy: 0, j: 0, rot: 0 }); this.thr = 0.45; this.snd.toss(); this.kt = Math.max(1.0, 2.8 - this.lvl * 0.25) * rnd(0.8, 1.25) }
     // you
+    const w0 = Math.floor(p.w * 5), c0 = p.st;
     if (p.st === "walk") {
       if (v) { p.x = clamp(p.x + v * 32 * dt, 12, 116); p.f = v; p.w += dt }
       const up = LAD.find(L => L.i === p.i - 1 && Math.abs(L.x - p.x) < 3), dn = LAD.find(L => L.i === p.i && Math.abs(L.x - p.x) < 3);
-      if (k.fire) { p.st = "jump"; p.vy = 80; p.jv = v }
+      if (k.fire) { p.st = "jump"; p.vy = 80; p.jv = v; this.snd.jump(pan(p.x)) }
       else if (k.u && up) { p.st = "climb"; p.L = up; p.lt = 0.01; p.x = up.x }
       else if (k.d && dn) { p.st = "climb"; p.L = dn; p.lt = 0.99; p.x = dn.x }
     } else if (p.st === "jump") {
       p.x = clamp(p.x + p.jv * 32 * dt, 12, 116); p.jy += p.vy * dt; p.vy -= 240 * dt;
-      if (p.jy <= 0) { p.jy = 0; p.st = "walk" }
+      if (p.jy <= 0) { p.jy = 0; p.st = "walk"; this.snd.land(pan(p.x)) }
     } else if (p.st === "climb") {
       const c = (k.u ? 1 : 0) - (k.d ? 1 : 0); p.lt += c * dt * 1.25; if (c) p.w += dt;
       if (p.lt >= 1) { p.i = p.L.i; p.st = "walk"; p.lt = 0 } else if (p.lt <= 0) { p.i = p.L.i + 1; p.st = "walk"; p.lt = 0 }
     }
+    if (Math.floor(p.w * 5) !== w0) this.snd[c0 === "climb" ? "climb" : "step"](pan(p.x));
     // the barrels
-    const fy = this.feet();
+    const fy = this.feet(); let rv = 0, rp = 0;
     for (const b of this.bar) {
       if (b.st === "roll") {
         const ox = b.x; b.x += b.d * bs * dt; b.y = sy(b.i, b.x) - 3;
@@ -146,15 +151,17 @@ class Kong extends Cab {
         else if ((b.d > 0 && b.x > 119) || (b.d < 0 && b.x < 9)) { if (b.i === 3) b.gone = 1; else { b.st = "fall"; b.vy = 0 } }
       } else {
         b.vy += 200 * dt; b.y += b.vy * dt; if (b.st === "fall") b.x += b.d * 8 * dt;
-        if (b.y >= sy(b.i + 1, b.x) - 3) { b.i++; b.y = sy(b.i, b.x) - 3; b.st = "roll"; b.d = KR[b.i].s > 0 ? 1 : -1 }
+        if (b.y >= sy(b.i + 1, b.x) - 3) { b.i++; b.y = sy(b.i, b.x) - 3; b.st = "roll"; b.d = KR[b.i].s > 0 ? 1 : -1; this.snd.thunk(pan(b.x), Math.max(0, 1 - Math.abs(b.i - p.i) / 2)) }
       }
       b.rot += b.d * bs * dt;
-      if (Math.abs(b.x - p.x) < 3.5 && b.y + 3 > fy - 7 && b.y - 3 < fy - 0.5) { this.lives--; this.dead = 1.4; p.st = "dead"; return }
-      if (!b.j && p.st === "jump" && b.st === "roll" && b.i === p.i && Math.abs(b.x - p.x) < 3) { b.j = 1; this.score += 100; this.pops.push({ x: p.x, y: fy - 16, t: 0.8, s: "100" }) }
+      if (b.st === "roll") { const q = Math.max(0.1, 1 - Math.hypot(b.x - p.x, (b.y + 3 - fy) * 2.2) / 90); if (q > rv) { rv = q; rp = pan(b.x) } }
+      if (Math.abs(b.x - p.x) < 3.5 && b.y + 3 > fy - 7 && b.y - 3 < fy - 0.5) { this.lives--; this.dead = 1.4; p.st = "dead"; this.snd.die(pan(p.x)); return }
+      if (!b.j && p.st === "jump" && b.st === "roll" && b.i === p.i && Math.abs(b.x - p.x) < 3) { b.j = 1; this.score += 100; this.pops.push({ x: p.x, y: fy - 16, t: 0.8, s: "100" }); this.snd.point(pan(p.x)) }
     }
+    if (rv) this.snd.roll(rv, rp, bs);
     this.bar = this.bar.filter(b => !b.gone);
     // the gem at the top
-    if (p.i === 0 && p.st === "walk" && p.x >= GEM_X - 4) { this.score += 1000; this.win = 1.6; this.bar = []; this.say("YOU GOT THE GEM!") }
+    if (p.i === 0 && p.st === "walk" && p.x >= GEM_X - 4) { this.score += 1000; this.win = 1.6; this.bar = []; this.say("YOU GOT THE GEM!"); this.snd.win() }
   }
   hud(g) { ptext(g, "LV" + this.lvl, 126, 10, 1, "#3fd6e0", "#000", "right") }
   scene(g) {
@@ -199,45 +206,46 @@ class Invaders extends Cab {
   newWave() {
     this.al = []; for (let r = 0; r < 4; r++) for (let c = 0; c < 7; c++) this.al.push({ r, c, on: true });
     this.ox = 22; this.oy = 14 + Math.min(this.wave, 4) * 3; this.dir = 1; this.wave++;
-    this.shot = null; this.bombs = []; this.bombT = 1.6; this.ufo = null; this.ufoT = rnd(10, 16);
-    if (this.wave > 1) this.say("WAVE " + this.wave);
+    this.shot = null; this.bombs = []; this.bombT = 1.6; this.ufo = null; this.ufoT = rnd(10, 16); this.mx = 0; this.mt = 0;
+    if (this.wave > 1) { this.say("WAVE " + this.wave); this.snd.wave() }
   }
   pos(a) { return [Math.round(this.ox + a.c * 13), Math.round(this.oy + a.r * 10)] }
-  die() { this.lives--; this.dead = 1.2; this.bombs = []; this.shot = null; this.boom.push({ x: this.px, y: 84, t: 1.0, d: 1.0, c: "#e8e8f0" }) }
+  die() { this.snd.die(pan(this.px)); this.lives--; this.dead = 1.2; this.bombs = []; this.shot = null; this.boom.push({ x: this.px, y: 84, t: 1.0, d: 1.0, c: "#e8e8f0" }) }
   step(dt, k) {
     this.boom = this.boom.filter(b => (b.t -= dt) > 0);
     if (this.dead > 0) { if ((this.dead -= dt) <= 0) { if (this.lives <= 0) this.over(); else this.inv = 1.5 } return }
     this.inv = Math.max(0, this.inv - dt);
     const v = (k.r ? 1 : 0) - (k.l ? 1 : 0); this.px = clamp(this.px + v * 70 * dt, 7, 121);
-    if (k.fire && !this.shot) this.shot = { x: Math.round(this.px), y: 78 };
+    if (k.fire && !this.shot) { this.shot = { x: Math.round(this.px), y: 78 }; this.snd.shoot(pan(this.px)) }
     if (this.shot && (this.shot.y -= 160 * dt) < 9) this.shot = null;
     const live = this.al.filter(a => a.on);
     if (!live.length) { this.newWave(); return }
     // the block marches, faster as it thins out; at an edge it steps down and turns
-    this.ox += this.dir * (5 + (28 - live.length) * 1.3 + this.wave * 2.5) * dt;
+    const mv = (5 + (28 - live.length) * 1.3 + this.wave * 2.5) * dt; this.ox += this.dir * mv; this.mx += mv; this.mt += dt;
+    if (this.mx >= 5.6 && this.mt >= 0.14) { this.mx = Math.min(this.mx - 5.6, 5.6); this.mt = 0; this.snd.march() }      // (their four-note step, faster as they do)
     let x0 = 1e9, x1 = -1e9, y1 = 0;
     for (const a of live) { const [x, y] = this.pos(a); x0 = Math.min(x0, x); x1 = Math.max(x1, x + 8); y1 = Math.max(y1, y + 6) }
-    if ((this.dir > 0 && x1 >= 125) || (this.dir < 0 && x0 <= 3)) { this.dir = -this.dir; this.oy += 4 }
+    if ((this.dir > 0 && x1 >= 125) || (this.dir < 0 && x0 <= 3)) { this.dir = -this.dir; this.oy += 4; this.snd.down() }
     if (y1 >= 80) { this.lives = 0; this.die(); return }          // (they landed)
     if (this.shot) for (const a of live) {
       const [x, y] = this.pos(a);
-      if (this.shot.x >= x && this.shot.x <= x + 7 && this.shot.y <= y + 6 && this.shot.y + 4 >= y) { a.on = false; this.score += [40, 30, 20, 10][a.r]; this.boom.push({ x: x + 4, y: y + 3, t: 0.3, d: 0.3, c: ROW[a.r] }); this.shot = null; break }
+      if (this.shot.x >= x && this.shot.x <= x + 7 && this.shot.y <= y + 6 && this.shot.y + 4 >= y) { a.on = false; this.score += [40, 30, 20, 10][a.r]; this.boom.push({ x: x + 4, y: y + 3, t: 0.3, d: 0.3, c: ROW[a.r] }); this.shot = null; this.snd.hit(a.r, pan(x + 4)); break }
     }
     // the mystery ship across the top
     if (!this.ufo && (this.ufoT -= dt) <= 0) { const d = rnd() < 0.5 ? 1 : -1; this.ufo = { x: d > 0 ? -12 : 140, d } }
     if (this.ufo) {
-      this.ufo.x += this.ufo.d * 32 * dt;
-      if (this.shot && this.shot.y <= 13 && this.shot.x >= this.ufo.x && this.shot.x <= this.ufo.x + 10) { this.score += 150; this.boom.push({ x: this.ufo.x + 5, y: 11, t: 0.8, d: 0.8, c: "#ff3a5a", s: "150" }); this.ufo = null; this.shot = null; this.ufoT = rnd(12, 20) }
+      this.ufo.x += this.ufo.d * 32 * dt; this.snd.ufo(pan(this.ufo.x + 5));
+      if (this.shot && this.shot.y <= 13 && this.shot.x >= this.ufo.x && this.shot.x <= this.ufo.x + 10) { this.score += 150; this.boom.push({ x: this.ufo.x + 5, y: 11, t: 0.8, d: 0.8, c: "#ff3a5a", s: "150" }); this.snd.ufoHit(pan(this.ufo.x + 5)); this.ufo = null; this.shot = null; this.ufoT = rnd(12, 20) }
       else if (this.ufo.x < -14 || this.ufo.x > 142) { this.ufo = null; this.ufoT = rnd(12, 20) }
     }
     // their bombs, from the lowest invader of a column
     if ((this.bombT -= dt) <= 0 && this.bombs.length < 2 + Math.min(this.wave, 3)) {
       const cols = {}; for (const a of live) if (!cols[a.c] || cols[a.c].r < a.r) cols[a.c] = a;
       const cs = Object.values(cols), a = cs[Math.floor(rnd(cs.length))], [x, y] = this.pos(a);
-      this.bombs.push({ x: x + 4, y: y + 7 }); this.bombT = rnd(0.5, 1.5) / (1 + this.wave * 0.15);
+      this.bombs.push({ x: x + 4, y: y + 7 }); this.snd.bomb(pan(x + 4)); this.bombT = rnd(0.5, 1.5) / (1 + this.wave * 0.15);
     }
     for (const b of this.bombs) b.y += (38 + this.wave * 4) * dt;
-    if (this.shot) for (const b of this.bombs) if (Math.abs(b.x - this.shot.x) <= 1 && this.shot.y <= b.y + 3 && this.shot.y + 4 >= b.y) { b.y = 999; this.shot = null; this.boom.push({ x: b.x, y: b.y, t: 0.2, d: 0.2, c: "#ffd24a" }); break }
+    if (this.shot) for (const b of this.bombs) if (Math.abs(b.x - this.shot.x) <= 1 && this.shot.y <= b.y + 3 && this.shot.y + 4 >= b.y) { b.y = 999; this.shot = null; this.boom.push({ x: b.x, y: b.y, t: 0.2, d: 0.2, c: "#ffd24a" }); this.snd.zap(pan(b.x)); break }
     if (!this.inv) for (const b of this.bombs) if (b.y + 3 >= 82 && b.y <= 87 && Math.abs(b.x - this.px) <= 4) { this.die(); return }
     this.bombs = this.bombs.filter(b => b.y < 90);
   }
@@ -291,6 +299,8 @@ class Racer extends Cab {
     this.px = clamp(this.px + (this.steer * 1.5 - this.curve * es * 0.9) * dt, -1.35, 1.35);
     this.dist += es * 6 * dt; this.sky += this.curve * es * dt * 14;
     this.score += es * dt * 40;
+    this.snd.motor(es, this.steer, off, dt); if (off) this.snd.dirt(Math.min(1, es));
+    { const sk = Math.abs(this.steer) * (0.35 + Math.abs(this.curve) * es) - 0.72; if (sk > 0 && !off) this.snd.tyres(Math.min(1, sk * 2.5), this.steer * 0.3) }
     // traffic: never all three lanes shut at once
     if ((this.carT -= dt * es) <= 0) {
       const used = this.cars.filter(c => c.z > 6).map(c => c.lane), free = LANES.filter(l => !used.includes(l));
@@ -300,10 +310,10 @@ class Racer extends Cab {
     for (const c of this.cars) {
       c.z -= (es * 6 - c.sp) * dt;
       if (!this.inv && Math.abs(c.z - ZP) < 0.1 && Math.abs(c.lane - this.px) < 0.36) {
-        c.z = -1; this.lives--; this.flash = 0.35; this.inv = 1.6; this.spd = Math.max(0.5, this.spd * 0.7);
-        if (this.lives <= 0) { this.dead = 1.0; break }
+        c.z = -1; this.lives--; this.flash = 0.35; this.inv = 1.6; this.spd = Math.max(0.5, this.spd * 0.7); this.snd.crash((c.lane - this.px) * 0.6);
+        if (this.lives <= 0) { this.dead = 1.0; this.snd.die(); break }
       }
-      if (!c.p && c.z < ZP - 0.12) { c.p = 1; this.score += 25 }
+      if (!c.p && c.z < ZP - 0.12) { c.p = 1; this.score += 25; if (c.z > -0.9) this.snd.pass((c.lane - this.px) * 0.5) }
     }
     this.cars = this.cars.filter(c => c.z > -0.15 && c.z < 12);
   }
