@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <title>The Lore Book</title>
-<meta name="claude:search" content="The lore book for the Incredibox mods Project Code, Echo Depths and Diddy Realm, kept by the hooded guy: an old leather book open on a candlelit table, in three chapters, one two-page spread per character with a sepia drawing, handwritten notes and a safe, neutral or evil stamp. Pages turn with a 3D page flip; jump by chapter, index tabs, contents or a name search, and read each chapter's story so far, with slow cave music and page-turn sounds. A character wiki styled as an in-game journal.">
+<link rel="icon" href="img/start/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/start/icon.png">
+<meta name="description" content="Three worlds, and everyone in them: the lore book for the Incredibox mods Project Code, Echo Depths and Pinny Realm.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://thesuninthenight.github.io/echo-depths-lore/"><meta property="og:title" content="The Lore Book"><meta property="og:description" content="Project Code, Echo Depths, Pinny Realm: three worlds, and everyone in them."><meta property="og:image" content="https://thesuninthenight.github.io/echo-depths-lore/img/start/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#120a1e">
+<meta name="claude:search" content="The lore book for the Incredibox mods Project Code, Echo Depths and Pinny Realm, kept by the hooded guy: an old leather book open on a candlelit table, in three chapters, one two-page spread per character with a sepia drawing, handwritten notes and a safe, neutral or evil stamp. Pages turn with a 3D page flip; jump by chapter, index tabs, contents or a name search, and read each chapter's story so far, with slow cave music and page-turn sounds. A character wiki styled as an in-game journal.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -107,36 +110,86 @@ html.inroom body{overflow:hidden}
 .rread .sep{width:1px;align-self:stretch;background:rgba(226,208,168,.25);margin:0 4px}
 @media (max-width:640px){.rtop p{display:none}.rhint{font-size:13px;bottom:10px}}
 </style>
-<!-- the start screen: the mod's thumbnail, the title, LOAD; a plain loading bar while the room loads, then ENTER -->
+<!-- the start screen: the three worlds next to each other with their mains singing, LOAD; the worlds light up one by one while the room loads, then ENTER -->
 <style>
-.start{position:fixed;inset:0;z-index:60;overflow:hidden;background:#07050c;color:#f1e8ff;opacity:1;transition:opacity .6s ease}
+.start{position:fixed;inset:0;z-index:60;overflow:hidden;background:#07050c;color:#f1e8ff;opacity:1;transition:opacity .6s ease;container-type:size}
 .start[hidden]{display:none}
 .start.out{opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s linear .6s}
-.sbg{position:absolute;inset:0;background:url(img/start/echo.webp) center 42%/cover no-repeat;filter:brightness(.62)}
-.start::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(7,5,12,.75),rgba(7,5,12,0) 28%,rgba(7,5,12,0) 58%,rgba(7,5,12,.92))}
-.sin{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6vh 20px 7vh;text-align:center}
-.stitle{margin:0;font:400 clamp(40px,6vw,68px)/1 "IM Fell English SC","IM Fell English",Georgia,serif;letter-spacing:.02em;text-shadow:0 2px 18px rgba(0,0,0,.8)}
-.ssub{margin:8px 0 0;font:400 clamp(15px,1.6vw,19px)/1.3 "IM Fell English",Georgia,serif;color:#cbbbe6;letter-spacing:.06em}
-.sfoot{display:flex;flex-direction:column;align-items:center;gap:12px;min-height:96px;justify-content:flex-end}
-.sgo{appearance:none;cursor:pointer;min-width:200px;padding:13px 40px;border-radius:999px;border:2px solid rgba(241,232,255,.85);background:rgba(20,12,34,.55);color:#fff;font:400 26px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.06em;transition:background .2s,transform .2s}
-.sgo:hover,.sgo:focus-visible{outline:none;background:rgba(241,232,255,.18);transform:translateY(-2px)}
-.sgo:focus-visible{box-shadow:0 0 0 4px rgba(159,232,216,.6)}
+@media (min-width:761px){.start{zoom:1.25}}
+.wl{position:absolute;inset:0 -7cqh;display:flex;gap:7px;transform:skewX(-7deg);background:#07050c}
+.wp{position:relative;flex:1 1 0;overflow:hidden;background:#07050c;transition:flex-grow .55s cubic-bezier(.3,.9,.3,1);--c:#2ee678;--dx:0px}
+.w2{flex-grow:1.12;--c:#9f7bff}.w3{--c:#ff3b4e}
+.w1{--dx:3.4cqh}.w3{--dx:-3.4cqh}
+.wp::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 3px var(--c);opacity:.55;transition:opacity .4s}
+.wi{position:absolute;inset:0 -9cqh;transform:skewX(7deg)}
+.wb{position:absolute;inset:-4%;background:var(--bg) 50% 30%/cover no-repeat;transform:translate(calc(var(--dx) + var(--mx,0)*-10px),calc(var(--my,0)*-6px));transition:transform .35s ease-out}
+.wh{position:absolute;left:50%;top:16%;width:86cqh;height:86cqh;margin-left:-43cqh;border-radius:50%;background:radial-gradient(closest-side,var(--c),transparent);opacity:.3;transition:opacity .5s}
+.wk{position:absolute;left:50%;bottom:2cqh;height:73cqh;aspect-ratio:var(--ar);transform:translate(calc(-50% + var(--dx) + var(--mx,0)*9px),calc(var(--my,0)*5px));transition:transform .35s ease-out}
+.w2 .wk{height:79cqh;bottom:1cqh}
+.wk canvas{display:block;width:100%;height:100%;transition:transform .55s cubic-bezier(.3,1.5,.4,1);transform-origin:50% 100%}
+.wg{position:absolute;inset:0;background:linear-gradient(rgba(7,5,12,.66),rgba(7,5,12,0) 30%,rgba(7,5,12,0) 55%,rgba(7,5,12,.72) 76%,#07050c 96%)}
+.ws{position:absolute;inset:0;background:#07050c;opacity:.12;transition:opacity .45s}
+.wf{position:absolute;inset:0;background:var(--c);opacity:0;pointer-events:none}
+.wt{position:absolute;left:0;right:0;bottom:15.5cqh;text-align:center;transform:translateX(var(--dx));transition:opacity .4s;text-shadow:0 2px 10px #000,0 0 3px #000}
+.wt small{display:block;font:400 clamp(13px,2.1cqh,19px)/1.2 "IM Fell English",Georgia,serif;letter-spacing:.1em;color:var(--c);filter:brightness(1.25)}
+.wt b{display:block;margin:2px 0;font:400 clamp(20px,min(5.4cqh,3cqw),52px)/1 "IM Fell English SC","IM Fell English",Georgia,serif;color:#fff6df;letter-spacing:.01em}
+.wt span{display:block;font:400 clamp(14px,2.4cqh,21px)/1.2 "IM Fell English",Georgia,serif;color:#d9ccef}
+.wx{position:absolute;inset:0;pointer-events:none}
+.wx i{position:absolute;left:var(--x);top:0;animation:var(--n) var(--t) linear var(--d) infinite;opacity:0}
+.w1 .wx i{width:2px;height:26px;border-radius:2px;background:linear-gradient(transparent,#8dffc0)}
+.w2 .wx i{width:7px;height:7px;border-radius:50%;background:radial-gradient(#e6ffd0,#8dea4a 45%,transparent 70%)}
+.w3 .wx i{width:var(--w);aspect-ratio:2;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 20'%3E%3Cpath d='M20 9l-2-4-1 4C13 4 6 4 0 6c3 2 4 5 4 8 3-2 6-1 7 1 2-2 5-1 6 1l3 3 3-3c1-2 4-3 6-1 1-2 4-3 7-1 0-3 1-6 4-8-6-2-13-2-17 3l-1-4z' fill='%23140509'/%3E%3C/svg%3E") center/contain no-repeat}
+@keyframes wrain{0%{transform:translateY(-6cqh);opacity:0}12%{opacity:.8}88%{opacity:.7}100%{transform:translateY(92cqh);opacity:0}}
+@keyframes wdust{0%{transform:translate(0,88cqh);opacity:0}20%{opacity:.85}50%{transform:translate(18px,52cqh)}80%{opacity:.6}100%{transform:translate(-8px,14cqh);opacity:0}}
+@keyframes wbat{0%{transform:translate(-14cqh,calc(var(--y) + 9cqh)) scaleY(1);opacity:1}10%{transform:translate(2cqh,calc(var(--y) + 6cqh)) scaleY(.45)}20%{transform:translate(17cqh,calc(var(--y) + 7cqh)) scaleY(1)}30%{transform:translate(32cqh,calc(var(--y) + 3cqh)) scaleY(.45)}40%{transform:translate(47cqh,calc(var(--y) + 4cqh)) scaleY(1)}50%{transform:translate(62cqh,var(--y)) scaleY(.45)}60%,99%{transform:translate(120cqh,var(--y)) scaleY(1);opacity:1}100%{opacity:0}}
+.start:not(.busy) .wp:hover{flex-grow:1.42}
+.start:not(.busy) .wp:hover .ws,.lit .ws{opacity:0}
+.start:not(.busy) .wp:hover::after,.lit::after{opacity:1}
+.start:not(.busy) .wp:hover .wh,.lit .wh{opacity:.55}
+.start:not(.busy) .wp:hover canvas,.lit canvas{transform:scale(1.035)}
+.busy .wp:not(.lit) .ws{opacity:.86}
+.busy .wp:not(.lit) .wt{opacity:.35}
+.busy .wp:not(.lit)::after{opacity:.16}
+.lit .wf{animation:wflash .75s ease-out}
+@keyframes wflash{0%{opacity:.5}100%{opacity:0}}
+.wl.shk{animation:wshk .34s linear}
+@keyframes wshk{0%,100%{translate:0 0}20%{translate:-7px 3px}40%{translate:6px -4px}60%{translate:-4px -2px}80%{translate:3px 2px}}
+.sin{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:3.2cqh 20px 3.6cqh;text-align:center;pointer-events:none}
+.stitle{margin:0;width:min(76cqh,88cqw);font:400 clamp(40px,6vw,68px)/1 "IM Fell English SC","IM Fell English",Georgia,serif;filter:drop-shadow(0 5px 14px rgba(0,0,0,.75))}
+.stitle :is(img,svg){display:block;width:100%;height:auto}
+.stitle :is(.o1,.o2,.o3){transition:filter .4s,opacity .4s}
+.start.busy:not(.l1) .o1,.start.busy:not(.l2) .o2,.start.busy:not(.l3) .o3{filter:grayscale(1) brightness(.35)}
+.sfoot{display:flex;flex-direction:column;align-items:center;gap:8px;justify-content:flex-end;min-height:9cqh}
+.sgo{pointer-events:auto;appearance:none;cursor:pointer;min-width:210px;padding:.5em 1.6em .58em;border-radius:999px;border:2px solid #f3e2bb;background:rgba(12,6,16,.82);color:#fff6df;font:400 clamp(20px,3.5cqh,30px)/1 "IM Fell English SC",Georgia,serif;letter-spacing:.06em;box-shadow:0 6px 22px rgba(0,0,0,.6);transition:background .2s,transform .2s,color .2s}
+.sgo:hover,.sgo:focus-visible{outline:none;background:#f3e2bb;color:#1a0f1c;transform:translateY(-2px) scale(1.03)}
+.sgo:focus-visible:not(:hover){background:rgba(12,6,16,.82);color:#fff6df;box-shadow:0 0 0 4px rgba(243,226,187,.35),0 6px 22px rgba(0,0,0,.6)}
 .sgo[hidden]{display:none}
-.sbar{width:min(340px,80vw);height:6px;border-radius:3px;background:rgba(255,255,255,.16);overflow:hidden}
+.sbar{width:min(360px,80cqw);height:7px;border-radius:4px;background:rgba(255,255,255,.16);overflow:hidden}
 .sbar[hidden]{display:none}
-.sbar i{display:block;height:100%;width:var(--p,0%);border-radius:3px;background:linear-gradient(90deg,#9fe8d8,#b79bff)}
-.snote{margin:0;min-height:1.3em;font:400 16px/1.3 "IM Fell English",Georgia,serif;color:#d9ccef}
-@media (min-width:761px){.start{zoom:1.1}}
-@media (prefers-reduced-motion:reduce){.start,.start.out,.sgo{transition:none}}
+.sbar i{display:block;height:100%;width:var(--p,0%);border-radius:4px;background:linear-gradient(90deg,#2ee678 0 calc(100%/var(--q,1)*.33),#9f7bff calc(100%/var(--q,1)*.4) calc(100%/var(--q,1)*.66),#ff3b4e calc(100%/var(--q,1)*.74))}
+.snote{margin:0;min-height:1.3em;font:400 16px/1.3 "IM Fell English",Georgia,serif;color:#e3d8f2;text-shadow:0 1px 4px #000}
+.snote:empty{display:none}
+/* ENTER: Echo Depths, where the game room is, grows over the whole screen and goes dark */
+.start.go .wp{transition:flex-grow .8s cubic-bezier(.6,0,.2,1)}
+.start.go .w1,.start.go .w3{flex-grow:.0001}
+.start.go .w2 .wk{transform:translate(-50%,6cqh) scale(1.9);transition:transform .95s cubic-bezier(.6,0,.2,1)}
+.start.go .w2 .ws{opacity:1;transition:opacity .5s .42s}
+.start.go .wt,.start.go .sin{opacity:0;transition:opacity .25s}
+@container (max-aspect-ratio:11/10){.wl{inset:0 -2.7cqh;transform:skewX(-3deg)}.w1{--dx:.9cqh}.w3{--dx:-1.1cqh}.w2{flex-grow:1}.wi{transform:skewX(3deg)}.wi{inset:0 -14cqh}.wk,.w2 .wk{height:44cqh;bottom:20cqh}.wt{bottom:17cqh}.wt b{font-size:clamp(14px,4.3cqw,30px)}.wt span{font-size:clamp(12px,2.6cqw,17px)}.wt small{font-size:clamp(11px,2.4cqw,15px)}.stitle{width:88cqw}}
+@media (prefers-reduced-motion:reduce){.start,.start.out,.sgo{transition:none}.wx{display:none}}
 </style>
 <div class="start" id="start" hidden aria-label="The Lore Book: start">
-  <div class="sbg" aria-hidden="true"></div>
+  <div class="wl" id="wl">
+    <div class="wp w1" style="--bg:url(img/start/bg1.webp);--ar:230/574"><div class="wi"><div class="wb"></div><div class="wh"></div><div class="wx" aria-hidden="true"></div><div class="wk"><canvas width="230" height="574" aria-hidden="true"></canvas></div><div class="wg"></div><div class="ws"></div><div class="wt"><small>Chapter 1</small><b>Project Code</b><span>the robot world</span></div><div class="wf"></div></div></div>
+    <div class="wp w2" style="--bg:url(img/start/bg2.webp);--ar:230/574"><div class="wi"><div class="wb"></div><div class="wh"></div><div class="wx" aria-hidden="true"></div><div class="wk"><canvas width="230" height="574" aria-hidden="true"></canvas></div><div class="wg"></div><div class="ws"></div><div class="wt"><small>Chapter 2</small><b>Echo Depths</b><span>the caves</span></div><div class="wf"></div></div></div>
+    <div class="wp w3" style="--bg:url(img/start/bg3.webp);--ar:230/574"><div class="wi"><div class="wb"></div><div class="wh"></div><div class="wx" aria-hidden="true"></div><div class="wk"><canvas width="230" height="574" aria-hidden="true"></canvas></div><div class="wg"></div><div class="ws"></div><div class="wt"><small>Chapter 3</small><b>Pinny Realm</b><span>Velvet's warped realm</span></div><div class="wf"></div></div></div>
+  </div>
   <div class="sin">
-    <div><h1 class="stitle">The Lore Book</h1><p class="ssub">Project Code &middot; Echo Depths &middot; Diddy Realm</p></div>
+    <h1 class="stitle" id="stitle"><img src="img/start/title.svg" width="955" height="236" alt="The Lore Book"></h1>
     <div class="sfoot">
-      <button class="sgo" id="sload" type="button" aria-label="Load the game room">Load</button>
       <div class="sbar" id="sbar" hidden role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Loading the game room"><i id="sfill"></i></div>
       <p class="snote" id="snote" aria-live="polite"></p>
+      <button class="sgo" id="sload" type="button" aria-label="Load the game room">Load</button>
       <button class="sgo" id="senter" type="button" hidden>Enter</button>
     </div>
   </div>
@@ -153,7 +206,7 @@ html.inroom body{overflow:hidden}
   <div class="rread" id="rread" hidden>
     <button class="rbtn" id="rprev" type="button" aria-label="Previous page">&#8592;</button><span id="rwhere" aria-live="polite"></span><button class="rbtn" id="rnext" type="button" aria-label="Next page">&#8594;</button>
     <span class="sep"></span>
-    <button class="rbtn" type="button" data-go3="contents">Contents</button><button class="rbtn" type="button" data-go3="pc" aria-label="Chapter 1, Project Code">1</button><button class="rbtn" type="button" data-go3="ed" aria-label="Chapter 2, Echo Depths">2</button><button class="rbtn" type="button" data-go3="dr" aria-label="Chapter 3, Diddy Realm">3</button>
+    <button class="rbtn" type="button" data-go3="contents">Contents</button><button class="rbtn" type="button" data-go3="pc" aria-label="Chapter 1, Project Code">1</button><button class="rbtn" type="button" data-go3="ed" aria-label="Chapter 2, Echo Depths">2</button><button class="rbtn" type="button" data-go3="dr" aria-label="Chapter 3, Pinny Realm">3</button>
     <span class="sep"></span>
     <button class="rbtn gold" id="rclose" type="button">close the book</button>
   </div>
@@ -186,6 +239,43 @@ html.inroom body{overflow:hidden}
 <script>
 // the room comes first (unless the address goes straight to a page); sitting at Knox's desk is the way to the book
 window.LORE=window.LORE||{};
+// the three worlds on the start screen: the mains sing (their own sheets from the game), the mouse moves the pictures a little, and each world lights up while the room loads
+(function(){
+  const start=document.getElementById("start"),wl=document.getElementById("wl"),W=[...wl.children],still=matchMedia("(prefers-reduced-motion:reduce)");
+  const D=[{"b":[230,532],"w":194,"h":344,"c":12,"x":17.5,"y":0.7,"f":"0 0 33.6 1,0 0 35 1,0 0 35.7 1,0 0 36.4 1,0 0 35.7 1,0 0 35 1,0 0 34.3 1,0 0 33.6 5,0 0 35 1,0 0 35.7 1,0 0 36.4 1,0 0 35.7 1,0 0 35 1,0 0 34.3 1,0 0 33.6 4,0 0 35 1,0 0 35.7 1,1 0 36.4 1,2 0 35.7 1,2 0 35 1,1 0 34.3 1,0 0 33.6 4,0 0 35 1,0 0 35.7 1,0 0 36.4 1,0 0 35.7 1,0 0 35 1,0 0 34.3 1,3 0 33.6 1,4 0 34.3 1,5 0 35 1,6 0 35 1,6 0 36.4 1,6 0 37.1 1,6 0 37.8 1,6 0 37.1 1,6 0 36.4 1,6 0 35.7 1,6 0 35 5,6 0 36.4 1,6 0 37.1 1,6 0 37.8 1,6 0 37.1 1,6 0 36.4 1,6 0 35.7 1,7 0 35 1,8 0 35 1,9 0 35 1,10 0 35 1,10 0 36.4 1,10 0 37.1 1,10 0 37.8 1,10 0 37.1 1,10 0 36.4 1,10 0 35.7 1,10 0 35 4,10 0 36.4 1,10 0 37.1 1,10 0 37.8 1,10 0 37.1 1,10 0 36.4 1,10 0 35.7 1,11 0 35.7 1,12 0 36.4 1,13 0 37.1 1,14 0 37.8 1,14 0 39.2 1,14 0 39.9 1,14 0 40.6 1,14 0 39.9 1,14 0 39.2 1,14 0 38.5 1,14 0 37.8 5,14 0 39.2 1,14 0 39.9 1,14 0 40.6 1,14 0 39.9 1,14 0 39.2 1,14 0 38.5 1,14 0 37.8 4,14 0 39.2 1,14 0 39.9 1,14 0 40.6 1,14 0 39.9 1,14 0 39.2 1,14 0 38.5 1,14 0 37.8 5,14 0 39.2 1,14 0 39.9 1,14 0 40.6 1,14 0 39.9 1,14 0 39.2 1,14 0 38.5 1,15 0 37.1 1,16 0 36.4 1,17 0 35.7 1,6 0 35 1,6 0 36.4 1,6 0 37.1 1,6 0 37.8 1,6 0 37.1 1,6 0 36.4 1,6 0 35.7 1,6 0 35 5,6 0 36.4 1,6 0 37.1 1,6 0 37.8 1,6 0 37.1 1,6 0 36.4 1,6 0 35.7 1,7 0 35 1,8 0 35 1,9 0 35 1,10 0 35 1,10 0 36.4 1,10 0 37.1 1,10 0 37.8 1,10 0 37.1 1,10 0 36.4 1,10 0 35.7 1,10 0 35 4,10 0 36.4 1,10 0 37.1 1,10 0 37.8 1,10 0 37.1 1,10 0 36.4 1,10 0 35.7 1,18 0 35 1,19 0 34.3 1,20 0 33.6 1"},{"b":[230,532],"w":186,"h":523,"c":12,"x":21.7,"y":0.7,"f":"0 0 9.8 1,1 0 9.8 2,2 0 9.8 1,3 0 9.8 1,4 0 9.8 1,5 0 9.8 1,6 0 9.8 1,7 0 9.8 2,8 0 9.8 2,9 0 9.8 5,10 0 8.4 12,9 0 9.8 1,11 0 9.8 2,12 0 9.8 1,13 0 9.8 2,14 0 9.8 2,15 0 9.8 1,16 0 9.8 1,17 0 9.8 2,18 0 9.8 1,19 0 9.8 2,20 0 9.8 16,19 0 9.8 2,21 0 9.8 1,16 0 9.8 2,14 0 9.8 2,22 0 9.8 1,13 0 9.8 1,23 0 9.8 1,24 0 9.8 3,9 0 9.8 5,10 0 8.4 11,9 0 9.8 2,11 0 9.8 2,12 0 9.8 1,6 0 9.8 2,4 0 9.8 2,2 0 9.8 1,25 0 9.8 3,26 0 9.8 1,27 0 9.8 2,28 0 9.8 16,27 0 9.8 1,1 0 9.8 2,2 0 9.8 2,4 0 9.8 2,6 0 9.8 1,7 0 9.8 2,8 0 9.8 2,11 0 9.8 1,9 0 9.8 5,10 0 8.4 11,9 0 9.8 2,11 0 9.8 1,12 0 9.8 2,13 0 9.8 2,14 0 9.8 1,15 0 9.8 1,16 0 9.8 1,17 0 9.8 2,18 0 9.8 2,19 0 9.8 2,20 0 9.8 15,19 0 9.8 2,21 0 9.8 2,16 0 9.8 1,29 0 9.8 1,14 0 9.8 1,22 0 9.8 1,13 0 9.8 1,23 0 9.8 2,24 0 9.8 2,9 0 9.8 5,10 0 8.4 12,9 0 9.8 2,11 0 9.8 1,12 0 9.8 1,7 0 9.8 1,6 0 9.8 1,4 0 9.8 2,30 0 9.8 1,2 0 9.8 1,25 0 9.8 2,26 0 9.8 2,27 0 9.8 2,28 0 9.8 15,27 0 9.8 1"},{"b":[230,532],"w":226,"h":308,"c":10,"x":1.4,"y":0.0,"f":"0 0 2.8 1,1 6.4 7.5 1,1 6 6.3 1,1 5.8 5.3 1,2 5.7 4.7 1,3 5.5 4.2 1,3 5.5 3.8 1,4 5.4 3.5 1,4 5.4 3.3 1,4 5.4 3.2 1,4 5.3 3.1 1,4 5.3 3 2,4 4.3 2 1,5 0 0.6 1,6 -3.9 2.8 1,7 -5.8 6.7 1,7 -5.4 5.7 1,7 -5.1 4.9 1,8 -4.9 4.3 1,9 -4.8 3.9 1,9 -4.7 3.6 1,9 -4.6 3.4 1,9 -4.4 3 1,9 -1 0.7 1,3 3.1 2.6 1,10 6 7.1 1,10 5.5 6 1,10 5.2 5.1 1,11 5 4.5 1,4 4.8 4 1,4 4.7 3.7 1,3 4.7 3.5 1,3 4.6 3.3 1,3 4.6 3.2 1,3 4.6 3.1 1,3 4.5 3 1,3 4.5 2.9 2,3 2.7 1.4 1,9 -1.8 1.1 1,12 -5.1 2.8 1,7 -6.5 7.9 1,7 -6.1 6.5 1,7 -5.9 5.5 1,13 -5.7 4.8 1,14 -5.6 4.3 1,14 -5.5 3.9 1,14 -5.4 3.6 1,15 -5.4 3.4 1,15 -5.4 3.2 1,15 -5.4 3.1 1,15 -5.3 3 2,15 -4.9 2.6 1,15 -1.2 0.5 1,16 3.2 2.8 1,1 5.9 7 1,1 5.5 5.9 1,1 5.2 5.1 1,17 5 4.5 1,18 4.8 4 1,18 4.7 3.7 1,18 4.7 3.5 1,18 4.6 3.3 1,18 2.1 1.1 1,14 -2.2 1.8 1,14 -4.5 2.8 1,19 -5.6 6.2 1,19 -5.3 5.3 1,19 -5 4.6 1,20 -4.9 4.1 1,15 -4.8 3.8 1,15 -4.7 3.5 1,14 -4.6 3.3 1,14 -4.6 3.2 1,14 -4.6 3.1 1,14 -4.5 3 2,14 -4.5 2.9 1,14 -3.6 2.1 1,18 0.6 0.6 1,21 4.6 2.8 1,1 6.6 8.3 1,1 6.2 6.8 1,1 5.9 5.8 1,22 5.7 5 1,23 5.6 4.4 1,23 5.5 4 1,23 5.4 3.7 1,24 5.4 3.4 1,24 5.4 3.3 1,24 5.4 3.1 1,24 5.3 3.1 1,24 5.3 3 1,24 5.3 2.9 1,24 2.4 0.8 1,25 -2.2 2 1,7 -6.1 7.4 1,7 -5.6 6.2 1,7 -5.2 5.3 1,7 -5 4.6 1,26 -4.9 4.1 1,27 -4.7 3.8 1,27 -4.7 3.5 1,27 -4.6 3.3 1,27 -3 1.7 1,23 1.1 1.1 1,23 4.3 2.8 1,10 5.7 6.5 1,10 5.3 5.5 1,10 5.1 4.8 1,28 4.9 4.3 1,24 4.8 3.9 1,24 4.7 3.6 1,23 4.6 3.4 1,23 4.6 3.2 1,23 4.6 3.1 1,23 4.6 3 1,23 4.5 3 1,23 4.5 2.9 1,23 4.2 2.6 1,23 0.6 0.5 1,29 -3.9 2.7 1,7 -6.8 8.8 1,7 -6.3 7.2 1,7 -6 6 1,30 -5.8 5.2 1,31 -5.6 4.5 1,31 -5.5 4.1 1,31 -5.5 3.7 1,32 -5.4 3.5 1,32 -5.4 3.3 1,32 -5.4 3.2 1,32 -5.3 3.1 1,32 -5.3 3 1,32 -5.3 2.9 1,32 -3.4 1.3 1,33 1.1 1.2 1,33 4.4 2.8 1,1 5.7 6.4 1,1 5.2 5.4 1,1 4.7 4.5 1,34 4.3 3.8 1,34 3.8 3.2 1,34 3.3 2.7 1,34 2.9 2.2 1,34 2.4 1.8 1,34 1.8 1.3 1,34 1.3 1 1,34 0.8 0.6 1,34 0.3 0.2 1,34 -0.1 -0.1 1,34 -0.6 -0.4 1,34 -1 -0.7 1,34 -1.3 -0.9 1,34 -1.6 -1.1 1,34 -1.8 -1.3 1,35 -1.9 -1.4 1,35 -2 -1.4 4,36 -3.3 -2.8 1,37 -5.5 0.6 1"}];
+  let on=false,t0=0,raf=0,SND=[];
+  D.forEach((d,i)=>{
+    d.cv=W[i].querySelector("canvas");d.cx=d.cv.getContext("2d");d.top=d.cv.height-d.b[1];d.q=[];d.at=0;d.last=-1;
+    d.f.split(",").forEach(e=>{const[k,x,y,n]=e.split(" ").map(Number);for(let j=0;j<n;j++)d.q.push([k,x,y])});
+    d.im=new Image();d.im.decoding="async";
+    const bx=W[i].querySelector(".wx"),r=(a,b)=>a+Math.random()*(b-a);
+    for(let k=0;k<[12,11,5][i];k++){const p=document.createElement("i"),t=[r(1.6,3.4),r(7,13),r(9,16)][i];p.style.cssText=`--x:${i===2?0:r(12,88)}%;--n:${["wrain","wdust","wbat"][i]};--t:${t}s;--d:${-r(0,t)}s;--y:${r(8,46)}cqh;--w:${r(20,42)}px`;bx.appendChild(p)}
+  });
+  function draw(d,n){
+    if(n===d.last||!d.im.complete||!d.im.naturalWidth)return;d.last=n;
+    const[k,x,y]=d.q[n],c=d.cx,bw=d.b[0]+2;c.clearRect(0,0,d.cv.width,d.cv.height);c.drawImage(d.im,0,0,d.b[0],d.b[1],0,d.top,d.b[0],d.b[1]);
+    c.drawImage(d.im,bw+k%d.c*(d.w+2),(k/d.c|0)*(d.h+2),d.w,d.h,d.x+x,d.top+d.y+y,d.w,d.h);
+  }
+  function tick(t){raf=on?requestAnimationFrame(tick):0;t0=t0||t;const n=(t-t0)/1000*24|0;for(const d of D)draw(d,still.matches?0:(n+d.at)%d.q.length)}
+  const mv=e=>{const r=start.getBoundingClientRect();wl.style.setProperty("--mx",((e.clientX/innerWidth-.5)*2).toFixed(3));wl.style.setProperty("--my",((e.clientY/innerHeight-.5)*2).toFixed(3))};
+  let got=false;
+  const w=window.LORE.worlds={
+    show(){
+      if(!got){got=true;D.forEach((d,i)=>{d.im.src=`img/start/p${i+1}.webp`});
+        fetch("img/start/title.svg").then(r=>r.ok?r.text():"").then(s=>{if(s.startsWith("<svg")){const h=document.getElementById("stitle");h.innerHTML=s;const v=h.firstChild;v.setAttribute("role","img");v.setAttribute("aria-label","The Lore Book")}}).catch(()=>{});
+        SND=[1,2,3].map(i=>fetch(`audio/w${i}.mp3`).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null))}
+      if(!on){on=true;raf=requestAnimationFrame(tick);if(!still.matches)addEventListener("pointermove",mv,{passive:true})}
+    },
+    hide(){on=false;removeEventListener("pointermove",mv)},
+    dark(){start.classList.add("busy")},
+    light(i){                                       // world i (0, 1, 2) goes on
+      W[i].classList.add("lit");start.classList.add("l"+(i+1));wl.classList.remove("shk");void wl.offsetWidth;wl.classList.add("shk");
+      SND[i]&&SND[i].then(ab=>{const f=ab&&LORE.fx&&LORE.fx();if(!f)return;f.ac.decodeAudioData(ab.slice(0)).then(b=>{const s=f.ac.createBufferSource(),g=f.ac.createGain();s.buffer=b;g.gain.value=.8;s.connect(g);g.connect(f.out);s.start()}).catch(()=>{})});
+    },
+    go(then){if(still.matches)return then();start.classList.add("go");setTimeout(then,900)},
+    reset(){start.classList.remove("go")}
+  };
+})();
 (function(){
   const room=document.getElementById("room"),root=document.documentElement;
   const h=location.hash.slice(1);
@@ -193,30 +283,31 @@ window.LORE=window.LORE||{};
   const start=document.getElementById("start"),bar=document.getElementById("sbar"),fill=document.getElementById("sfill"),
         note=document.getElementById("snote"),bLoad=document.getElementById("sload"),bEnter=document.getElementById("senter");
   let state="idle",shown=0,want=0,creep=0,raf=0;
-  function showStart(){start.hidden=false;start.classList.remove("out");setTimeout(()=>{const b=state==="loaded"?bEnter:state==="idle"?bLoad:null;b&&b.focus({preventScroll:true})},60)}
+  function showStart(){start.hidden=false;start.classList.remove("out");LORE.worlds.show();LORE.worlds.reset();setTimeout(()=>{const b=state==="loaded"?bEnter:state==="idle"?bLoad:null;b&&b.focus({preventScroll:true})},60)}
   function paint(){
     creep=Math.min(.12,creep+.0016);const tgt=Math.max(want,state==="loading"?creep:0);shown+=(tgt-shown)*.12;if(tgt-shown<.002)shown=tgt;
-    const p=Math.round(shown*100);fill.style.setProperty("--p",p+"%");bar.setAttribute("aria-valuenow",p);
+    const p=Math.round(shown*100);fill.style.setProperty("--p",p+"%");fill.style.setProperty("--q",Math.max(.02,p/100));bar.setAttribute("aria-valuenow",p);
     if(state==="loading"||shown<1){const n=(slow?"Still loading (slow connection?) ":"Loading ")+p+"%";if(note.textContent!==n)note.textContent=n}
-    if(state==="loading"||shown<1)raf=requestAnimationFrame(paint);
+    const n=performance.now(),k=shown>=1?3:shown>.6?2:shown>.3?1:0;if(lit<k&&n-litAt>480){LORE.worlds.light(lit++);litAt=n}     // one world after the other
+    if(state==="loading"||shown<1||lit<3)raf=requestAnimationFrame(paint);
     else{bar.hidden=true;note.textContent="";bEnter.hidden=false;bEnter.focus({preventScroll:true})}
   }
-  let slow=false;
+  let slow=false,lit=0,litAt=0;
   function loadRoom(){
     if(state!=="idle")return;state="loading";LORE.unlock&&LORE.unlock();
-    bLoad.hidden=true;bar.hidden=false;note.textContent="Loading 0%";raf=requestAnimationFrame(paint);
+    bLoad.hidden=true;bar.hidden=false;note.textContent="Loading 0%";LORE.worlds.dark();raf=requestAnimationFrame(paint);
     const sc=document.createElement("script");sc.type="module";sc.src="room.js";sc.onerror=()=>window.dispatchEvent(new CustomEvent("roomfail"));document.body.appendChild(sc);
     setTimeout(()=>{if(state==="loading")slow=true},30000);
     setTimeout(()=>{if(state==="loading")fail()},90000);
   }
-  function fail(){state="failed";cancelAnimationFrame(raf);start.classList.add("out");setTimeout(()=>{start.hidden=true},700);room.hidden=true;root.classList.remove("inroom")}
+  function fail(){state="failed";cancelAnimationFrame(raf);start.classList.add("out");setTimeout(()=>{start.hidden=true;LORE.worlds.hide()},700);room.hidden=true;root.classList.remove("inroom")}
   window.addEventListener("roomprogress",e=>{want=Math.max(want,Math.min(.99,e.detail))});
   window.addEventListener("roomloaded",()=>{if(state!=="loading")return;state="loaded";want=1});
   window.addEventListener("roomfail",()=>{if(state!=="failed")fail()});
   bLoad.addEventListener("click",loadRoom);
-  bEnter.addEventListener("click",()=>{LORE.unlock&&LORE.unlock();enter()});
+  bEnter.addEventListener("click",()=>{LORE.unlock&&LORE.unlock();bEnter.disabled=true;LORE.worlds.go(()=>{bEnter.disabled=false;enter()})});
   function enter(){
-    start.classList.add("out");setTimeout(()=>{if(start.classList.contains("out"))start.hidden=true},720);
+    start.classList.add("out");setTimeout(()=>{if(start.classList.contains("out")){start.hidden=true;LORE.worlds.hide()}},720);
     room.hidden=false;root.classList.add("inroom");
     requestAnimationFrame(()=>requestAnimationFrame(()=>room.classList.add("on")));
     window.dispatchEvent(new CustomEvent("roomshow"));
@@ -226,7 +317,7 @@ window.LORE=window.LORE||{};
   // asked for from the book (the "game room" button, or #room): load straight away, then ENTER
   LORE.showRoom=function(){if(state==="loaded")return enter();if(state==="failed")return;showStart();loadRoom()};
   LORE.hideRoom=function(){
-    if(!start.hidden){start.classList.add("out");setTimeout(()=>{start.hidden=true},700)}
+    if(!start.hidden){start.classList.add("out");setTimeout(()=>{start.hidden=true;LORE.worlds.hide()},700)}
     room.classList.remove("on");root.classList.remove("inroom");
     window.dispatchEvent(new CustomEvent("roomhide"));
     setTimeout(()=>{if(!room.classList.contains("on"))room.hidden=true},460);
@@ -284,7 +375,7 @@ window.LORE=window.LORE||{};
       <button class="chb" data-go="cover">Cover</button>
       <button class="chb" data-go="pc"><b><i>1</i></b> Project Code</button>
       <button class="chb" data-go="ed"><b><i>2</i></b> Echo Depths</button>
-      <button class="chb" data-go="dr"><b><i>3</i></b> Diddy Realm</button>
+      <button class="chb" data-go="dr"><b><i>3</i></b> Pinny Realm</button>
     </nav>
   </div>
   <div class="tools">
@@ -354,7 +445,7 @@ html[data-ch=dr] body{background:radial-gradient(ellipse 70% 55% at 50% 42%,rgba
       <nav class="menu" aria-label="Open the book at a chapter">
         <button data-open="pc" style="--cc:#3b4542"><b><i>1</i></b><span>Project Code<small>the robot world</small></span></button>
         <button data-open="ed" style="--cc:#7a4a2c"><b><i>2</i></b><span>Echo Depths<small>the caves - by Knox</small></span></button>
-        <button data-open="dr" style="--cc:#7a1c22"><b><i>3</i></b><span>Diddy Realm<small>Velvet's warped realm - by Knox and me</small></span></button>
+        <button data-open="dr" style="--cc:#7a1c22"><b><i>3</i></b><span>Pinny Realm<small>Velvet's warped realm - by Knox and me</small></span></button>
         <button data-open="contents" class="mc">or open at the contents</button>
       </nav>
       <div class="clasp" aria-hidden="true"></div>
@@ -531,6 +622,29 @@ html[data-state=opening] .closed.keep{display:flex}
 .ax .lid{transform-origin:50% 0;transform:scaleY(0);animation:axLid 4.6s ease-in-out infinite}
 .ax .lid.bg{animation-duration:7.3s}
 @keyframes axLid{0%,82%,100%{transform:scaleY(0)}87%{transform:scaleY(1)}92%{transform:scaleY(0)}}
+/* the new monsters: their own faces from the mod, one after the other */
+.ax .fb{opacity:0}
+.ax .fb.f0{opacity:1}
+@keyframes x2h0{0.00%{opacity:1}38.28%{opacity:0}50.24%{opacity:1}69.38%{opacity:0}100%{opacity:0}}
+@keyframes x2h1{0%{opacity:0}38.28%{opacity:1}50.24%{opacity:0}100%{opacity:0}}
+@keyframes x2h2{0%{opacity:0}69.38%{opacity:1}71.05%{opacity:0}98.09%{opacity:1}100%{opacity:1}}
+@keyframes x2h3{0%{opacity:0}71.05%{opacity:1}72.73%{opacity:0}96.17%{opacity:1}98.09%{opacity:0}100%{opacity:0}}
+@keyframes x2h4{0%{opacity:0}72.73%{opacity:1}82.78%{opacity:0}86.12%{opacity:1}96.17%{opacity:0}100%{opacity:0}}
+@keyframes x2h5{0%{opacity:0}82.78%{opacity:1}86.12%{opacity:0}100%{opacity:0}}
+@keyframes x4h0{0.00%{opacity:1}29.35%{opacity:0}37.25%{opacity:1}57.56%{opacity:0}100%{opacity:0}}
+@keyframes x4h1{0%{opacity:0}29.35%{opacity:1}37.25%{opacity:0}100%{opacity:0}}
+@keyframes x4h2{0%{opacity:0}57.56%{opacity:1}61.63%{opacity:0}95.49%{opacity:1}100%{opacity:1}}
+@keyframes x4h3{0%{opacity:0}61.63%{opacity:1}78.56%{opacity:0}83.07%{opacity:1}95.49%{opacity:0}100%{opacity:0}}
+@keyframes x4h4{0%{opacity:0}78.56%{opacity:1}83.07%{opacity:0}100%{opacity:0}}
+@keyframes x5h0{0.00%{opacity:1}31.85%{opacity:0}100%{opacity:0}}
+@keyframes x5h1{0%{opacity:0}31.85%{opacity:1}35.67%{opacity:0}96.18%{opacity:1}100%{opacity:1}}
+@keyframes x5h2{0%{opacity:0}35.67%{opacity:1}40.13%{opacity:0}92.36%{opacity:1}96.18%{opacity:0}100%{opacity:0}}
+@keyframes x5h3{0%{opacity:0}40.13%{opacity:1}43.95%{opacity:0}89.17%{opacity:1}92.36%{opacity:0}100%{opacity:0}}
+@keyframes x5h4{0%{opacity:0}43.95%{opacity:1}47.77%{opacity:0}85.99%{opacity:1}89.17%{opacity:0}100%{opacity:0}}
+@keyframes x5h5{0%{opacity:0}47.77%{opacity:1}52.87%{opacity:0}76.43%{opacity:1}85.99%{opacity:0}100%{opacity:0}}
+@keyframes x5h6{0%{opacity:0}52.87%{opacity:1}72.61%{opacity:0}100%{opacity:0}}
+@keyframes x5h7{0%{opacity:0}72.61%{opacity:1}76.43%{opacity:0}100%{opacity:0}}
+/* /the new monsters */
 /* chapters 1 and 2: gears, records, speakers, needles, jaws, keys, screens and glows */
 .ax.still .axw{animation:none}
 .ax .pump{animation:axPump .857s ease-out infinite}
@@ -1088,7 +1202,7 @@ const S1=[
  "Chuck said thank you, and that one day he'd show me where he's from."],end:"Next: chapter 2, Knox's book."}
 ];
 
-// ---- Chapter 3: Diddy Realm (the hooded guy writes; Knox pecks a few notes in the margins)
+// ---- Chapter 3: Pinny Realm (the hooded guy writes; Knox pecks a few notes in the margins)
 const P3=[
 {id:"b1",cat:"beat",by:"knox",name:"Rewind",age:"21",what:"a glitching guy with tape over his eyes",
  notes:["Everything about him skips and rewinds. He moves, then jumps back and does it again, like a tape that's been played way too many times.",
@@ -1233,11 +1347,11 @@ const P3=[
  "Artemiy's lightning burned them, MineCF punched them, and the clock guy's alarm knocked them back."],
  marks:[["EVIL",RED]]},
 {id:"x4",cat:"other",by:"hooded",name:"The Ghoul",age:"???",what:"a corpse with its mouth torn open",img:"ghoul",
- notes:["MineCF told me about this one. Grey-green skin, wet black hair hanging over its face, eyes that never blink, and a mouth ripped open from ear to ear. When it gets angry the jaw just drops.",
+ notes:["MineCF told me about this one. Grey skin, wet strings of black hair, eyes that never blink, a mouth ripped open from ear to ear, and you can count its ribs through the hole in its chest. When it gets angry the grin only gets wider.",
  "It came at him and Izakito in the castle halls. MineCF took care of it, almost by himself."],
  marks:[["EVIL",RED]]},
 {id:"x5",cat:"other",by:"hooded",name:"The Crawler",age:"???",what:"a spider in a polo's skin",img:"crawler",
- notes:["Another one from MineCF's fight. It hangs from the ceiling and drops on you: eight yellow eyes, two hooked fangs, and six spider legs sticking out of its back.",
+ notes:["Another one from MineCF's fight. It hangs from the ceiling and drops on you. Blood red, six yellow eyes, a round mouth full of teeth, and spider legs sticking out of its back.",
  "MineCF smashed it into the floor. Izakito watched from the back."],
  marks:[["EVIL",RED]]}
 ];
@@ -1279,7 +1393,7 @@ const CH=[
  {k:"ed",n:2,title:"Echo Depths",sub:"the caves",dir:"img/v2",by:"knox",P:P2,S:S2,face:"b1",
   intro:["Knox wrote this chapter, not me. He gave me his book in the game room.","I kept every page exactly as he wrote it. He fixed the Banshee's page himself, later."],
   col:{b:"#e2551d",e:"#22a8be",m:"#7bc62d",v:"#c21f3a",x:"#8a8a8a",s:"#2c1c13"}},
- {k:"dr",n:3,title:"Diddy Realm",sub:"Velvet's warped realm",dir:"img/v3",by:"both",P:P3,S:S3,face:"v4",
+ {k:"dr",n:3,title:"Pinny Realm",sub:"Velvet's warped realm",dir:"img/v3",by:"both",P:P3,S:S3,face:"v4",
   intro:["Velvet's realm, where Portal Pinny took us.","Knox and I wrote this chapter together, a page each. Whoever wrote a page signed it.","Some here look human but aren't real. Some are friends, lost in here like us. Some are monsters."],
   col:{b:"#b8312f",e:"#6e8f3a",m:"#7a4fc4",v:"#8e1d1d",x:"#3a2a2a",s:"#1c0b0d"}}
 ];
@@ -1331,7 +1445,7 @@ function chapterList(c){
   return (groups.match(/<div><h3>/g)||[]).length%2?`<div class="grid">${groups}${st}</div>`:`<div class="grid">${groups}</div>${st}`;
 }
 // chapter 3's little animations: [picture in img/v3/ax, left, top, width, height (in the drawing's 310 x 720), classes, delay s]
-const AXS={"m1":{"p":[["note2",45,104,20,25,"n"],["note1",245,104,20,25,"n",0.85],["note1",20,186,18,23,"n",1.7],["note2",272,186,20,25,"n",2.55]],"k":"sway","d":"groove","r":382},"m2":{"p":[["m2_spiral",91,208,48,48,"spin"],["star",129,84,22,22,"tw"],["star",191,101,22,22,"tw",0.5],["star",117,139,22,22,"tw",1.1],["star",213,159,22,22,"tw",1.6],["star",244,194,22,22,"tw",0.8],["star",59,214,22,22,"tw",2],["m2_gr",0,0,310,720,"rgbR nf"],["m2_gc",0,0,310,720,"rgbC nf"]],"k":"gl1","d":"chill","r":343},"m3":{"p":[["m3_gauge",84,196,62,62,"gauge"],["m3_grill",125,284,60,60,"grill"]],"d":"nod","r":344},"m4":{"p":[["m4_lens114",92.0,185.5,44.0,44.0,"lens"],["v3/ax/glow_red",74.0,167.5,80.0,80.0,"halo"],["m4_lens191",169.0,185.5,44.0,44.0,"lens"],["v3/ax/glow_red",151.0,167.5,80.0,80.0,"halo"]]},"m5":{"p":[["glint",72,229,16,32,"gl"],["glint",164,229,16,32,"gl",0.18]],"d":"groove","r":318},"v2":{"p":[["v2_disc",108,523,94,94,"rec"],["glint",88,206,14,28,"gl"],["glint",173,206,14,28,"gl",0.18],["v2_gr",0,0,310,720,"rgbR lo"],["v2_gc",0,0,310,720,"rgbC lo"]],"k":"gl2","d":"groove","r":343},"v5":{"p":[["note_c",115,384,18,22,"n"],["v5_gr",0,0,310,720,"rgbR"],["v5_gc",0,0,310,720,"rgbC"]],"k":"glitch","d":"nod","r":341},"b1":{"p":[["b1_r1",172,226,14,14,"rwd"],["b1_r2",205,226,14,14,"rwd"],["b1_gr",0,0,310,720,"rgbR"],["b1_gc",0,0,310,720,"rgbC"]],"k":"rewind","d":"nod","r":344},"b2":{"p":[["b2_btn",83,194,52,52,"wob"],["drop_ink",203,258,8,13,"fall"],["drop_ink",207,262,7,11,"fall",1.6]],"k":"sway","d":"groove","r":349},"b3":{"p":[["b3_n0",63,109,151,222,"st s0"],["b3_n1",63,109,151,222,"st s1"],["b3_n2",63,109,151,222,"st s2"]],"k":"glitch","d":"robot","r":362},"b4":{"p":[["b4_face",106,442,22,22,""],["b4_h0",106,442,22,22,"hh"],["b4_h1",106,442,22,22,"tick"]],"k":"lean","d":"look","r":344},"b5":{"p":[["b5_face",102,45,96,96,""],["b5_h0",102,45,96,96,"hh2"],["b5_h1",102,45,96,96,"mm"],["b5_h2",102,45,96,96,"sec"]],"k":"ring","d":"nod","r":344},"e1":{"p":[["glow_green",93,210,34,34,"glow2"],["glow_green",173,210,34,34,"glow2",0.2],["glow_green",203,363,40,40,"glow2",0.8]],"k":"sway","d":"chill","r":340},"e3":{"p":[["bubble",80,305,10,10,"bub"],["bubble",125,310,8,8,"bub",1.1],["bubble",170,300,11,11,"bub",2.3],["bubble",212,308,9,9,"bub",3.1],["bubble",236,300,7,7,"bub",1.7]],"d":"hum","r":326},"e4":{"p":[["glow_white",55,110,200,200,"flw"],["flash",14,30,96,96,"fl"]],"d":"look","r":344},"e5":{"p":[["e5_gr",0,0,310,720,"rgbR"],["e5_gc",0,0,310,720,"rgbC"]],"k":"float"},"v1":{"p":[["wave_l",106,303,27,40,"wv l"],["wave_r",174,303,27,40,"wv r"],["wave_l",106,303,27,40,"wv l",1.2],["wave_r",174,303,27,40,"wv r",1.2]],"k":"shudder","d":"scream","r":372},"v3":{"p":[["drop_ink",91,288,7,11,"fall"],["drop_ink",179,288,7,11,"fall",1.3],["drop_ink",94,292,6,10,"fall",2.2]],"k":"sway","d":"hum","r":372},"v4":{"p":[["v3/ax/glow_red",95.0,209.0,36.0,36.0,"vfl"],["v3/ax/glow_red",175.0,209.0,36.0,36.0,"vfl",0.08],["v3/ax/star",115.0,318.0,13.0,13.0,"tw",0.6],["v3/ax/star",181.0,318.0,13.0,13.0,"tw",2.1],["v3/ax/bat_a",246.0,36.0,54.0,27.0,"bat"],["v3/ax/bat_a",250.0,96.0,40.0,20.0,"bat",2.7],["v3/ax/bat_a",258.0,150.0,30.0,15.0,"bat",5.4]],"k":"float","d":"look","r":372},"x2":{"k":"glitch","b":"x2_base","p":[["x2_lock",118,446,78,126,"jolt",0,"transform-origin:47.4% 4.8%"],["x2_s1",0,170,310,110,"sl"],["x2_s2",0,430,310,72,"sl b"],["glow_red",170,202,44,44,"glow",0],["glow_cyan",164,196,56,56,"cy"],["x2_iris",174,206,38,36,"cy"]]},"x3":{"k":"smoke","p":[["glow_red",97,189,46,46,"glow",0],["glow_red",166,189,46,46,"glow",0],["x3_lid",98,196,44,32,"lid2"],["x3_lid",167,196,44,32,"lid2"],["x3_wisp",12,130,36,36,"wsp",0],["x3_wisp",258,134,36,36,"wsp r",1.6],["x3_wisp",128,10,44,44,"wsp",0.8],["x3_wisp",10,330,32,32,"wsp",3.1],["x3_wisp",266,320,32,32,"wsp r",2.3]]},"x4":{"k":"angry","p":[["x4_hole",63,278,187,117,"hl"],["x4_jaw",63,278,187,117,"jaw"],["x4_front",63,278,187,117,""]]},"x5":{"k":"dangle","p":[["x5_lid",117.7,148.7,19.6,19.6,"lid",0],["x5_lid",171.2,148.7,19.6,19.6,"lid",1.1],["x5_lid",69.2,195.7,19.6,19.6,"lid",2],["x5_lid",221.2,196.2,19.6,19.6,"lid",0.5],["x5_lidb",95,191,52,58,"lid bg",0],["x5_lidb",163,191,52,58,"lid bg",0],["x5_thread",151.5,0,6,114,"ext thr"]]}};
+const AXS={"m1":{"p":[["note2",45,104,20,25,"n"],["note1",245,104,20,25,"n",0.85],["note1",20,186,18,23,"n",1.7],["note2",272,186,20,25,"n",2.55]],"k":"sway","d":"groove","r":382},"m2":{"p":[["m2_spiral",91,208,48,48,"spin"],["star",129,84,22,22,"tw"],["star",191,101,22,22,"tw",0.5],["star",117,139,22,22,"tw",1.1],["star",213,159,22,22,"tw",1.6],["star",244,194,22,22,"tw",0.8],["star",59,214,22,22,"tw",2],["m2_gr",0,0,310,720,"rgbR nf"],["m2_gc",0,0,310,720,"rgbC nf"]],"k":"gl1","d":"chill","r":343},"m3":{"p":[["m3_gauge",84,196,62,62,"gauge"],["m3_grill",125,284,60,60,"grill"]],"d":"nod","r":344},"m4":{"p":[["m4_lens114",92.0,185.5,44.0,44.0,"lens"],["v3/ax/glow_red",74.0,167.5,80.0,80.0,"halo"],["m4_lens191",169.0,185.5,44.0,44.0,"lens"],["v3/ax/glow_red",151.0,167.5,80.0,80.0,"halo"]]},"m5":{"p":[["glint",72,229,16,32,"gl"],["glint",164,229,16,32,"gl",0.18]],"d":"groove","r":318},"v2":{"p":[["v2_disc",108,523,94,94,"rec"],["glint",88,206,14,28,"gl"],["glint",173,206,14,28,"gl",0.18],["v2_gr",0,0,310,720,"rgbR lo"],["v2_gc",0,0,310,720,"rgbC lo"]],"k":"gl2","d":"groove","r":343},"v5":{"p":[["note_c",115,384,18,22,"n"],["v5_gr",0,0,310,720,"rgbR"],["v5_gc",0,0,310,720,"rgbC"]],"k":"glitch","d":"nod","r":341},"b1":{"p":[["b1_r1",172,226,14,14,"rwd"],["b1_r2",205,226,14,14,"rwd"],["b1_gr",0,0,310,720,"rgbR"],["b1_gc",0,0,310,720,"rgbC"]],"k":"rewind","d":"nod","r":344},"b2":{"p":[["b2_btn",83,194,52,52,"wob"],["drop_ink",203,258,8,13,"fall"],["drop_ink",207,262,7,11,"fall",1.6]],"k":"sway","d":"groove","r":349},"b3":{"p":[["b3_n0",63,109,151,222,"st s0"],["b3_n1",63,109,151,222,"st s1"],["b3_n2",63,109,151,222,"st s2"]],"k":"glitch","d":"robot","r":362},"b4":{"p":[["b4_face",106,442,22,22,""],["b4_h0",106,442,22,22,"hh"],["b4_h1",106,442,22,22,"tick"]],"k":"lean","d":"look","r":344},"b5":{"p":[["b5_face",102,45,96,96,""],["b5_h0",102,45,96,96,"hh2"],["b5_h1",102,45,96,96,"mm"],["b5_h2",102,45,96,96,"sec"]],"k":"ring","d":"nod","r":344},"e1":{"p":[["glow_green",93,210,34,34,"glow2"],["glow_green",173,210,34,34,"glow2",0.2],["glow_green",203,363,40,40,"glow2",0.8]],"k":"sway","d":"chill","r":340},"e3":{"p":[["bubble",80,305,10,10,"bub"],["bubble",125,310,8,8,"bub",1.1],["bubble",170,300,11,11,"bub",2.3],["bubble",212,308,9,9,"bub",3.1],["bubble",236,300,7,7,"bub",1.7]],"d":"hum","r":326},"e4":{"p":[["glow_white",55,110,200,200,"flw"],["flash",14,30,96,96,"fl"]],"d":"look","r":344},"e5":{"p":[["e5_gr",0,0,310,720,"rgbR"],["e5_gc",0,0,310,720,"rgbC"]],"k":"float"},"v1":{"p":[["wave_l",106,303,27,40,"wv l"],["wave_r",174,303,27,40,"wv r"],["wave_l",106,303,27,40,"wv l",1.2],["wave_r",174,303,27,40,"wv r",1.2]],"k":"shudder","d":"scream","r":372},"v3":{"p":[["drop_ink",91,288,7,11,"fall"],["drop_ink",179,288,7,11,"fall",1.3],["drop_ink",94,292,6,10,"fall",2.2]],"k":"sway","d":"hum","r":372},"v4":{"p":[["v3/ax/glow_red",95.0,209.0,36.0,36.0,"vfl"],["v3/ax/glow_red",175.0,209.0,36.0,36.0,"vfl",0.08],["v3/ax/star",115.0,318.0,13.0,13.0,"tw",0.6],["v3/ax/star",181.0,318.0,13.0,13.0,"tw",2.1],["v3/ax/bat_a",246.0,36.0,54.0,27.0,"bat"],["v3/ax/bat_a",250.0,96.0,40.0,20.0,"bat",2.7],["v3/ax/bat_a",258.0,150.0,30.0,15.0,"bat",5.4]],"k":"float","d":"look","r":372},"x2":{"k":"","b":"x2_base","p":[["x2_h0",51,19,207,414,"fb f0",0,"animation:x2h0 4.18s steps(1,end) infinite"],["x2_h1",47,19,208,414,"fb",0,"animation:x2h1 4.18s steps(1,end) infinite"],["x2_h2",51,21,207,419,"fb",0,"animation:x2h2 4.18s steps(1,end) infinite"],["x2_h3",51,21,207,444,"fb",0,"animation:x2h3 4.18s steps(1,end) infinite"],["x2_h4",51,9,207,480,"fb",0,"animation:x2h4 4.18s steps(1,end) infinite"],["x2_h5",53,19,207,467,"fb",0,"animation:x2h5 4.18s steps(1,end) infinite"],["glow_cyan",150,184,58,58,"cy"]]},"x3":{"k":"smoke","p":[["glow_red",97,189,46,46,"glow",0],["glow_red",166,189,46,46,"glow",0],["x3_lid",98,196,44,32,"lid2"],["x3_lid",167,196,44,32,"lid2"],["x3_wisp",12,130,36,36,"wsp",0],["x3_wisp",258,134,36,36,"wsp r",1.6],["x3_wisp",128,10,44,44,"wsp",0.8],["x3_wisp",10,330,32,32,"wsp",3.1],["x3_wisp",266,320,32,32,"wsp r",2.3]]},"x4":{"k":"","b":"x4_base","p":[["x4_h0",51,41,209,608,"fb f0",0,"animation:x4h0 4.43s steps(1,end) infinite"],["x4_h1",51,41,209,608,"fb",0,"animation:x4h1 4.43s steps(1,end) infinite"],["x4_h2",51,45,209,604,"fb",0,"animation:x4h2 4.43s steps(1,end) infinite"],["x4_h3",51,45,209,604,"fb",0,"animation:x4h3 4.43s steps(1,end) infinite"],["x4_h4",51,45,209,604,"fb",0,"animation:x4h4 4.43s steps(1,end) infinite"]]},"x5":{"k":"","b":"x5_base","p":[["x5_h0",56,76,196,368,"fb f0",0,"animation:x5h0 3.14s steps(1,end) infinite"],["x5_h1",54,92,201,352,"fb",0,"animation:x5h1 3.14s steps(1,end) infinite"],["x5_h2",54,76,202,367,"fb",0,"animation:x5h2 3.14s steps(1,end) infinite"],["x5_h3",63,48,189,394,"fb",0,"animation:x5h3 3.14s steps(1,end) infinite"],["x5_h4",68,27,180,415,"fb",0,"animation:x5h4 3.14s steps(1,end) infinite"],["x5_h5",70,13,180,429,"fb",0,"animation:x5h5 3.14s steps(1,end) infinite"],["x5_h6",66,0,180,443,"fb",0,"animation:x5h6 3.14s steps(1,end) infinite"],["x5_h7",61,40,189,403,"fb",0,"animation:x5h7 3.14s steps(1,end) infinite"]]}};
 const asrc=(c,f)=>f.includes("/")?`img/${f}.webp`:`${c.dir}/ax/${f}.webp`;
 // chapters 1 and 2: every drawing has its own little animation too (made the same way as chapter 3's)
 const AX1={"b1":{"p":[["b1_spk",107.0,450.0,98.0,98.0,"pump",0,"transform-origin:49.5% 49.5%"],["v3/ax/glow_red",180.0,222.0,30.0,30.0,"glow"]],"k":"rock","d":"nod","r":327},"b2":{"p":[["b2_g0",114.2,86.9,42.8,42.8,"spinr",0,"animation-duration:6.1s"],["b2_g1",152.4,86.4,45.2,45.2,"spin",0,"animation-duration:7.0s"],["v3/ax/glow_orange",92.0,223.0,46.0,46.0,"glow"],["v3/ax/glow_orange",173.0,223.0,46.0,46.0,"glow",0.3],["b2_eq",112,508,80,44,"eqb",-0.0,"animation-duration:0.38s"],["b2_eq",126,508,8,44,"eqb",-0.26,"animation-duration:0.59s"],["b2_eq",138,508,8,44,"eqb",-0.78,"animation-duration:0.45s"],["b2_eq",151,508,8,44,"eqb",-0.39,"animation-duration:0.66s"],["b2_eq",163,508,8,44,"eqb",-1.04,"animation-duration:0.52s"],["b2_eq",176,508,8,44,"eqb",-1.95,"animation-duration:0.38s"]],"k":"step","d":"robot","r":324},"b3":{"p":[["b3_nd",138.6,76.6,46.1,46.1,"needle",0,"--a:-108deg"],["v3/ax/glow_orange",102.0,187.0,26.0,26.0,"glow"],["v3/ax/glow_orange",165.0,187.0,26.0,26.0,"glow",0.2],["v3/ax/glow_orange",98.0,396.0,104.0,118.0,"fire"]],"k":"tremble","d":"robot","r":306},"b4":{"p":[["v3/ax/scan",0.0,0.0,310.0,40.0,"scan"],["b4_gc",0,0,310,720,"rgbC"]],"k":"holo","d":"floathead","r":335},"b5":{"p":[["b5_inv",86.0,136.0,137.0,25.0,"inv"],["b5_coin",95.0,179.0,103.0,52.0,"blk"],["v3/ax/glow_orange",113.0,457.0,26.0,26.0,"glow"],["v3/ax/glow_orange",150.0,457.0,26.0,26.0,"glow",0.4]],"k":"still","b":"b5_base"},"e1":{"p":[["v3/ax/glow_green",100.0,247.0,30.0,30.0,"glow2"],["v3/ax/glow_green",177.0,247.0,30.0,30.0,"glow2"],["v3/ax/glow_green",137.0,138.0,40.0,40.0,"glow2",0.6],["e1_lock",119.0,452.0,66.0,81.0,"jolt",0,"transform-origin:50.0% 3.7%"]],"k":"sway","d":"look","r":371},"e2":{"p":[["e2_sec",101.5,44.5,96.0,96.0,"sec"],["v3/ax/wave_r",270.0,382.0,24.0,36.0,"wv r"],["v3/ax/wave_r",270.0,382.0,24.0,36.0,"wv r",1.2]],"k":"ring","d":"nod","r":341},"e3":{"p":[["v3/ax/star",203.0,232.0,10.0,10.0,"tw",1.0]],"k":"sway","d":"chill","r":395},"e4":{"p":[["v3/ax/glow_green",197.0,43.0,34.0,34.0,"blk2"],["v3/ax/glow_green",88.0,189.0,46.0,46.0,"glow2"],["v3/ax/glow_green",173.0,189.0,46.0,46.0,"glow2",0.2],["e4_st0",95.0,416.0,105.0,102.0,"st s0"],["e4_st1",95.0,416.0,105.0,102.0,"st s1"],["e4_st2",95.0,416.0,105.0,102.0,"st s2"]],"k":"tilt","d":"robot","r":359},"e5":{"p":[["e5_g0",85.3,74.1,78.4,78.4,"spin",0,"animation-duration:9s"],["e5_g1",153.7,65.0,51.6,51.6,"spinr",0,"animation-duration:6s"],["e5_g2",170.3,109.8,52.0,52.0,"spinr",0,"animation-duration:6s"],["v3/ax/glow_green",101.0,223.0,34.0,34.0,"glow2"],["v3/ax/glow_green",171.0,223.0,34.0,34.0,"glow2",0.25]],"k":"lean","d":"look","r":369},"m1":{"p":[["m1_spk",116.0,433.0,80.0,80.0,"pump",0,"transform-origin:49.4% 49.4%"],["v3/ax/note1",84.0,250.0,20.0,25.0,"n"],["v3/ax/note2",206.0,250.0,20.0,25.0,"n",1.4],["m1_k0",112.0,266.0,12.0,10.0,"key"],["m1_k1",156.0,266.0,12.0,10.0,"key",0.5],["m1_k2",200.0,266.0,11.0,10.0,"key",1.0],["v3/ax/glow_white",95.0,210.0,40.0,40.0,"glow"],["v3/ax/glow_white",175.0,210.0,40.0,40.0,"glow",0.2]],"k":"thump","d":"groove","r":370},"m2":{"p":[["v3/ax/note1",58.0,28.0,20.0,25.0,"n"],["v3/ax/note_c",144.0,8.0,18.0,22.0,"n",1.2],["v3/ax/note2",226.0,30.0,20.0,25.0,"n",2.4],["m2_ka0",105.0,483.0,11.0,13.0,"key"],["m2_ka1",164.0,483.0,11.0,13.0,"key",0.7],["m2_kb0",134.0,521.0,11.0,13.0,"key",0.35],["m2_kb1",193.0,521.0,11.0,13.0,"key",1.05]],"k":"sway","d":"hum","r":370},"m3":{"p":[["v3/ax/star",152.0,95.0,26.0,26.0,"tw"],["v3/ax/star",91.0,196.0,18.0,18.0,"tw",0.55],["v3/ax/star",217.0,253.0,18.0,18.0,"tw",1.1],["v3/ax/star",254.0,364.0,16.0,16.0,"tw",1.65],["v3/ax/star",71.0,322.0,16.0,16.0,"tw",2.2],["v3/ax/glint",140.0,150.0,28.0,56.0,"gl",0,"--gx:240%"],["v3/ax/glow_blue",70.0,120.0,170.0,260.0,"glw"]],"k":"float"},"m4":{"p":[["m4_pl0",70.0,62.0,160.0,160.0,"st s0",0,"animation-duration:.5s"],["m4_pl1",70.0,62.0,160.0,160.0,"st s1",0,"animation-duration:.5s"],["m4_pl2",70.0,62.0,160.0,160.0,"st s2",0,"animation-duration:.5s"],["v3/ax/glow_white",124.0,134.0,52.0,52.0,"glow"],["v3/ax/glow_white",86.0,273.0,44.0,44.0,"glow2"],["v3/ax/glow_white",164.0,273.0,44.0,44.0,"glow2",0.2]],"k":"charge","d":"nod","r":374},"m5":{"p":[["m5_bL",83.0,62.0,40.0,118.0,"crL",0,"transform-origin:51.2% 2.6%"],["m5_bR",187.0,62.0,40.0,118.0,"crR",0,"transform-origin:49.2% 2.6%"],["v3/ax/glow_white",91.0,260.0,44.0,44.0,"glow2"],["v3/ax/glow_white",168.0,260.0,44.0,44.0,"glow2",0.2]],"k":"still","d":"chill","r":378},"v1":{"p":[["v1_hole",68.0,277.0,175.0,25.0,""],["v1_jaw",68.0,277.0,175.0,87.0,"chomp",0,"--d:8.0%"],["v3/ax/glint",136.0,52.0,12.0,24.0,"gl",0,"--gx:220%"]],"k":"march","r":355},"v2":{"p":[["v3/ax/note1",96.0,292.0,18.0,22.0,"n"],["v3/ax/note_c",146.0,284.0,16.0,20.0,"n",0.8],["v3/ax/note2",196.0,288.0,18.0,22.0,"n",1.6],["v3/ax/star",91.0,139.0,16.0,16.0,"tw",0.4]],"k":"sway","d":"hum","r":347},"v3":{"p":[["v3/ax/glow_orange",173.0,218.0,34.0,34.0,"glow"],["v3/ax/star",153.0,175.0,14.0,14.0,"tw"],["v3/ax/star",157.0,324.0,12.0,12.0,"tw",1.3]],"k":"sway","d":"look","r":343},"v4":{"p":[["v3/ax/glint",72.0,206.0,14.0,30.0,"gl",0,"--gx:1050%"],["v3/ax/star",141.0,539.0,18.0,18.0,"tw",0.8],["v3/ax/glint",128.0,526.0,12.0,26.0,"gl",2.2,"--gx:300%"]],"k":"float","d":"chill","r":372},"v5":{"p":[["v3/ax/zz",212.0,148.0,18.0,20.0,"zz"],["v3/ax/zz",212.0,148.0,18.0,20.0,"zz",1.4],["v3/ax/zz",212.0,148.0,18.0,20.0,"zz",2.8],["v5_gr",0,0,310,720,"rgbR"],["v5_gc",0,0,310,720,"rgbC"]],"k":"sway","d":"sleepy","r":349}};
@@ -1347,9 +1461,9 @@ function pages(key){
   const i=ORDER.indexOf(key);
   const wrap=(cls,inner,side,at="")=>`<section class="page ${cls}"${at}>${inner}${folio(i,side)}${corners(i,side)}</section>`;
   if(key==="contents"){
-    const chs=CH.map(c=>`<li><a href="#${c.k}"><span>${c.n}</span>${esc(c.title)} <small>${esc(c.sub)}${c.by==="knox"?" - by Knox":c.by==="both"?" - by Knox and me":""}</small><i>${pg(c.k)}</i></a></li>`).join("");
+    const chs=CH.map(c=>`<li><a href="#${c.k}"><span>${c.n}</span>${esc(c.title).replace(" ","&nbsp;")} <small>${esc(c.sub)}${c.by==="knox"?" - by Knox":c.by==="both"?" - by Knox and me":""}</small><i>${pg(c.k)}</i></a></li>`).join("");
     return [wrap("l cover",`<h2>The Lore Book</h2><p>Three worlds, everyone I met in them, and whether you can trust them.</p><p>Kept by the hooded guy. Knox wrote chapter 2, and we wrote chapter 3 together.</p><img src="img/v1/e3.webp" alt="a drawing of the hooded guy"><div class="ret">If you find this book, give it back.</div>`,0),
-            wrap("r toc",`<h2 class="name">Contents</h2><hr><div class="txt"><ul class="chs">${chs}</ul><p class="pencil">Turn the page, or pick a chapter.</p></div>`,1)];
+            wrap("r toc",`<h2 class="name">Contents</h2><hr><div class="txt"><ul class="chs">${chs}</ul><p class="pencil">Turn the page, or pick a chapter.</p><p class="pencil">All three worlds are one mod now, in Rem's Modding Build.</p></div>`,1)];
   }
   const c=chOf(key);
   if(key===c.k){
